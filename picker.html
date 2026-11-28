@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AoE2 Civ Picker</title>
+  <style>
+    :root {
+      --bg-primary: #1a1a2e;
+      --bg-secondary: #16213e;
+      --bg-card: #0f3460;
+      --accent: #e94560;
+      --accent-hover: #ff6b6b;
+      --text-primary: #eee;
+      --text-secondary: #b4b8c5;
+      --text-muted: #8a90a2;
+      --border: #2a3f5f;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    :focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 2px; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+    header { background: var(--bg-secondary); border-bottom: 2px solid var(--accent); padding: 0.9rem 0 1rem; }
+    .title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 1rem; margin-bottom: 0.9rem; }
+    h1 { font-size: 1.4rem; color: var(--accent); }
+    .title p { color: var(--text-secondary); font-size: 0.9rem; flex: 1; }
+    .title a { font-size: 0.9rem; white-space: nowrap; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: flex-end; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+    .field > label, .field > .label { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+    select {
+      padding: 0.5rem 0.7rem; font-size: 1rem; border: 1px solid var(--border); border-radius: 6px;
+      background: var(--bg-primary); color: var(--text-primary); min-width: 9rem; max-width: 100%;
+    }
+    .seg { align-self: flex-start; display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .seg input { position: absolute; opacity: 0; pointer-events: none; }
+    .seg label { padding: 0.5rem 1.1rem; font-size: 1rem; cursor: pointer; background: var(--bg-primary); color: var(--text-secondary); }
+    .seg input:checked + label { background: var(--accent); color: #fff; font-weight: 600; }
+    .seg input:focus-visible + label { outline: 2px solid var(--accent-hover); outline-offset: -2px; }
+
+    main.wrap { padding-top: 1.25rem; padding-bottom: 1rem; }
+    .summary { color: var(--text-secondary); margin-bottom: 1rem; }
+    .summary b { color: var(--text-primary); }
+
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+    .tile { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.9rem; }
+    .tile .k { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
+    .tile .v { font-weight: 600; font-size: 1.05rem; margin: 0.1rem 0; }
+    .tile .d { font-size: 0.85rem; color: var(--text-secondary); }
+    .tile .d b { color: var(--success); }
+
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-bottom: 0.6rem; }
+    .toolbar h2 { font-size: 1.05rem; flex: 1 1 12rem; }
+    .toolbar label { white-space: nowrap; font-size: 0.9rem; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 0.45rem; }
+    .toolbar select { padding: 0.35rem 0.6rem; font-size: 0.95rem; }
+    .toolbar input[type=checkbox] { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); }
+
+    .card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 1rem; overflow: hidden; }
+    .card > h3 { background: var(--bg-card); padding: 0.55rem 1rem; font-size: 1rem; }
+    .list { list-style: none; }
+    .row, .thead {
+      display: grid; align-items: center; column-gap: 0.75rem;
+      grid-template-columns: 1.8rem minmax(0, 1fr) 8.5rem 5.2rem 3.8rem 3.4rem 3.4rem 3.4rem 3.6rem;
+      padding: 0.55rem 1rem;
+    }
+    .row { border-top: 1px solid var(--border); }
+    .row.open { background: rgba(15, 52, 96, 0.55); }
+    .thead { background: var(--bg-card); font-size: 0.8rem; color: var(--text-secondary); padding-top: 0.4rem; padding-bottom: 0.4rem; }
+    .thead button {
+      font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0.15rem 0; text-align: right;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .thead span { text-transform: uppercase; letter-spacing: 0.04em; }
+    .thead button:hover { color: var(--text-primary); }
+    .thead button[aria-pressed=true] { color: var(--accent-hover); font-weight: 700; }
+    .thead button[aria-pressed=true]::after { content: ' \25BE'; }
+    .thead .l { text-align: left; }
+    .c-stats { display: contents; }
+    .c-rank { color: var(--text-muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    .civs { font-weight: 600; }
+    .plus { color: var(--text-muted); font-weight: 400; margin: 0 0.3rem; }
+    .bonus { display: block; font-size: 0.8rem; color: var(--text-muted); }
+    .bonus b { color: var(--text-secondary); font-weight: 500; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.2rem; }
+    .badge { font-size: 0.8rem; line-height: 1.3; padding: 0 0.5rem; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+    .badge.low { color: #1a1a2e; background: var(--warning); border-color: var(--warning); font-weight: 700; }
+    .badge.early { color: var(--success); border-color: var(--success); }
+    .badge.late { color: #7dd3fc; border-color: #7dd3fc; }
+    .badge.gem { color: var(--warning); border-color: var(--warning); }
+    .c-win b { color: var(--success); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+    .bar { display: block; height: 4px; border-radius: 2px; background: var(--border); margin-top: 0.2rem; }
+    .bar i { display: block; height: 100%; border-radius: 2px; background: var(--success); }
+    .num { text-align: right; font-size: 0.9rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .num.pos { color: var(--success); }
+    .num.neg { color: var(--danger); }
+    .num.na { color: var(--text-muted); }
+    .c-act { text-align: right; }
+    .linkbtn { font: inherit; font-size: 0.85rem; color: var(--accent); background: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.15rem 0.5rem; cursor: pointer; }
+    .linkbtn:hover, .linkbtn[aria-expanded=true] { border-color: var(--accent); color: var(--accent-hover); }
+    .c-maps { grid-column: 2 / -1; padding-top: 0.5rem; }
+    .c-maps .k { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.3rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; }
+    .card > .chips { padding: 0.7rem 1rem; }
+    .chip { font-size: 0.9rem; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; padding: 0.2rem 0.55rem; }
+    .chip b { color: var(--success); font-variant-numeric: tabular-nums; }
+    .chip small { color: var(--text-muted); font-size: 0.8rem; }
+
+    .more-btn { display: block; width: 100%; font: inherit; color: var(--accent); background: none; border: 0; border-top: 1px solid var(--border); padding: 0.6rem; cursor: pointer; }
+    .more-btn:hover { background: var(--bg-card); color: var(--accent-hover); }
+    details.fewer > summary, details.help > summary { cursor: pointer; padding: 0.6rem 0; color: var(--warning); font-weight: 600; font-size: 0.95rem; }
+    details.help > summary { color: var(--text-secondary); font-weight: 400; }
+    details.help ul { margin: 0 0 1rem 1.2rem; color: var(--text-secondary); font-size: 0.9rem; }
+    details.help li { margin-bottom: 0.3rem; }
+    details.help b { color: var(--text-primary); }
+    .message { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; }
+    .message.error { border-color: var(--danger); color: var(--danger); }
+    footer.wrap { padding-top: 0.5rem; padding-bottom: 2rem; color: var(--text-muted); font-size: 0.85rem; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 800px) {
+      .wrap { padding: 0 0.9rem; }
+      .field { flex: 1 1 8.5rem; }
+      select { width: 100%; min-width: 0; }
+      .thead { display: none; }
+      .row { grid-template-columns: 1.6rem minmax(0, 1fr) auto; row-gap: 0.35rem; padding: 0.6rem 0.8rem; }
+      .list .row:first-child { border-top: 0; }
+      .c-win { text-align: right; }
+      .bar { display: none; }
+      .c-stats { display: flex; flex-wrap: wrap; gap: 0.15rem 0.9rem; grid-column: 2 / -1; }
+      .num { text-align: left; font-size: 0.85rem; }
+      .num::before { content: attr(data-l) ' '; color: var(--text-muted); }
+      .c-act { grid-column: 2 / -1; text-align: left; }
+      .c-act:empty { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="title">
+        <h1>Civ Picker</h1>
+        <p>Winning civs and 2v2 pairs from ranked games</p>
+        <a href="index.html">Matchup guide &rarr;</a>
+      </div>
+      <div class="filters">
+        <div class="field">
+          <span class="label" id="ladder-label">Match type</span>
+          <div class="seg" id="ladder" role="radiogroup" aria-labelledby="ladder-label">
+            <input type="radio" name="ladder" id="ladder-1v1" value="1v1" checked><label for="ladder-1v1">1v1</label>
+            <input type="radio" name="ladder" id="ladder-2v2" value="2v2"><label for="ladder-2v2">2v2</label>
+          </div>
+        </div>
+        <div class="field"><label for="elo">ELO</label><select id="elo"></select></div>
+        <div class="field"><label for="map">Map</label><select id="map"></select></div>
+        <div class="field"><label for="scope">Patch</label><select id="scope"></select></div>
+        <div class="field hidden" id="myciv-group"><label for="myciv">My civ</label><select id="myciv"></select></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="summary" id="summary" aria-live="polite"></p>
+    <div class="tiles" id="tiles"></div>
+    <div class="toolbar hidden" id="toolbar">
+      <h2 id="count"></h2>
+      <label>Sort by
+        <select id="sort">
+          <option value="recommended">Recommended</option>
+          <option value="winRate">Win rate</option>
+          <option value="games">Most games</option>
+          <option value="rare">Least picked</option>
+          <option value="short">Short games</option>
+          <option value="long">Long games</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="reliable"> <span id="reliable-label">Reliable only</span></label>
+    </div>
+    <div id="results"></div>
+    <details class="help">
+      <summary>How to read this</summary>
+      <ul>
+        <li><b>Listed:</b> civs (1v1) or pairs (2v2) that win more than 51% of their ranked games in the selection, with at least 5 games. Mirror matches are left out.</li>
+        <li><b>Recommended order:</b> rows with a reliable number of games come first, by win rate. Rows with fewer games follow in their own group, ordered so lucky small samples sink.</li>
+        <li><b>Reliable:</b> at least the typical (median) game count of the selection, never under 50 games.</li>
+        <li><b>Pick:</b> how often the civ or pair is played. <b>Hidden gem:</b> wins at least 53% and is picked less than most.</li>
+        <li><b>Short / Mid / Long:</b> win rate in games under 20 minutes, 20 to 35 minutes, and over 35 minutes of real time. A dash means fewer than 30 games. <b>Strong early</b> and <b>strong late</b> mark a gap of 5 points or more between short and long games.</li>
+      </ul>
+    </details>
+  </main>
+  <footer class="wrap" id="footer">Match data: <a href="https://aoe2companion.com">aoe2companion</a></footer>
+
+  <script src="picker-logic.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const pct = (x) => (x * 100).toFixed(1) + '%';
+    const num = (n) => Number(n).toLocaleString('en-US');
+    const day = (s) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const KEY = 'aoe2-picker';
+    const PAGE = 30;
+    const LOW = '<span class="badge low">low sample</span>';
+
+    let data, saved = {}, selected = null, limit = PAGE, fewerOpen = null, lastSummary;
+    try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storage unavailable */ }
+
+    const options = (items, value) => items.map(([v, label]) =>
+      `<option value="${esc(v)}"${String(v) === String(value) ? ' selected' : ''}>${esc(label)}</option>`).join('');
+
+    function scopeLabel(s) {
+      if (s.id === 'current') return `Current patch (since ${day(s.from)})`;
+      if (s.id === 'previous') return `Previous patch (${day(s.from)} - ${day(s.to)})`;
+      const months = Math.max(1, Math.round((Date.parse(s.to) - Date.parse(s.from)) / 864e5 / 30.44));
+      return months === 1 ? 'Last month' : `Last ${months} months`;
+    }
+    const eloLabel = (e) => e.id === 'all' ? 'All ELO' : e.id;
+    const ladderValue = () => document.querySelector('input[name=ladder]:checked').value;
+
+    function fillControls() {
+      const l = data.ladders[ladderValue()];
+      const keep = (id, ids) => ids.includes(saved[id]) ? saved[id] : 'all';
+      $('elo').innerHTML = options(l.elo.map((e) => [e.id, eloLabel(e)]), keep('elo', l.elo.map((e) => e.id)));
+      $('map').innerHTML = options(l.maps.map((m) => [m.id, m.name]), keep('map', l.maps.map((m) => m.id)));
+      $('myciv-group').classList.toggle('hidden', ladderValue() !== '2v2');
+    }
+
+    function save() {
+      saved = {
+        ladder: ladderValue(), elo: $('elo').value, map: $('map').value, scope: $('scope').value,
+        myciv: $('myciv').value, sort: $('sort').value, reliable: $('reliable').checked,
+      };
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* storage unavailable */ }
+    }
+
+    const civLink = (i) => `<a href="index.html#you=${encodeURIComponent(data.civs[i].name)}">${esc(data.civs[i].name)}</a>`;
+    const namesHtml = (r) => r.civs.map(civLink).join('<span class="plus">+</span>');
+    const lenPct = (b) => b.winRate === null ? '-' : Math.round(b.winRate * 100) + '%';
+    const lenCell = (b, label) => {
+      const tone = b.winRate === null ? ' na' : b.winRate > 0.51 ? ' pos' : b.winRate < 0.49 ? ' neg' : '';
+      return `<span class="num${tone}" data-l="${label}">${lenPct(b)}</span>`;
+    };
+    // bar spans 50% to 65% win rate
+    const barWidth = (winRate) => Math.max(4, Math.min(100, Math.round((winRate - 0.5) / 0.15 * 100)));
+
+    function mapChips(civ, o) {
+      const maps = PickerLogic.bestMaps(data, { ladder: o.ladder, scope: o.scope, elo: o.elo, civ });
+      if (!maps.length) return '<span class="chip">No map with a winning record in this selection.</span>';
+      return maps.map((m) => `<span class="chip">${esc(m.name)} <b>${pct(m.winRate)}</b> <small>${num(m.games)} games</small>${m.lowSample ? ' ' + LOW : ''}</span>`).join('');
+    }
+
+    function rowHtml(r, n, o) {
+      const one = o.ladder === '1v1', open = one && selected === r.civs[0];
+      const bonus = one ? '' : r.civs.map((i) => `<span class="bonus"><b>${esc(data.civs[i].name)}:</b> ${esc(data.civs[i].teamBonus || '')}</span>`).join('');
+      const tags = [
+        r.lowSample ? LOW : '',
+        r.tempo === 'early' ? '<span class="badge early">strong early</span>' : '',
+        r.tempo === 'late' ? '<span class="badge late">strong late</span>' : '',
+        r.gem ? '<span class="badge gem">hidden gem</span>' : '',
+      ].join('');
+      return `<li class="row${open ? ' open' : ''}">` +
+        `<span class="c-rank">${n}</span>` +
+        `<div class="c-names"><div class="civs">${namesHtml(r)}</div>${tags ? `<div class="tags">${tags}</div>` : ''}${bonus}</div>` +
+        `<div class="c-win"><b>${pct(r.winRate)}</b><span class="bar"><i style="width:${barWidth(r.winRate)}%"></i></span></div>` +
+        `<div class="c-stats"><span class="num" data-l="Games">${num(r.games)}</span><span class="num" data-l="Pick">${r.pickRate < 0.0005 ? '&lt;0.1%' : pct(r.pickRate)}</span>` +
+        lenCell(r.byLength.short, 'Short') + lenCell(r.byLength.medium, 'Mid') + lenCell(r.byLength.long, 'Long') + '</div>' +
+        `<div class="c-act">${one ? `<button type="button" class="linkbtn" data-civ="${Number(r.civs[0])}" aria-label="Best maps for ${esc(data.civs[r.civs[0]].name)}" aria-expanded="${open}">Maps</button>` : ''}</div>` +
+        (open ? `<div class="c-maps"><div class="k">Best maps for ${esc(data.civs[r.civs[0]].name)}</div><div class="chips">${mapChips(r.civs[0], o)}</div></div>` : '') +
+        '</li>';
+    }
+
+    function theadHtml(o) {
+      const b = (key, label) => `<button type="button" data-sort="${key}" aria-pressed="${o.sort === key}" title="Sort by ${label.toLowerCase()}">${label}</button>`;
+      return `<div class="thead"><span>#</span><span class="l">${o.ladder === '1v1' ? 'Civ' : 'Pair and team bonuses'}</span>` +
+        `<span class="l">${b('winRate', 'Win rate')}</span>${b('games', 'Games')}${b('rare', 'Pick')}${b('short', 'Short')}<span class="num">Mid</span>${b('long', 'Long')}<span></span></div>`;
+    }
+    const listHtml = (rows, start, o) =>
+      `<div class="card">${theadHtml(o)}<ol class="list">${rows.map((x, i) => rowHtml(x, start + i + 1, o)).join('')}</ol></div>`;
+
+    function tilesHtml(t) {
+      const tile = (k, r, note) => r ? `<div class="tile"><div class="k">${k}</div><div class="v">${namesHtml(r)}</div>` +
+        `<div class="d"><b>${pct(r.winRate)}</b> over ${num(r.games)} games${note ? ' · ' + note : ''}</div></div>` : '';
+      return tile('Top pick', t.top) + tile('Hidden gem', t.gem, t.gem && pct(t.gem.pickRate) + ' pick') +
+        tile('Most played winner', t.popular, t.popular && pct(t.popular.pickRate) + ' pick');
+    }
+
+    function render() {
+      save();
+      const ladder = ladderValue(), sort = $('sort').value, reliableOnly = $('reliable').checked;
+      const o = { ladder, scope: $('scope').value, elo: $('elo').value, map: $('map').value, sort };
+      const myCiv = ladder === '2v2' ? data.civs.findIndex((c) => c.id === $('myciv').value) : -1;
+      if (myCiv >= 0) o.myCiv = myCiv;
+      const v = PickerLogic.view(data, { ...o, reliableOnly, limit });
+      const what = ladder === '1v1' ? 'civs' : 'pairs';
+
+      const summary = v.games
+        ? `<b>${num(v.games)}</b> ranked matches in this selection · median game <b>${esc(v.medianMin)} min</b> (real time)` : '';
+      if (summary !== lastSummary) $('summary').innerHTML = lastSummary = summary;
+      $('toolbar').classList.toggle('hidden', !v.found);
+      $('tiles').innerHTML = '';
+      if (!v.games) {
+        $('results').innerHTML = '<div class="message">No data for this selection. Try another ELO, map or patch.</div>';
+        return;
+      }
+      const myMaps = myCiv >= 0
+        ? `<div class="card"><h3>Best maps for ${esc(data.civs[myCiv].name)}</h3><div class="chips">${mapChips(myCiv, o)}</div></div>` : '';
+      if (!v.found) {
+        $('results').innerHTML = myMaps + `<div class="message">No ${what} with a winning record for this selection. Try another ELO, map or patch.</div>`;
+        return;
+      }
+      $('count').textContent = `${num(v.total)} ${what} above 51% win rate`;
+      $('reliable-label').textContent = `Reliable only (${v.relevantGames}+ games)`;
+      $('tiles').innerHTML = tilesHtml(v.tiles);
+
+      const paged = v.mainTotal > limit
+        ? listHtml(v.main, 0, o).replace(/<\/div>$/, `<button type="button" class="more-btn" id="more">Show all ${num(v.mainTotal)}</button></div>`)
+        : listHtml(v.main, 0, o);
+      const html = (v.main.length ? paged : '') + (v.fewer.length
+        ? `<details class="fewer"${fewerOpen ?? !v.main.length ? ' open' : ''}><summary>${num(v.fewer.length)} more with fewer than ${v.relevantGames} games: less reliable</summary>${listHtml(v.fewer, v.mainTotal, o)}</details>` : '');
+      $('results').innerHTML = myMaps + (html || `<div class="message">No ${what} with ${v.relevantGames} or more games here. Untick "Reliable only" to see the ${num(v.unreliable)} with fewer games.</div>`);
+    }
+
+    function init() {
+      const m = data.meta;
+      $('footer').innerHTML = `Match data: <a href="${esc(m.sourceUrl)}">${esc(m.source)}</a>, ${esc(day(m.from))} to ${esc(day(m.to))}`;
+      $(saved.ladder === '2v2' ? 'ladder-2v2' : 'ladder-1v1').checked = true;
+      $('scope').innerHTML = options(data.scopes.map((s) => [s.id, scopeLabel(s)]),
+        data.scopes.some((s) => s.id === saved.scope) ? saved.scope : data.scopes[0].id);
+      $('myciv').innerHTML = options([['', 'Any civ'], ...data.civs.map((c) => [c.id, c.name])], saved.myciv);
+      if ([...$('sort').options].some((x) => x.value === saved.sort)) $('sort').value = saved.sort;
+      $('reliable').checked = saved.reliable !== false;
+      fillControls();
+      for (const id of ['ladder', 'elo', 'map', 'scope', 'myciv', 'sort', 'reliable']) {
+        $(id).addEventListener('change', () => {
+          if (id === 'ladder') { save(); fillControls(); }
+          if (id === 'ladder' || id === 'scope' || id === 'elo') selected = null;
+          limit = PAGE;
+          fewerOpen = PickerLogic.fewerOpenNext(fewerOpen, { control: id });
+          render();
+        });
+      }
+      $('results').addEventListener('click', (e) => {
+        const t = e.target.closest('button');
+        if (!t) return;
+        const fewer = $('results').querySelector('details.fewer');
+        fewerOpen = PickerLogic.fewerOpenNext(fewerOpen, { open: fewer?.open });
+        const again = PickerLogic.focusSelector({ id: t.id, civ: t.dataset.civ, sort: t.dataset.sort }, PAGE);
+        if (t.id === 'more') limit = Infinity;
+        else if (t.dataset.sort) { $('sort').value = $('sort').value === t.dataset.sort ? 'recommended' : t.dataset.sort; limit = PAGE; }
+        else if (t.dataset.civ) { const c = Number(t.dataset.civ); selected = selected === c ? null : c; }
+        else return;
+        render();
+        const next = again && $('results').querySelector(again);
+        if (next) next.focus();
+      });
+      render();
+    }
+
+    fetch('picker-data.json')
+      .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then((d) => { data = d; }, () => {
+        $('results').innerHTML = '<div class="message error">Could not load picker-data.json. This page must be served over http (for example with npx serve .), not opened from a file.</div>';
+      })
+      .then(() => { if (data) init(); });
+  </script>
+</body>
+</html>

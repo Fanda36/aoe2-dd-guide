@@ -1,78 +1,75 @@
-# AoE2 Matchup Knowledge Base
+# AoE2 Matchup Card
 
-A single-page web app for Age of Empires 2: Definitive Edition players to quickly look up matchup information against opponent civilizations.
+A single-page tool for Age of Empires 2: Definitive Edition players. Pick your civ, type the opponent, and read one card top to bottom in 10-15 seconds, on a phone or a second monitor.
 
-## Features
+## The card
 
-- **Quick civ lookup** - Select your civ and add opponent civs to see matchup info
-- **Multi-opponent view** - Compare multiple matchups side-by-side
-- **Key information at a glance:**
-  - Matchup difficulty (Easy/Even/Hard)
-  - Opponent's unique unit and key bonuses
-  - Their unit strengths
-  - Your counter units with explanations
-  - Timing windows (when you're strong vs when they're strong)
-  - Strategy summary
-- **Persistent selection** - Your civ is saved to localStorage
-- **Responsive design** - Works on mobile, desktop, and 4K monitors
-- **Keyboard shortcuts** - `/` to focus opponent search, `Esc` to clear
+For the opponent civ, in this order:
 
-## Usage
+- What to expect from them, and when they peak
+- Military bonuses
+- Units to watch, each with your own civ's answer (and a warning if your top upgrade is missing)
+- Unique techs
+- What they lack
+- Collapsed: other bonuses, team bonus, minor techs
 
-Open `index.html` in a browser, or serve locally:
+## Using it
+
+Open `index.html` in a browser (works from `file://`), or run `npm run serve`.
+
+- Both pickers are text inputs with a filtered list. `↑`/`↓` move in the list, `Enter` picks the highlighted match, `Esc` closes it. Typing a letter anywhere on the page jumps to the opponent box.
+- The opponent input is focused on load. Press `/` anywhere to jump back to it.
+- Choosing an opponent replaces the card. The `+ Compare` button keeps the current card and adds the next opponent beside it (below it on a narrow screen); each compared card has a `×` to remove it.
+- On a PC screen a single card uses the full width: overview on the left, and on the right a table of the opponent's units, what each one is, and your answers. On a phone the same card is a single column.
+- Your civ is saved in localStorage. Your civ and the primary opponent are in the URL hash, so a link restores the card.
+- The card is a single column and fits a 390px-wide phone screen.
+- The footer shows the date of the tech tree data.
+
+## Civ picker
+
+`picker.html` recommends civs (1v1) or two-civ pairs (2v2) from ranked match statistics. Choose match type, ELO bracket, map and patch; in 2v2 you can also fix your own civ to see the best partners.
+
+- Listed: civs or pairs with a win rate above 51% and at least 5 games, in two groups. First come the rows with a relevant number of games (at least the median game count of the selection, never under 50, never more than 400 required), ordered by win rate. Below them, under a "less reliable" heading, come the rows with fewer games, ordered by a confidence-adjusted score (95% Wilson lower bound) so lucky small samples sink. Rows under 50 games carry a "low sample" badge.
+- Each row shows win rate, games, pick rate and the win rate in short (under 20 min), mid and long (over 35 min) games. 2v2 rows show both team bonuses.
+- Sort by the recommended order, win rate, most games, least picked, or win rate in short or long games, from the "Sort by" menu or the column headers. "Reliable only" hides rows below the relevant game count.
+- Highlight tiles show the top pick, a hidden gem and the most played winner. In 1v1 the "Maps" button on a row shows that civ's best maps; in 2v2 they appear for your chosen civ.
+- Mirror matches are left out of win rates.
+- The page loads `picker-data.json` with `fetch`, so it needs http: use `npm run serve`, not `file://`.
+
+Regenerate the statistics with `npm run stats` (needs `npm install` once, for DuckDB). It downloads the daily ranked match dumps of the last 6 months from [aoe2companion](https://aoe2companion.com) into the git-ignored `stats-cache/` (about 0.85 GB the first time, only new days afterwards) and rewrites `picker-data.json`. `node fetch-matches.js --months 3` changes the window.
+
+## Files
+
+| File | Role |
+|------|------|
+| `index.html` | The page: styles, pickers, states |
+| `ui.js` | Renders a card, matches civ names, reads and writes the hash |
+| `matchup.js` | Works out your answers to their units |
+| `profiles-data.js` | Generated civ profiles (do not edit) |
+| `game-knowledge.js`, `hidden-bonuses.js` | Hand-written game knowledge the build merges in |
+| `fetch-upstream.js`, `lib/upstream.js` | Downloads the tech tree into `upstream/` |
+| `build-profiles.js` | Builds `profiles-data.js` from `upstream/` and the game knowledge |
+| `picker.html`, `picker-logic.js` | The civ picker page and its ranking logic |
+| `picker-data.json` | Generated match statistics (do not edit) |
+| `fetch-matches.js` | Keeps the local cache of daily match dumps in `stats-cache/` |
+| `lib/picker-stats.js`, `build-picker-data.js` | Aggregate the cache into `picker-data.json` |
+
+## Commands
 
 ```bash
-npm run serve
+npm run fetch   # download the latest tech tree data into upstream/
+npm run build   # rebuild profiles-data.js
+npm run check   # run the tests
+npm run stats   # download new match dumps and rebuild picker-data.json
 ```
 
-Then visit http://localhost:3000
+## Data source
 
-## Data Sources
-
-- [SiegeEngineers/aoe2techtree](https://github.com/SiegeEngineers/aoe2techtree) - Tech tree data and civilization bonuses
-- Land unit statistics extracted and processed for counter calculations
-
-## Building
-
-Regenerate all data from source:
-
-```bash
-npm run build
-```
-
-This runs three scripts in order:
-
-| Script | Command | Description |
-|--------|---------|-------------|
-| extract | `npm run extract` | Downloads tech tree data, extracts land units → `land-units.json` |
-| matchups | `npm run matchups` | Generates matchup data for all 56 civs → `data/*.json` |
-| bundle | `npm run bundle` | Bundles civ data for web app → `civs-data.js` |
+[SiegeEngineers/aoe2techtree](https://github.com/SiegeEngineers/aoe2techtree) for civ bonuses, techs and trees.
 
 ## Deploying to GitHub Pages
 
-1. Push these files to your repository:
-   - `index.html`
-   - `civs-data.js`
-
-2. Go to Settings → Pages → Source: Deploy from branch → `main` / `(root)`
-
-3. Your app will be available at `https://<username>.github.io/<repo>/`
-
-## Project Structure
-
-```
-├── index.html           # Single-page app (HTML + CSS + JS)
-├── civs-data.js         # Bundled civilization data (auto-generated)
-├── package.json         # npm scripts
-├── build-data.js        # Script to bundle civ JSONs
-├── extract-land-units.js # Script to extract unit data
-├── generate-matchups.js # Script to generate matchup advice
-├── land-units.json      # Extracted unit statistics
-└── data/                # Per-civilization matchup files
-    ├── britons.json
-    ├── franks.json
-    └── ... (56 civilizations)
-```
+Push `index.html`, `profiles-data.js`, `matchup.js`, `ui.js`, `picker.html`, `picker-logic.js` and `picker-data.json`, then Settings → Pages → Deploy from branch → `main` / `(root)`.
 
 ## License
 

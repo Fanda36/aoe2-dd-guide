@@ -3,830 +3,345 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AoE2 Matchup KB</title>
+  <title>AoE2 Matchup Card</title>
   <style>
     :root {
-      --bg-primary: #1a1a2e;
-      --bg-secondary: #16213e;
+      --bg: #1a1a2e;
+      --bg-bar: #16213e;
       --bg-card: #0f3460;
+      --bg-row: rgba(255, 255, 255, 0.04);
       --accent: #e94560;
-      --accent-hover: #ff6b6b;
-      --text-primary: #eee;
-      --text-secondary: #aaa;
-      --text-muted: #777;
+      --text: #eee;
+      --muted: #b4b8c5;
       --border: #2a3f5f;
-      --success: #4ade80;
-      --warning: #fbbf24;
-      --danger: #f87171;
+      --good: #4ade80;
+      --warn: #fbbf24;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-      background: var(--bg-primary);
-      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.45;
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Header */
+    /* Top bar: brand, your civ, opponent search, compare */
     header {
-      background: var(--bg-secondary);
-      padding: 1rem 2rem;
+      background: var(--bg-bar);
       border-bottom: 2px solid var(--accent);
+      padding: 0.6rem 1.5rem;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 10;
     }
-
-    .header-content {
-      max-width: 1800px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    .civ-selectors {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-      flex: 1;
-    }
-
-    .selector-group {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .selector-group label {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
-    select, input[type="text"] {
-      padding: 0.5rem 1rem;
+    .bar { max-width: 1500px; margin: 0 auto; display: flex; gap: 1rem; align-items: center; }
+    .brand { font-size: 1.15rem; font-weight: 700; color: var(--accent); white-space: nowrap; margin-right: 0.5rem; }
+    .field { position: relative; display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+    .field label { font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
+    .field.you input { width: 12rem; }
+    .field.opp input { width: 22rem; }
+    .keys { margin-left: auto; font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+    input[type="text"] {
+      max-width: 100%;
+      padding: 0.45rem 0.75rem;
       font-size: 1rem;
       border: 1px solid var(--border);
       border-radius: 6px;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      min-width: 180px;
+      background: var(--bg);
+      color: var(--text);
     }
-
-    select:focus, input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .btn {
-      padding: 0.5rem 1rem;
-      font-size: 0.875rem;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background: var(--border);
-      color: var(--text-primary);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-card);
-    }
-
-    /* Main content */
-    main {
-      max-width: 1800px;
-      margin: 0 auto;
-      padding: 1.5rem;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 4rem 2rem;
-      color: var(--text-muted);
-    }
-
-    .empty-state h2 {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .keyboard-hint {
-      margin-top: 1rem;
-      font-size: 0.875rem;
-    }
-
-    kbd {
-      background: var(--bg-card);
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      font-family: monospace;
-    }
-
-    /* Matchup cards grid */
-    .matchups-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-      gap: 1.5rem;
-    }
-
-    @media (min-width: 2000px) {
-      .matchups-grid {
-        grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
-      }
-    }
-
-    /* Matchup card */
-    .matchup-card {
-      background: var(--bg-card);
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 1.25rem;
-      background: var(--bg-secondary);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .card-header h3 {
-      font-size: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .close-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.5rem;
-      cursor: pointer;
-      line-height: 1;
-      padding: 0.25rem;
-    }
-
-    .close-btn:hover {
-      color: var(--accent);
-    }
-
-    .card-body {
-      padding: 1rem;
-    }
-
-    .section {
-      margin-bottom: 0.75rem;
-    }
-
-    .section:last-child {
-      margin-bottom: 0;
-    }
-
-    .section-title {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-      font-weight: 600;
-    }
-
-    .section-content {
-      font-size: 0.9375rem;
-    }
-
-    /* Bonuses list */
-    .bonus-list {
+    input:focus, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .options {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 4px);
+      width: 100%;
+      min-width: 12rem;
+      max-height: 60vh;
+      overflow-y: auto;
       list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.15rem 1rem;
-    }
-
-    .bonus-list li {
-      padding: 0.15rem 0;
-      padding-left: 1rem;
-      position: relative;
-      font-size: 0.875rem;
-    }
-
-    .bonus-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-    }
-
-    /* Strengths */
-    .strength-item {
-      display: inline-flex;
-      gap: 0.25rem;
-      padding: 0.2rem 0.5rem;
+      background: var(--bg-bar);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      margin-right: 0.4rem;
-      margin-bottom: 0.3rem;
-      font-size: 0.85rem;
-    }
-
-    .strength-unit {
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .strength-reason {
-      color: var(--text-secondary);
-    }
-
-    /* Counters */
-    .counter-item {
-      background: var(--bg-secondary);
       border-radius: 6px;
-      padding: 0.4rem 0.75rem;
-      margin-bottom: 0.35rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      z-index: 20;
     }
-
-    .counter-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .counter-header {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin-bottom: 0.1rem;
-      font-size: 0.85rem;
-    }
-
-    .counter-against {
-      font-weight: 600;
-      color: var(--danger);
-    }
-
-    .counter-arrow {
-      color: var(--text-muted);
-    }
-
-    .counter-use {
-      font-weight: 600;
-      color: var(--success);
-    }
-
-    .counter-reason {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    /* Timing windows */
-    .timing-grid {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: nowrap;
-    }
-
-    .timing-item {
-      background: var(--bg-secondary);
-      border-radius: 6px;
-      padding: 0.5rem 0.75rem;
-      flex: 1;
-    }
-
-    .timing-item.full-width {
-      flex: 1.2;
-    }
-
-    .timing-label {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-bottom: 0.15rem;
-    }
-
-    .timing-value {
-      font-size: 0.8rem;
-    }
-
-    .timing-value.highlight {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Strategy */
-    .strategy-text {
-      background: var(--bg-secondary);
-      border-left: 3px solid var(--accent);
-      padding: 0.5rem 0.75rem;
-      border-radius: 0 6px 6px 0;
-      font-style: italic;
-      font-size: 0.85rem;
-    }
-
-    /* Unique unit info */
-    .unique-unit {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--bg-secondary);
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      font-size: 0.8rem;
-    }
-
-    .unique-unit-label {
-      color: var(--text-muted);
-    }
-
-    .unique-unit-name {
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .unique-unit-description {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      font-style: italic;
-      margin-top: 0.25rem;
-    }
-
-    .unique-unit-categories {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 0.2rem;
-      margin-top: 0.2rem;
-      margin-left: 0.5rem;
-    }
-
-    .unit-category-tag {
-      font-size: 0.7rem;
-      padding: 0.15rem 0.5rem;
-      background: var(--bg-primary);
+    .options li { padding: 0.4rem 0.75rem; cursor: pointer; }
+    .options li.active { background: var(--bg-card); }
+    .options li.active::after { content: "  \21B5"; color: var(--muted); }
+    button {
+      padding: 0.45rem 0.9rem;
+      font: inherit;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      color: var(--text-secondary);
-    }
-
-    /* Civ type badge */
-    .civ-type-badge {
-      font-size: 0.65rem;
-      padding: 0.2rem 0.5rem;
-      background: var(--bg-primary);
-      border: 1px solid var(--accent);
-      border-radius: 4px;
-      color: var(--accent);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    /* Peak timing warning */
-    .peak-timing-warning {
-      background: rgba(248, 113, 113, 0.15);
-      border: 1px solid var(--danger);
       border-radius: 6px;
-      padding: 0.5rem 0.75rem;
-      margin-bottom: 0.75rem;
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:hover { border-color: var(--muted); }
+    button.on { background: var(--accent); border-color: var(--accent); }
+    kbd { background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; padding: 0 0.35rem; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+
+    main { flex: 1; width: 100%; max-width: 1548px; margin: 0 auto; padding: 1.25rem 1.5rem; }
+    #cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr)); align-items: start; }
+    .empty, .error { text-align: center; padding: 4rem 1rem; color: var(--muted); font-size: 1.15rem; }
+    .empty .hint { display: block; margin-top: 0.75rem; font-size: 0.95rem; }
+    .error { color: var(--warn); }
+
+    /* Card: single column by default, two columns when the card itself is wide (see @container below) */
+    .card { container: card / inline-size; position: relative; background: var(--bg-card); border-radius: 12px; padding: 1rem 1.25rem 1.1rem; }
+    .card h2 { font-size: 1.6rem; line-height: 1.2; color: var(--accent); padding-right: 2.5rem; }
+    .card h2 small { font-size: 0.9rem; color: var(--muted); font-weight: normal; margin-left: 0.5rem; }
+    .card h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.3rem; }
+    .card h4 { font-size: 0.9rem; color: var(--muted); margin: 0.6rem 0 0.2rem; }
+    .card ul { list-style: none; }
+    .card li { padding: 0.15rem 0; }
+    .card .close { position: absolute; top: 0.7rem; right: 0.8rem; padding: 0.1rem 0.55rem; font-size: 1.1rem; line-height: 1.3; background: transparent; }
+    .card-body > section { padding: 0.7rem 0 0.2rem; border-top: 1px solid var(--border); margin-top: 0.6rem; }
+    .card-body > .expect { border-top: 0; border-left: 3px solid var(--accent); background: var(--bg-row); border-radius: 0 8px 8px 0; padding: 0.6rem 0.9rem; }
+    .expect p { font-size: 1.1rem; }
+    .expect .peak { color: var(--warn); margin-top: 0.25rem; }
+    .h-note { text-transform: none; letter-spacing: 0; font-weight: normal; margin-left: 0.5rem; color: var(--good); }
+    .tech-name { color: var(--text); }
+    .techs li, .other li { color: var(--muted); }
+    .lacks p { color: var(--muted); }
+
+    .unit { padding: 0.3rem 0; }
+    .tag { font-size: 0.8rem; font-weight: normal; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 0.4rem; margin-left: 0.25rem; }
+    .answer { color: var(--good); }
+    .answer + .answer::before { content: ", "; color: var(--muted); }
+    .answer.none { color: var(--warn); }
+    .answer.extra { display: none; }
+    .unit.show-all .answer.extra { display: inline; }
+    .unit.show-all .more-answers { display: none; }
+    .more-answers { padding: 0 0.4rem; margin-left: 0.35rem; font-size: 0.85rem; color: var(--muted); background: transparent; }
+    .missing-top { color: var(--warn); font-weight: 700; }
+    .u-info { display: block; padding-left: 1rem; }
+    .regional .u-info { display: none; }
+    .mechanic { display: block; color: var(--muted); }
+    .delta { display: block; color: var(--warn); font-size: 0.9rem; }
+    .legend { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem; }
+    details { margin-top: 0.6rem; }
+    summary { cursor: pointer; color: var(--muted); }
+    .card.unknown { color: var(--warn); }
+
+    /* Wide card (one opponent on a PC monitor): overview on the left, units as a three-column table on the right */
+    @container card (min-width: 860px) {
+      .card-body { display: grid; grid-template-columns: minmax(19rem, 2fr) 5fr; column-gap: 2rem; align-items: start; margin-top: 0.75rem; }
+      .card-body > section, .card-body > details { grid-column: 1; }
+      .card-body > .expect { grid-column: 1 / -1; margin-top: 0; }
+      .card-body > .military { border-top: 0; margin-top: 0.4rem; }
+      .card-body > .units { grid-column: 2; grid-row: 2 / span 12; border-top: 0; margin-top: 0.4rem; }
+      .unit { display: grid; grid-template-columns: 12rem minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 1.5rem; align-items: start; padding: 0.55rem 0.6rem; border-top: 1px solid var(--border); }
+      .unit:hover { background: var(--bg-row); }
+      .u-name { grid-column: 1; grid-row: 1; }
+      .u-info, .regional .u-info { grid-column: 2; grid-row: 1; display: block; padding-left: 0; }
+      .u-answer { grid-column: 3; grid-row: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 1rem; }
+      .u-name .tag { display: table; margin: 0.2rem 0 0; }
+      .mechanic { color: var(--text); }
+      .delta { color: var(--muted); margin-top: 0.15rem; }
+      .answer.extra { display: inline; }
+      .answer + .answer::before { content: none; }
+      .more-answers { display: none; }
+      .more-units { margin-top: 0; }
+      .more-units[open] > summary { display: none; }
+      .legend { padding-left: 0.6rem; }
     }
 
-    .peak-timing-header {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin-bottom: 0.15rem;
+    footer { padding: 0.75rem 1rem; text-align: center; font-size: 0.85rem; color: var(--muted); }
+    .more { padding: 0.75rem 1rem 0; text-align: center; font-size: 0.9rem; }
+    .more a { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .keys, .brand { display: none; }
+      .field { flex: 1 1 0; }
+      .field.you input, .field.opp input { width: 100%; }
+      .card { max-width: 48rem; }
     }
-
-    .peak-timing-age {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--danger);
-      text-transform: uppercase;
-    }
-
-    .peak-timing-title {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-
-    .peak-timing-text {
-      font-size: 0.8rem;
-      color: var(--text-primary);
-      margin-bottom: 0.15rem;
-    }
-
-    .peak-timing-warning-text {
-      font-size: 0.75rem;
-      color: var(--warning);
-      font-weight: 500;
-    }
-
-    /* Power spikes */
-    .power-spikes {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-      margin-top: 0.2rem;
-    }
-
-    .power-spike-item {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      padding-left: 0.8rem;
-      position: relative;
-    }
-
-    .power-spike-item::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-    }
-
-    /* Counter with civ bonus highlight */
-    .counter-item.civ-bonus {
-      border-left: 3px solid var(--success);
-    }
-
-    .civ-bonus-indicator {
-      font-size: 0.7rem;
-      color: var(--success);
-      font-weight: 600;
-    }
-
-    /* Responsive - mobile fallback */
-    @media (max-width: 768px) {
-      header {
-        padding: 1rem;
-      }
-
-      .header-content {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      h1 {
-        text-align: center;
-      }
-
-      .civ-selectors {
-        flex-direction: column;
-      }
-
-      .selector-group {
-        width: 100%;
-      }
-
-      select, input[type="text"] {
-        flex: 1;
-        min-width: 0;
-      }
-
-      .matchups-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .bonus-list {
-        grid-template-columns: 1fr;
-      }
-
-      .timing-grid {
-        flex-direction: column;
-      }
-
-      .timing-item.full-width {
-        flex: 1;
-      }
-    }
-
-    /* Scrollbar styling */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: var(--bg-primary);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent);
+    @media (max-width: 480px) {
+      header { padding: 0.4rem 0.5rem; }
+      .bar { gap: 0.4rem; }
+      .field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      input[type="text"] { padding: 0.35rem 0.5rem; }
+      button { padding: 0.35rem 0.5rem; }
+      main { padding: 0.5rem; }
+      .card { padding: 0.5rem 0.75rem; border-radius: 8px; }
+      .card h2 { font-size: 1.3rem; }
+      .card-body > section { padding: 0.35rem 0 0; margin-top: 0.35rem; }
+      .card-body > .expect { padding: 0.3rem 0.6rem; }
+      .card li { padding: 0.05rem 0; }
+      .card p, .card li { line-height: 1.3; }
+      .expect p { font-size: 1rem; }
+      .unit { padding: 0.1rem 0; }
+      .u-info { padding-left: 0; }
+      .mechanic { font-size: 0.85rem; }
+      .delta { display: none; }
+      .empty .hint { display: none; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-content">
-      <h1>AoE2 Matchup KB</h1>
-      <div class="civ-selectors">
-        <div class="selector-group">
-          <label for="your-civ">Your Civ:</label>
-          <select id="your-civ">
-            <option value="">Select your civilization...</option>
-          </select>
-        </div>
-        <div class="selector-group">
-          <label for="opponent-civ">Add Opponent:</label>
-          <select id="opponent-civ">
-            <option value="">Select opponent...</option>
-          </select>
-        </div>
-        <button class="btn btn-secondary" id="clear-all">Clear All</button>
+    <div class="bar">
+      <span class="brand">AoE2 Matchup</span>
+      <div class="field you">
+        <label for="you">You</label>
+        <input type="text" id="you" autocomplete="off" role="combobox" aria-controls="you-list" aria-expanded="false" placeholder="Your civ">
+        <ul class="options" id="you-list" role="listbox" hidden></ul>
       </div>
+      <div class="field opp">
+        <label for="opp">vs</label>
+        <input type="text" id="opp" autocomplete="off" autofocus role="combobox" aria-controls="opp-list" aria-expanded="false" placeholder="Opponent: type to search">
+        <ul class="options" id="opp-list" role="listbox" hidden></ul>
+      </div>
+      <button type="button" id="add" title="Keep the current card and add another opponent next to it">+ Compare</button>
+      <span class="keys">Just type a civ name · <kbd>↑</kbd><kbd>↓</kbd> <kbd>Enter</kbd> pick · <kbd>Esc</kbd> close</span>
     </div>
   </header>
-
   <main>
-    <div id="empty-state" class="empty-state">
-      <h2>Select your civilization and add opponents</h2>
-      <p>Choose your civ above, then add opponent civs to see matchup information.</p>
-      <div class="keyboard-hint">
-        <p>Keyboard shortcuts: <kbd>/</kbd> focus search &nbsp; <kbd>Esc</kbd> clear selection</p>
-      </div>
-    </div>
-    <div id="matchups-container" class="matchups-grid"></div>
+    <div id="cards" aria-live="polite"></div>
+    <p class="empty" id="empty"></p>
   </main>
+  <nav class="more"><a href="picker.html">Civ picker: best civs and 2v2 pairs by map and ELO</a></nav>
+  <footer id="foot"></footer>
 
-  <script src="civs-data.js"></script>
+  <script src="profiles-data.js"></script>
+  <script src="matchup.js"></script>
+  <script src="ui.js"></script>
   <script>
-    // State
-    let selectedYourCiv = localStorage.getItem('yourCiv') || '';
-    let selectedOpponents = JSON.parse(localStorage.getItem('opponents') || '[]');
+    (function () {
+      const $ = id => document.getElementById(id);
+      const empty = $('empty'), cardsEl = $('cards');
 
-    // DOM elements
-    const yourCivSelect = document.getElementById('your-civ');
-    const opponentCivSelect = document.getElementById('opponent-civ');
-    const clearAllBtn = document.getElementById('clear-all');
-    const emptyState = document.getElementById('empty-state');
-    const matchupsContainer = document.getElementById('matchups-container');
-
-    // Initialize
-    function init() {
-      populateCivDropdowns();
-      restoreState();
-      renderMatchups();
-      setupEventListeners();
-    }
-
-    function populateCivDropdowns() {
-      const options = CIV_NAMES.map(name => `<option value="${name}">${name}</option>`).join('');
-      yourCivSelect.innerHTML = '<option value="">Select your civilization...</option>' + options;
-      opponentCivSelect.innerHTML = '<option value="">Select opponent...</option>' + options;
-    }
-
-    function restoreState() {
-      if (selectedYourCiv) {
-        yourCivSelect.value = selectedYourCiv;
-      }
-    }
-
-    function setupEventListeners() {
-      yourCivSelect.addEventListener('change', (e) => {
-        selectedYourCiv = e.target.value;
-        localStorage.setItem('yourCiv', selectedYourCiv);
-        renderMatchups();
-      });
-
-      opponentCivSelect.addEventListener('change', (e) => {
-        if (e.target.value) {
-          addOpponent();
-        }
-      });
-
-      clearAllBtn.addEventListener('click', () => {
-        selectedOpponents = [];
-        localStorage.setItem('opponents', '[]');
-        renderMatchups();
-      });
-
-      // Keyboard shortcuts
-      document.addEventListener('keydown', (e) => {
-        if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') {
-          e.preventDefault();
-          opponentCivSelect.focus();
-        }
-        if (e.key === 'Escape') {
-          opponentCivSelect.value = '';
-          opponentCivSelect.blur();
-        }
-      });
-    }
-
-    function addOpponent() {
-      const opponent = opponentCivSelect.value;
-      if (opponent && !selectedOpponents.includes(opponent)) {
-        selectedOpponents.push(opponent);
-        localStorage.setItem('opponents', JSON.stringify(selectedOpponents));
-        renderMatchups();
-      }
-      opponentCivSelect.value = '';
-    }
-
-    function removeOpponent(civName) {
-      selectedOpponents = selectedOpponents.filter(c => c !== civName);
-      localStorage.setItem('opponents', JSON.stringify(selectedOpponents));
-      renderMatchups();
-    }
-
-    function renderMatchups() {
-      if (!selectedYourCiv || selectedOpponents.length === 0) {
-        emptyState.style.display = 'block';
-        matchupsContainer.innerHTML = '';
+      if (typeof PROFILES === 'undefined') {
+        document.querySelector('header').hidden = true;
+        empty.className = 'error';
+        empty.textContent = 'Data not loaded: profiles-data.js is missing. Run npm run build.';
         return;
       }
 
-      emptyState.style.display = 'none';
-      
-      const yourCivData = CIVS_DATA[selectedYourCiv.toLowerCase()];
-      if (!yourCivData) {
-        matchupsContainer.innerHTML = '<p>Error: Could not find your civ data.</p>';
-        return;
+      const names = Object.keys(PROFILES.civs).sort();
+      $('foot').textContent = 'Tech tree data from SiegeEngineers/aoe2techtree, ' + String(PROFILES.meta.date).slice(0, 10);
+
+      let you = '', opps = [], adding = false;
+      try { you = localStorage.getItem('you') || ''; } catch (e) { /* shortcut: storage blocked (private mode), civ just will not persist */ }
+
+      // A link sets the matchup; an invalid civ in the link never replaces a valid saved one.
+      function readHash() {
+        const h = UI.parseHash(location.hash);
+        if (names.includes(h.you)) you = h.you;
+        if (names.includes(h.vs) && h.vs !== opps[0]) opps = [h.vs];
       }
+      readHash();
+      if (!names.includes(you)) you = '';
 
-      matchupsContainer.innerHTML = selectedOpponents
-        .map(opponent => renderMatchupCard(yourCivData, opponent))
-        .join('');
-
-      // Attach close button handlers
-      document.querySelectorAll('.close-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          removeOpponent(btn.dataset.civ);
+      function render() {
+        $('you').value = you;
+        $('add').classList.toggle('on', adding);
+        $('add').hidden = !opps.length;
+        cardsEl.innerHTML = you ? opps.map(o => UI.renderCard(PROFILES, you, o)).join('') : '';
+        // On a wide screen there is room for every unit row, so the "+N more" fold starts open.
+        if (matchMedia('(min-width: 900px)').matches) cardsEl.querySelectorAll('details.more-units').forEach(d => { d.open = true; });
+        if (opps.length > 1) [...cardsEl.children].forEach((card, i) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'close'; b.textContent = '×';
+          b.title = 'Remove ' + opps[i]; b.setAttribute('aria-label', 'Remove ' + opps[i]);
+          b.dataset.remove = opps[i];
+          card.append(b);
         });
-      });
-    }
-
-    function renderMatchupCard(yourCivData, opponentName) {
-      const matchup = yourCivData.matchups[opponentName];
-      if (!matchup) {
-        return `
-          <div class="matchup-card">
-            <div class="card-header">
-              <h3>${opponentName}</h3>
-              <button class="close-btn" data-civ="${opponentName}">&times;</button>
-            </div>
-            <div class="card-body">
-              <p>No matchup data available.</p>
-            </div>
-          </div>
-        `;
+        empty.hidden = !!(you && opps.length);
+        empty.innerHTML = !you
+          ? 'Pick your civ first.<span class="hint">Type its name in the <b>You</b> box. It is remembered for next time.</span>'
+          : 'Who are you playing against?<span class="hint">Just start typing the opponent civ, then press <kbd>Enter</kbd>.</span>';
+        history.replaceState(null, '', UI.formatHash({ you, vs: opps[0] || '' }));
       }
 
-      const civType = matchup.opponentDescription?.type || '';
-      const uuCategories = matchup.opponentUniqueUnitCategories;
-      const peakTiming = matchup.opponentPeakTiming;
+      // Type-ahead: input + filtered list. Arrows move, Enter picks the highlighted match, click picks any.
+      function picker(input, list, onPick) {
+        let matches = [], active = 0;
+        const paint = () => {
+          [...list.children].forEach((li, i) => { li.classList.toggle('active', i === active); li.setAttribute('aria-selected', String(i === active)); });
+          if (list.children[active]) list.children[active].scrollIntoView({ block: 'nearest' });
+        };
+        const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); };
+        const show = () => {
+          matches = UI.matchCivs(input.value, names);
+          active = 0;
+          list.replaceChildren(...matches.map(n => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = n; return li; }));
+          list.hidden = !matches.length;
+          input.setAttribute('aria-expanded', String(!list.hidden));
+          paint();
+        };
+        const pick = n => { close(); onPick(n); };
+        input.addEventListener('input', show);
+        // Open on focus only with text, in compare mode, or before any opponent is picked; refocus must not cover the card.
+        input.addEventListener('focus', () => { input.select(); if (input.value || adding || !opps.length) show(); });
+        input.addEventListener('blur', () => setTimeout(() => {
+          if (document.activeElement === input) return;
+          close();
+          input.value = input === $('you') ? you : '';
+        }, 150));
+        input.addEventListener('keydown', e => {
+          if (e.key === 'Escape') { input.blur(); return; }
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (list.hidden) { show(); return; }
+            active = (active + (e.key === 'ArrowDown' ? 1 : matches.length - 1)) % matches.length;
+            paint();
+            return;
+          }
+          if (e.key === 'Enter' && !list.hidden && matches[active]) { e.preventDefault(); pick(matches[active]); }
+        });
+        list.addEventListener('mousemove', e => {
+          const i = [...list.children].indexOf(e.target);
+          if (i >= 0 && i !== active) { active = i; paint(); }
+        });
+        // preventDefault on every mousedown in the list keeps focus in the input, so the scrollbar can be dragged.
+        list.addEventListener('mousedown', e => { e.preventDefault(); if (e.target.tagName === 'LI') pick(e.target.textContent); });
+      }
 
-      return `
-        <div class="matchup-card">
-          <div class="card-header">
-            <h3>
-              ${opponentName}
-              ${civType ? `<span class="civ-type-badge">${civType}</span>` : ''}
-            </h3>
-            <button class="close-btn" data-civ="${opponentName}">&times;</button>
-          </div>
-          <div class="card-body">
-            ${peakTiming ? `
-              <div class="peak-timing-warning">
-                <div class="peak-timing-header">
-                  <span class="peak-timing-age">${peakTiming.peakAge} Peak</span>
-                  <span class="peak-timing-title">Their Timing</span>
-                </div>
-                <div class="peak-timing-text">${peakTiming.timing}</div>
-                <div class="peak-timing-warning-text">${peakTiming.warning}</div>
-              </div>
-            ` : ''}
+      picker($('you'), $('you-list'), n => {
+        you = n;
+        try { localStorage.setItem('you', n); } catch (e) { /* see above */ }
+        render();
+        $('opp').focus();
+      });
+      picker($('opp'), $('opp-list'), n => {
+        opps = adding ? opps.concat(n).filter((x, i, a) => a.indexOf(x) === i) : [n];
+        const added = adding;
+        adding = false;
+        render();
+        $('opp').value = '';
+        $('opp').focus();
+        if (added) cardsEl.lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
 
-            ${matchup.opponentUniqueUnit ? `
-              <div class="section">
-                <span class="unique-unit">
-                  <span class="unique-unit-label">Unique Unit:</span>
-                  <span class="unique-unit-name">${matchup.opponentUniqueUnit}</span>
-                </span>
-                ${uuCategories && uuCategories.description ? `
-                  <div class="unique-unit-description">${uuCategories.description}</div>
-                ` : ''}
-                ${uuCategories && uuCategories.categories ? `
-                  <div class="unique-unit-categories">
-                    ${uuCategories.categories.map(cat => `<span class="unit-category-tag">${cat}</span>`).join('')}
-                  </div>
-                ` : ''}
-              </div>
-            ` : ''}
+      $('add').addEventListener('click', () => { adding = !adding; render(); $('opp').focus(); });
 
-            <div class="section">
-              <div class="section-title">Bonuses</div>
-              <ul class="bonus-list">
-                ${matchup.allBonuses.map(b => `<li>${b}</li>`).join('')}
-              </ul>
-            </div>
+      cardsEl.addEventListener('click', e => {
+        const remove = e.target.closest('[data-remove]');
+        if (remove) { opps = opps.filter(o => o !== remove.dataset.remove); render(); return; }
+        const more = e.target.closest('.more-answers');
+        if (more) more.closest('.unit').classList.add('show-all');
+      });
 
-            ${matchup.opponentStrengths && matchup.opponentStrengths.length > 0 ? `
-              <div class="section">
-                <div class="section-title">Their Strengths</div>
-                ${matchup.opponentStrengths.map(s => `
-                  <div class="strength-item">
-                    <span class="strength-unit">${s.unit}</span>
-                    <span class="strength-reason">${s.reason}</span>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
+      // Typing anywhere (or "/") jumps to the opponent box, so alt-tab + type is enough mid-game.
+      document.addEventListener('keydown', e => {
+        if (/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === '/') { e.preventDefault(); $('opp').focus(); }
+        else if (/^[a-z]$/i.test(e.key) && you) $('opp').focus();
+      });
 
-            ${matchup.counters && matchup.counters.length > 0 ? `
-              <div class="section">
-                <div class="section-title">Your Counters</div>
-                ${matchup.counters.slice(0, 5).map(c => `
-                  <div class="counter-item ${c.civBonus ? 'civ-bonus' : ''}">
-                    <div class="counter-header">
-                      <span class="counter-against">${c.against}</span>
-                      <span class="counter-arrow">←</span>
-                      <span class="counter-use">${c.use}</span>
-                      ${c.civBonus ? '<span class="civ-bonus-indicator">CIV BONUS</span>' : ''}
-                    </div>
-                    <div class="counter-reason">${c.reason}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
+      window.addEventListener('hashchange', () => { readHash(); render(); });
 
-            ${matchup.timingWindows ? `
-              <div class="section">
-                <div class="section-title">Timing Windows</div>
-                <div class="timing-grid">
-                  <div class="timing-item">
-                    <div class="timing-label">Your Strength</div>
-                    <div class="timing-value">${matchup.timingWindows.yourStrength}</div>
-                    ${matchup.timingWindows.yourPowerSpikes && matchup.timingWindows.yourPowerSpikes.length > 0 ? `
-                      <div class="power-spikes">
-                        ${matchup.timingWindows.yourPowerSpikes.slice(0, 2).map(s => `<div class="power-spike-item">${s}</div>`).join('')}
-                      </div>
-                    ` : ''}
-                  </div>
-                  <div class="timing-item">
-                    <div class="timing-label">Their Strength</div>
-                    <div class="timing-value">${matchup.timingWindows.opponentStrength}</div>
-                    ${matchup.timingWindows.opponentPowerSpikes && matchup.timingWindows.opponentPowerSpikes.length > 0 ? `
-                      <div class="power-spikes">
-                        ${matchup.timingWindows.opponentPowerSpikes.slice(0, 2).map(s => `<div class="power-spike-item">${s}</div>`).join('')}
-                      </div>
-                    ` : ''}
-                  </div>
-                  <div class="timing-item full-width">
-                    <div class="timing-label">Key Timing</div>
-                    <div class="timing-value highlight">${matchup.timingWindows.keyTiming}</div>
-                  </div>
-                </div>
-              </div>
-            ` : ''}
-
-            ${matchup.strategy ? `
-              <div class="section">
-                <div class="section-title">Strategy</div>
-                <div class="strategy-text">${matchup.strategy}</div>
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      `;
-    }
-
-    // Initialize when DOM is ready
-    document.addEventListener('DOMContentLoaded', init);
+      render();
+      (you ? $('opp') : $('you')).focus();
+    })();
   </script>
 </body>
 </html>
