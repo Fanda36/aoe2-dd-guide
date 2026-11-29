@@ -5,15 +5,17 @@
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const list = items => '<ul>' + items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>';
-  const techList = techs => '<ul>' + techs.map(t => '<li><b class="tech-name">' + esc(t.name) + '</b>: ' + esc(t.effect) + '</li>').join('') + '</ul>';
+  // Decorative icon before a unit or tech name (the name is always beside it, so alt stays empty); nothing when the id is unknown.
+  const icon = (icons, kind, name) => icons && Object.hasOwn(icons[kind + 's'], name) ? '<img class="icon" src="icons/' + kind + '/' + icons[kind + 's'][name] + '.png" alt="" width="24" height="24" loading="lazy">' : '';
+  const techList = (techs, icons) => '<ul>' + techs.map(t => '<li class="tech">' + icon(icons, 'tech', t.name) + '<span><b class="tech-name">' + esc(t.name) + '</b>: ' + esc(t.effect) + '</span></li>').join('') + '</ul>';
 
   // All answers are rendered; those past MAX_ANSWERS carry "extra" so narrow layouts can fold them behind the +N button.
-  function answerHtml(userProfile, unit) {
+  function answerHtml(userProfile, unit, icons) {
     const r = Matchup.answers(userProfile, unit);
     if (r.none) return '<span class="answer none">no standard answer in your tree</span>';
     const spans = r.lines.map((l, i) => {
       const txt = l.castle && l.imperial && l.castle !== l.imperial ? l.castle + ' → ' + l.imperial : (l.imperial || l.castle);
-      return '<span class="answer' + (i >= MAX_ANSWERS ? ' extra' : '') + '">' + esc(txt) +
+      return '<span class="answer' + (i >= MAX_ANSWERS ? ' extra' : '') + '">' + icon(icons, 'unit', l.imperial || l.castle) + esc(txt) +
         (l.missingTop ? ' <span class="missing-top" role="img" title="' + NO_TOP + '" aria-label="' + NO_TOP + '">*</span>' : '') + '</span>';
     });
     const extra = r.lines.length - MAX_ANSWERS;
@@ -21,11 +23,11 @@
   }
 
   // Order in the markup is name, answer, info: narrow layouts read it top to bottom, wide layouts place the three as table columns.
-  function unitRow(userProfile, u) {
+  function unitRow(userProfile, u, icons) {
     const unique = u.group === 'unique';
     const info = (u.mechanic ? '<span class="mechanic">' + esc(u.mechanic) + '</span>' : '') + (u.delta ? '<span class="delta">' + esc(u.delta) + '</span>' : '');
-    return '<li class="unit ' + esc(u.group) + '"><span class="u-name"><b class="unit-name">' + esc(u.name) + '</b>' + (unique ? ' <span class="tag">unique</span>' : '') + '</span> ' +
-      '<span class="u-answer">' + answerHtml(userProfile, u) + '</span>' + (info ? '<span class="u-info">' + info + '</span>' : '') + '</li>';
+    return '<li class="unit ' + esc(u.group) + '"><span class="u-name">' + icon(icons, 'unit', u.name) + '<span><b class="unit-name">' + esc(u.name) + '</b>' + (unique ? ' <span class="tag">unique</span>' : '') + '</span></span> ' +
+      '<span class="u-answer">' + answerHtml(userProfile, u, icons) + '</span>' + (info ? '<span class="u-info">' + info + '</span>' : '') + '</li>';
   }
 
   function renderCard(PROFILES, userCiv, opponentCiv) {
@@ -37,19 +39,18 @@
     if (expect.length) out.push('<section class="expect">' + expect.map((t, i) => '<p class="' + (i || !opp.expect ? 'peak' : 'expect-line') + '">' + esc(t) + '</p>').join('') + '</section>');
     if (opp.bonuses.military.length) out.push('<section class="military"><h3>Military bonuses</h3>' + list(opp.bonuses.military) + '</section>');
     if (opp.units.length) {
-      const rows = opp.units.map(u => unitRow(me, u));
+      const rows = opp.units.map(u => unitRow(me, u, PROFILES.icons));
       const legend = rows.some(r => r.includes('class="missing-top"')) ? '<p class="legend"><span class="missing-top">*</span> ' + NO_TOP + '</p>' : '';
       out.push('<section class="units"><h3>Units to watch <span class="h-note">green = your answer as ' + esc(me.name) + '</span></h3><ul>' + rows.slice(0, MAX_UNITS).join('') + '</ul>' +
         (rows.length > MAX_UNITS ? '<details class="more-units"><summary>+' + (rows.length - MAX_UNITS) + ' more</summary><ul>' + rows.slice(MAX_UNITS).join('') + '</ul></details>' : '') + legend + '</section>');
     }
     const major = opp.techs.filter(t => !t.minor), minor = opp.techs.filter(t => t.minor);
-    if (major.length) out.push('<section class="techs"><h3>Unique techs</h3>' + techList(major) + '</section>');
+    if (major.length) out.push('<section class="techs"><h3>Unique techs</h3>' + techList(major, PROFILES.icons) + '</section>');
     if (opp.lacks.length) out.push('<section class="lacks"><h3>They lack</h3><p>' + opp.lacks.slice(0, MAX_LACKS).map(esc).join(', ') + '</p></section>');
-    const more = [];
-    if (opp.bonuses.other.length) more.push('<h4>Other bonuses</h4>' + list(opp.bonuses.other));
-    if (opp.teamBonus) more.push('<h4>Team bonus</h4><p>' + esc(opp.teamBonus) + '</p>');
-    if (minor.length) more.push('<h4>Minor techs</h4>' + techList(minor));
-    if (more.length) out.push('<details class="other"><summary>Other bonuses, team bonus, minor techs</summary>' + more.join('') + '</details>');
+    // Always visible: a fold costs a click mid-game, so the lower-priority facts are only dimmed, never hidden.
+    if (opp.bonuses.other.length) out.push('<section class="other"><h3>Other bonuses</h3>' + list(opp.bonuses.other) + '</section>');
+    if (opp.teamBonus) out.push('<section class="team"><h3>Team bonus</h3><p>' + esc(opp.teamBonus) + '</p></section>');
+    if (minor.length) out.push('<section class="minor"><h3>Minor techs</h3>' + techList(minor, PROFILES.icons) + '</section>');
     out.push('</div></div>');
     return out.join('');
   }

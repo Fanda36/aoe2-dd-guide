@@ -11,12 +11,15 @@ test('sections appear in order and no banned words anywhere', () => {
   for (const opp of names) {
     const h = UI.renderCard(P, 'Aztecs', opp);
     assert.ok(!/Strategy|Timing|difficulty/.test(h), opp);
-    assert.strictEqual((h.match(/<details class="other"/g) || []).length, P.civs[opp].teamBonus || P.civs[opp].bonuses.other.length || P.civs[opp].techs.some(t => t.minor) ? 1 : 0);
+    const c = P.civs[opp];
+    for (const [cls, want] of [['other', c.bonuses.other.length], ['team', c.teamBonus], ['minor', c.techs.some(t => t.minor)]])
+      assert.strictEqual((h.match(new RegExp('<section class="' + cls + '"', 'g')) || []).length, want ? 1 : 0, opp + ' ' + cls);
+    assert.ok(!h.includes('<details class="other"'), 'other bonuses are never folded');
     assert.ok(!/<details[^>]* open/.test(h));
-    const marks = ['class="expect"', 'class="military"', 'class="units"', 'class="techs"', 'class="lacks"', 'class="other"'];
+    const marks = ['class="expect"', 'class="military"', 'class="units"', 'class="techs"', 'class="lacks"', 'class="other"', 'class="team"', 'class="minor"'];
     const pos = marks.map(m => h.indexOf(m)).filter(i => i >= 0);
     assert.deepStrictEqual(pos, [...pos].sort((a, b) => a - b), opp);
-    if (pos.length === 6) full++;
+    if (pos.length === 8) full++;
   }
   assert.ok(full > 0);
 });
@@ -84,7 +87,7 @@ test('lacks render as one comma-separated line, not a list', () => {
 test('empty sections omitted, lacks capped at 6, text escaped', () => {
   const base = { ...P.civs.Armenians, name: '<b>x</b>', peak: null, expect: '', units: [], techs: [], teamBonus: '', bonuses: { military: [], other: [] }, lacks: ['1', '2', '3', '4', '5', '6', '7', '8'] };
   const h = UI.renderCard({ civs: { A: P.civs.Aztecs, B: base } }, 'A', 'B');
-  assert.ok(!/class="(expect|military|units|techs|other)"/.test(h));
+  assert.ok(!/class="(expect|military|units|techs|other|team|minor)"/.test(h));
   assert.ok(h.includes('1, 2, 3, 4, 5, 6') && !h.includes('7'));
   assert.ok(h.includes('&lt;b&gt;x&lt;/b&gt;') && !h.includes('<b>x</b>'));
 });
@@ -110,4 +113,16 @@ test('hash round-trips names with spaces', () => {
   const x = { you: 'Holy Roman Empire', vs: 'Gurjaras & Co' };
   assert.deepStrictEqual(UI.parseHash(UI.formatHash(x)), x);
   assert.deepStrictEqual(UI.parseHash(''), { you: '', vs: '' });
+});
+
+test('unit rows, answers and techs carry an icon whose file exists', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const h = UI.renderCard(P, 'Britons', 'Gurjaras');
+  for (const cls of ['u-name', 'answer', 'tech']) assert.match(h, new RegExp('class="' + cls + '"><img class="icon" src="icons/(unit|tech)/\\d+\\.png" alt=""'));
+  for (const [kind, ids] of [['unit', P.icons.units], ['tech', P.icons.techs]])
+    for (const [name, id] of Object.entries(ids)) assert.ok(fs.existsSync(path.join(__dirname, '..', 'icons', kind, id + '.png')), 'run npm run icons: ' + name);
+  for (const c of Object.values(P.civs)) {
+    for (const u of c.units) assert.ok(u.name in P.icons.units, u.name);
+    for (const t of c.techs) assert.ok(t.name in P.icons.techs, t.name);
+  }
 });

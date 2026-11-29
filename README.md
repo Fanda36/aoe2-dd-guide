@@ -11,7 +11,9 @@ For the opponent civ, in this order:
 - Units to watch, each with your own civ's answer (and a warning if your top upgrade is missing)
 - Unique techs
 - What they lack
-- Collapsed: other bonuses, team bonus, minor techs
+- Other bonuses, team bonus, minor techs (always shown, dimmed)
+
+Each part is its own panel. Units, your answers and techs carry their game icon.
 
 ## Using it
 
@@ -49,6 +51,7 @@ Regenerate the statistics with `npm run stats` (needs `npm install` once, for Du
 | `game-knowledge.js`, `hidden-bonuses.js` | Hand-written game knowledge the build merges in |
 | `fetch-upstream.js`, `lib/upstream.js` | Downloads the tech tree into `upstream/` |
 | `build-profiles.js` | Builds `profiles-data.js` from `upstream/` and the game knowledge |
+| `fetch-icons.js`, `icons/` | Downloads the unit and tech icons the profiles refer to (`npm run icons`, after a build that adds units or techs) |
 | `picker.html`, `picker-logic.js` | The civ picker page and its ranking logic |
 | `picker-data.json` | Generated match statistics (do not edit) |
 | `fetch-matches.js` | Keeps the local cache of daily match dumps in `stats-cache/` |

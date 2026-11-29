@@ -5,6 +5,7 @@
   "scripts": {
     "fetch": "node fetch-upstream.js",
     "build": "node build-profiles.js && node --test",
+    "icons": "node fetch-icons.js",
     "check": "node --test",
     "test": "node --test",
     "serve": "npx serve .",
