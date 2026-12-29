@@ -45,6 +45,14 @@ test('unit rows: name, answer, then info; unique rows are tagged and show the de
   assert.ok(row.includes('class="mechanic"') && !row.includes('class="delta"') && !row.includes('class="tag"'));
 });
 
+test('Franks card lists the signature Knight first, tagged common, with its info visible', () => {
+  const h = UI.renderCard(P, 'Britons', 'Franks');
+  const rows = h.match(/<li class="unit [^"]*">/g);
+  assert.strictEqual(rows[0], '<li class="unit signature">');
+  const first = h.match(/<li class="unit signature">.*?<\/li>/)[0];
+  assert.ok(first.includes('<b class="unit-name">Knight</b> <span class="tag">common</span>') && first.includes('class="u-info"'));
+});
+
 test('no answer text and missing-top marker', () => {
   const fake = { civs: { A: { ...P.civs.Aztecs, tree: [] }, B: { ...P.civs.Armenians, units: [{ name: 'X', group: 'regional', mechanic: '', weakVs: ['Monks'], delta: null }] } } };
   assert.ok(UI.renderCard(fake, 'A', 'B').includes('no standard answer in your tree'));
@@ -125,4 +133,78 @@ test('unit rows, answers and techs carry an icon whose file exists', () => {
     for (const u of c.units) assert.ok(u.name in P.icons.units, u.name);
     for (const t of c.techs) assert.ok(t.name in P.icons.techs, t.name);
   }
+});
+
+const scoreFake = (units, tree = ['Spearman', 'Halberdier', 'Skirmisher', 'Crossbowman', 'Monk']) =>
+  ({ civs: { A: { ...P.civs.Aztecs, tree }, B: { ...P.civs.Armenians, units } } });
+const X = (name, weakVs, scores) => ({ name, group: 'regional', mechanic: '', weakVs, delta: null, ...(scores ? { scores } : {}) });
+const answerNames = h => h.match(/<span class="u-answer">(.*?)<\/span><span class="u-info"|<span class="u-answer">(.*?)<\/li>/)[0].split('<span class="answer').slice(1).map(s => s.replace(/<[^>]*>/g, '').replace(/^[^>]*>/, '').replace(/\+\d+[*\s]*$|[*\s]+$/, '').trim());
+
+test('answers show a score badge, sorted best first, unscored last, CAP as x10+, with the estimate tooltip', () => {
+  const sc = { castle: { Spearman: 0.5, Skirmisher: 10, Crossbowman: 4.2 }, imperial: { Halberdier: 1 } };
+  const h = UI.renderCard(scoreFake([X('X', ['Monks', 'Spearman-line', 'Foot Archers', 'Skirmishers'], sc)]), 'A', 'B');
+  assert.deepStrictEqual(answerNames(h), ['Skirmisher ×10+', 'Crossbowman ×4.2', 'Spearman → Halberdier ×1.0', 'Monk']);
+  assert.ok(h.includes('title="Castle ×0.5 · Imperial ×1.0 — estimate: equal resources, generic Blacksmith/Bloodlines/Thumb Ring, their civ bonuses applied, yours not"'));
+  assert.ok(h.includes('title="Castle ×4.2 — estimate:'));
+});
+
+test('answers render a Feudal -> Castle -> Imperial chain, repeats collapsed, Feudal score first in the tooltip', () => {
+  const tree = ['Man-at-Arms', 'Spearman', 'Pikeman', 'Halberdier', 'Skirmisher'];
+  const sc = { feudal: { Spearman: 2 }, castle: { Pikeman: 3 }, imperial: { Halberdier: 1 } };
+  const h = UI.renderCard(scoreFake([X('X', ['Spearman-line', 'Skirmishers'], sc)], tree), 'A', 'B');
+  assert.deepStrictEqual(answerNames(h), ['Spearman → Pikeman → Halberdier ×1.0', 'Skirmisher']);
+  assert.ok(h.includes('title="Feudal ×2.0 · Castle ×3.0 · Imperial ×1.0 — estimate:'));
+});
+
+test('a castle-only line shows that unit\'s imperial score when one exists', () => {
+  const sc = { castle: { Skirmisher: 10, Crossbowman: 4.2 }, imperial: { Skirmisher: 5.6 } };
+  const h = UI.renderCard(scoreFake([X('X', ['Skirmishers', 'Foot Archers'], sc)]), 'A', 'B');
+  assert.deepStrictEqual(answerNames(h), ['Skirmisher ×5.6', 'Crossbowman ×4.2']);
+  assert.ok(h.includes('title="Castle ×10+ · Imperial ×5.6 — estimate:'));
+});
+
+test('audited exception pairs get no badge; profiles without scores render in original order', () => {
+  const sc = { castle: { Crossbowman: 4.2, Spearman: 0.5 }, imperial: { Halberdier: 1 } };
+  const ex = UI.renderCard(scoreFake([X('Berserk', ['Spearman-line', 'Foot Archers'], sc)]), 'A', 'B');
+  assert.deepStrictEqual(answerNames(ex), ['Spearman → Halberdier ×1.0', 'Crossbowman']);
+  assert.ok(!ex.includes('Crossbowman <span class="score"'));
+  const none = UI.renderCard(scoreFake([X('X', ['Foot Archers', 'Spearman-line'])]), 'A', 'B');
+  assert.ok(!none.includes('class="score"'));
+  assert.deepStrictEqual(answerNames(none), ['Crossbowman', 'Spearman → Halberdier']);
+});
+
+test('the exception lookup finds the line id from the answer unit name', () => {
+  const sc = { castle: { Skirmisher: 3 }, imperial: {} };
+  const AE = require('../matchup.js').AUDIT_EXCEPTIONS;
+  AE.Fake = { skirmisher: 'test' };
+  try {
+    assert.ok(!UI.renderCard(scoreFake([X('Fake', ['Skirmishers'], sc)]), 'A', 'B').includes('class="score"'));
+    assert.ok(UI.renderCard(scoreFake([X('Other', ['Skirmishers'], sc)]), 'A', 'B').includes('class="score"'));
+  } finally { delete AE.Fake; }
+});
+
+test('a civ-scoped exception hides the badge for that civ only', () => {
+  const sc = { castle: { Skirmisher: 3 }, imperial: {} };
+  const AE = require('../matchup.js').AUDIT_EXCEPTIONS;
+  AE['B|Fake'] = { skirmisher: 'test' };
+  try {
+    const fake = scoreFake([X('Fake', ['Skirmishers'], sc)]);
+    const card = civ => UI.renderCard({ civs: { ...fake.civs, C: fake.civs.B } }, 'A', civ);
+    assert.ok(!card('B').includes('class="score"'));
+    assert.ok(card('C').includes('class="score"'));
+  } finally { delete AE['B|Fake']; }
+});
+
+test('hidden bonus chips: Italians Genoese Crossbowman line, empty list none, labels escaped', () => {
+  const h = UI.renderCard(P, 'Aztecs', 'Italians');
+  assert.ok(h.includes('<span class="hidden-bonus">Hidden bonus '));
+  assert.ok(h.includes('<span class="chip special">+5 Cavalry, Elephants · elite +7</span>'));
+  assert.ok(h.includes('<span class="chip structure">+4 Ships · elite +5</span>'));
+  const u = { ...P.civs.Italians.units[0] };
+  const card = (hb, extra) => UI.renderCard({ civs: { A: P.civs.Aztecs, B: { ...P.civs.Italians, units: [{ ...u, mechanic: '', delta: '', ...extra, hiddenBonuses: hb }] } } }, 'A', 'B');
+  assert.ok(card([{ labels: ['Buildings'], base: 0, elite: 2, group: 'structure', special: false }]).includes('<span class="chip structure">elite +2 Buildings</span>'));
+  assert.ok(!card([]).includes('hidden-bonus') && !card([]).includes('Hidden bonus'));
+  assert.ok(!card(undefined).includes('hidden-bonus'));
+  const e = card([{ labels: ['<b>&'], base: 3, elite: 3, group: 'unit', special: false }, { labels: ['Infantry'], base: -2, elite: -2, group: 'unit', special: false }]);
+  assert.ok(e.includes('class="u-info"') && e.includes('<span class="chip">+3 &lt;b&gt;&amp;</span>') && e.includes('<span class="chip neg">-2 Infantry</span>'));
 });

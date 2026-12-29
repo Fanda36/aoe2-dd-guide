@@ -9,6 +9,7 @@ For the opponent civ, in this order:
 - What to expect from them, and when they peak
 - Military bonuses
 - Units to watch, each with your own civ's answer (and a warning if your top upgrade is missing)
+  - each unit also lists its hidden attack bonuses (such as +5 vs Cavalry, with the elite value); unusual ones are highlighted
 - Unique techs
 - What they lack
 - Other bonuses, team bonus, minor techs (always shown, dimmed)
@@ -25,6 +26,9 @@ Open `index.html` in a browser (works from `file://`), or run `npm run serve`.
 - On a PC screen a single card uses the full width: overview on the left, and on the right a table of the opponent's units, what each one is, and your answers. On a phone the same card is a single column.
 - Your civ is saved in localStorage. Your civ and the primary opponent are in the URL hash, so a link restores the card.
 - The card is a single column and fits a 390px-wide phone screen.
+- Each answer shows a score like `×2.3` (an estimate of how much of their army's cost you destroy for each unit of your own cost lost, both sides spending the same resources, with generic upgrades, their civ bonuses applied, yours not; `×10+` is the cap) and answers are listed best first; Monk, Scorpion, Battle Elephant and Rocket Cart lines, and pairs where the model disagrees with the game text, have no score and come last.
+- Each answer shows its Feudal → Castle → Imperial upgrade chain (e.g. Spearman → Pikeman → Halberdier), so you see what to build now and what to upgrade into.
+- "Units to watch" starts with the opponent's most common units, tagged `common`, before their unique and regional units.
 - The footer shows the date of the tech tree data.
 
 ## Civ picker

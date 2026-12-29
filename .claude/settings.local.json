@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(curl -s -A 'Mozilla/5.0' 'https://ageofempires.fandom.com/wiki/Armor_class_\\(Age_of_Empires_II\\)?action=raw' -o dl/fandom.txt)",
+      "Bash(curl -s -A 'Mozilla/5.0' 'https://ageofempires.fandom.com/api.php?action=parse&page=Armor_class_\\(Age_of_Empires_II\\)&prop=wikitext&format=json' -o dl/fandom.json)",
+      "Bash(curl -sL 'https://archive.org/wayback/available?url=ageofempires.fandom.com/wiki/Armor_class_\\(Age_of_Empires_II\\)')",
+      "Bash(node -e \"const s=require\\('./upstream/strings.json'\\);for\\(const k of Object.keys\\(s\\).map\\(Number\\).filter\\(k=>k>=16990&&k<17100\\).sort\\(\\(a,b\\)=>a-b\\)\\)console.log\\(k,JSON.stringify\\(s[k]\\).slice\\(0,80\\)\\)\")",
+      "Bash(npm test *)",
+      "Bash(node -e \"const P=require\\('./profiles-data.js'\\);const c=P.civs['Franks'];console.log\\(Object.keys\\(P\\), Object.keys\\(c\\)\\);console.log\\(JSON.stringify\\({...c,units:c.units.slice\\(0,3\\)},null,1\\).slice\\(0,4000\\)\\)\")"
+    ]
+  }
+}

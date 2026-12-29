@@ -12,6 +12,67 @@ const BASELINE_UNITS = [
   'Villager', 'Trade Cart',
 ];
 
+// What a 1000 ELO opponent of each civ most often fields: 1-2 units, shown first on its card.
+// Names are BASELINE_UNITS or the civ's own regional rows; test/game-knowledge.test.js checks them against the tree.
+const SIGNATURE_UNITS = {
+  Armenians: ['Champion', 'Spearman'],
+  Aztecs: ['Eagle Scout', 'Archer'],
+  Bengalis: ['Scout Cavalry', 'Archer'],
+  Berbers: ['Camel Rider', 'Scout Cavalry'],
+  Bohemians: ['Spearman', 'Hand Cannoneer'],
+  Britons: ['Archer'],
+  Bulgarians: ['Man-at-Arms', 'Scout Cavalry'],
+  Burgundians: ['Knight', 'Scout Cavalry'],
+  Burmese: ['Man-at-Arms', 'Knight'],
+  Byzantines: ['Archer', 'Camel Rider'],
+  Celts: ['Man-at-Arms', 'Scout Cavalry'],
+  Chinese: ['Archer', 'Scout Cavalry'],
+  Cumans: ['Scout Cavalry', 'Cavalry Archer'],
+  Danes: ['Man-at-Arms', 'Knight'],
+  Dravidians: ['Archer', 'Man-at-Arms'],
+  Ethiopians: ['Archer'],
+  Franks: ['Knight', 'Scout Cavalry'],
+  Georgians: ['Knight', 'Scout Cavalry'],
+  Goths: ['Man-at-Arms', 'Spearman'],
+  Gurjaras: ['Camel Rider', 'Scout Cavalry'],
+  Hindustanis: ['Camel Rider', 'Hand Cannoneer'],
+  Huns: ['Scout Cavalry', 'Cavalry Archer'],
+  Incas: ['Archer', 'Spearman'],
+  Italians: ['Archer'],
+  Japanese: ['Man-at-Arms', 'Archer'],
+  Jurchens: ['Scout Cavalry', 'Steppe Lancer'],
+  Khitans: ['Scout Cavalry', 'Cavalry Archer'],
+  Khmer: ['Scout Cavalry', 'Battle Elephant'],
+  Koreans: ['Archer', 'Skirmisher'],
+  Lithuanians: ['Knight', 'Scout Cavalry'],
+  Magyars: ['Scout Cavalry', 'Cavalry Archer'],
+  Malay: ['Man-at-Arms', 'Battle Elephant'],
+  Malians: ['Man-at-Arms', 'Scout Cavalry'],
+  Mapuche: ['Spearman', 'Skirmisher'],
+  Mayans: ['Archer', 'Eagle Scout'],
+  Mongols: ['Scout Cavalry', 'Cavalry Archer'],
+  Muisca: ['Archer'],
+  Persians: ['Knight', 'Scout Cavalry'],
+  Poles: ['Knight', 'Scout Cavalry'],
+  Portuguese: ['Archer', 'Knight'],
+  Romans: ['Man-at-Arms', 'Scorpion'],
+  Saracens: ['Camel Rider', 'Archer'],
+  Saxons: ['Man-at-Arms', 'Spearman'],
+  Shu: ['Archer'],
+  Sicilians: ['Knight', 'Man-at-Arms'],
+  Slavs: ['Scout Cavalry', 'Knight'],
+  Spanish: ['Knight', 'Scout Cavalry'],
+  Tatars: ['Cavalry Archer', 'Scout Cavalry'],
+  Teutons: ['Knight', 'Man-at-Arms'],
+  Tupi: ['Archer'],
+  Turks: ['Scout Cavalry', 'Hand Cannoneer'],
+  Varangians: ['Knight', 'Scout Cavalry'],
+  Vietnamese: ['Archer', 'Skirmisher'],
+  Vikings: ['Man-at-Arms', 'Archer'],
+  Wei: ['Hei Guang Cavalry', 'Scout Cavalry'],
+  Wu: ['Man-at-Arms', 'Spearman'],
+};
+
 const EXCLUDED_UNITS = [
   'Liu Bei', 'Cao Cao', 'Sun Jian',
   'Konnik (Dismounted)', 'Elite Konnik (Dismounted)', 'Ratha (Melee)', 'Elite Ratha (Melee)',
@@ -238,4 +299,64 @@ const CIV_NOTES = {
   Wu: { expect: 'Infantry regenerates 10/15/30 HP per minute by age; Jian Swordsmen and Hei Guang Cavalry get +2 attack in Imperial Age.' },
 };
 
-module.exports = { BASELINE_UNITS, EXCLUDED_UNITS, LACK_ITEMS, UU_COUNTERPART, CIV_NOTES };
+// Attack-class (armor class) id -> label and group, for the bonus damage a unit row shows.
+const ARMOR_CLASS = {
+  1: { label: 'Infantry', group: 'unit' },
+  5: { label: 'Elephants', group: 'unit' },
+  8: { label: 'Cavalry', group: 'unit' },
+  15: { label: 'Archers', group: 'unit' },
+  19: { label: 'Unique units', group: 'unit' },
+  23: { label: 'Gunpowder', group: 'unit' },
+  25: { label: 'Monks', group: 'unit' },
+  27: { label: 'Spearmen', group: 'unit' },
+  28: { label: 'Cav archers', group: 'unit' },
+  29: { label: 'Eagles', group: 'unit' },
+  30: { label: 'Camels', group: 'unit' },
+  32: { label: 'Condottiero', group: 'unit' },
+  35: { label: 'Mamelukes', group: 'unit' },
+  38: { label: 'Skirmishers', group: 'unit' },
+  20: { label: 'Siege', group: 'structure' },
+  37: { label: 'Heavy siege', group: 'structure' },
+  17: { label: 'Rams', group: 'structure' },
+  11: { label: 'Buildings', group: 'structure' },
+  21: { label: 'Std. buildings', group: 'structure' },
+  13: { label: 'Stone defenses', group: 'structure' },
+  22: { label: 'Walls & gates', group: 'structure' },
+  26: { label: 'Castles', group: 'structure' },
+  16: { label: 'Ships', group: 'structure' },
+  41: { label: 'Fire ships', group: 'structure' },
+  60: { label: 'Long-range ships', group: 'structure' },
+  18: { label: 'Trees', group: 'structure' },
+};
+// 3 and 4 are the base melee and pierce damage. shortcut: 39 (all mounted units have -3 vs it) only matters via the Royal Heirs tech's special mechanic, so it is not shown; upgrade if that mechanic gets modelled.
+const IGNORED_ATTACK_CLASSES = [3, 4, 39];
+
+// Threat-side civ unit bonuses (decision 8). `source` is the exact upstream bonus line. Target: `groups` (lib/combat.js unit groups) and/or `units` (names without "Elite "/"Heavy ").
+// `ages` lists the ages the entry applies to ('none' = Dark). Each stat is a number (every listed age) or an array parallel to `ages`.
+// Units: hp = +% of base HP, cost = -% cost, reload = attack +% faster, armM/armP/range/atk = flat additions (atk goes on the unit's melee or pierce attack).
+// shortcut: only HP, cost, attack speed, armour, range and attack are modelled (not buildings, speed or conditional bonuses); upgrade when a bonus outside those matters.
+// shortcut: Barracks/Stable units are approximated by group (infantry, cavalry), so Eagles count as Barracks units and Elephants as Stable units (the Malians entry lists Barracks units by name, so the Castle-trained Gbeto gets nothing); Foot Archers include Skirmishers; split by name if it skews a score.
+const ALL = ['feudal', 'castle', 'imperial'];
+const SPEAR = ['Spearman', 'Pikeman', 'Halberdier'];
+const BARRACKS = ['Militia', 'Man-at-Arms', 'Long Swordsman', 'Two-Handed Swordsman', 'Champion', ...SPEAR, 'Eagle Scout', 'Eagle Warrior'];
+const SCOUT = ['Scout Cavalry', 'Light Cavalry', 'Hussar'];
+const CIV_UNIT_MODS = {
+  Franks: [{ source: 'Mounted Units +20% HP starting in Feudal Age', groups: ['cavalry', 'cavArcher'], ages: ALL, hp: 20 }],
+  Byzantines: [{ source: 'Camel Riders, Skirmishers and Spearman-line cost -25%', units: ['Camel Rider', 'Skirmisher', ...SPEAR], ages: ['none', ...ALL], cost: 25 }],
+  Mayans: [{ source: 'Foot Archers cost -10/20/30% in Feudal/Castle/Imperial Age', groups: ['footArcher'], ages: ALL, cost: [10, 20, 30] }],
+  Huns: [{ source: 'Cavalry Archers cost -10/20% in Castle/Imperial Age', groups: ['cavArcher'], ages: ['castle', 'imperial'], cost: [10, 20] }],
+  Berbers: [{ source: 'Stable Units cost -15/20% in Castle/Imperial Age', groups: ['cavalry'], ages: ['castle', 'imperial'], cost: [15, 20] }],
+  Mongols: [{ source: 'Cavalry Archers attack +25% faster', groups: ['cavArcher'], ages: ['none', ...ALL], reload: 25 }],
+  Britons: [{ source: 'Foot Archers +1/+2 range in Castle/Imperial Age', groups: ['footArcher'], ages: ['castle', 'imperial'], range: [1, 2] }],
+  Ethiopians: [{ source: 'Foot Archers attack +18% faster', groups: ['footArcher'], ages: ['none', ...ALL], reload: 18 }],
+  Vikings: [{ source: 'Infantry +20% HP starting in Feudal Age', groups: ['infantry'], ages: ALL, hp: 20 }],
+  Teutons: [{ source: 'Infantry and Mounted Units +1/+2 melee armor in Castle/Imperial Age', groups: ['infantry', 'cavalry', 'cavArcher'], ages: ['castle', 'imperial'], armM: [1, 2] }],
+  Malians: [{ source: 'Barracks Units +1/+2/+3 pierce armor in Feudal/Castle/Imperial Age', units: BARRACKS, ages: ALL, armP: [1, 2, 3] }],
+  Goths: [{ source: 'Infantry costs -15/20/25/30% in Dark/Feudal/Castle/Imperial Age', groups: ['infantry'], ages: ['none', ...ALL], cost: [15, 20, 25, 30] }],
+  Turks: [
+    { source: 'Gunpowder Units +25% HP', groups: ['gunpowder'], ages: ['none', ...ALL], hp: 25 },
+    { source: 'Scout Cavalry-line +1 pierce armor and upgrades free', units: SCOUT, ages: ['none', ...ALL], armP: 1 },
+  ],
+};
+
+module.exports = { CIV_UNIT_MODS, BASELINE_UNITS, SIGNATURE_UNITS, EXCLUDED_UNITS, LACK_ITEMS, UU_COUNTERPART, CIV_NOTES, ARMOR_CLASS, IGNORED_ATTACK_CLASSES };

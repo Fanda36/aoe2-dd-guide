@@ -3,7 +3,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { unitName, techName, parseCivHelp, unitHelp, parseUnitHelp } = require('./lib/upstream.js');
 const HIDDEN = require('./hidden-bonuses.js');
-const { BASELINE_UNITS, EXCLUDED_UNITS, LACK_ITEMS, UU_COUNTERPART, CIV_NOTES } = require('./game-knowledge.js');
+const { compact, score, GENERIC_TECHS } = require('./lib/combat.js');
+const Matchup = require('./matchup.js');
+const { BASELINE_UNITS, SIGNATURE_UNITS, EXCLUDED_UNITS, LACK_ITEMS, UU_COUNTERPART, CIV_NOTES, ARMOR_CLASS, IGNORED_ATTACK_CLASSES, CIV_UNIT_MODS } = require('./game-knowledge.js');
 
 // Upstream abbreviates some names ("E. Shrivamsha Rider"); the shared shape uses the full form.
 const fullName = (n) => n.replace(/^E\. /, 'Elite ').replace(/^H\. /, 'Heavy ');
@@ -44,6 +46,77 @@ function buildProfiles(data, strings, meta) {
     return (text && parseUnitHelp(text)) || { mechanic: '', weakVs: [] };
   };
 
+  // lowest-ID upstream unit with this name, compacted (null if unmodelled or unknown)
+  const answerCache = {};
+  const answerOf = (name) => {
+    if (!(name in answerCache)) { const u = byName(name); answerCache[name] = u ? compact(u, name) : null; }
+    return answerCache[name];
+  };
+  // last form of the upgrade chain within this civ's own units
+  const lastForm = (name, land) => {
+    for (;;) {
+      const next = [...land.keys()].find((k) => k !== name && parentOf(k) === name);
+      if (!next) return name;
+      name = next;
+    }
+  };
+  // Feudal Age threats: the base form is a FEUDAL name (Eagle Scout included).
+  const feudalNames = Object.values(Matchup.FEUDAL).flat();
+  // Answer-unit scores per age, keyed by LINES answer name. `missing` is the generic techs the threat's civ lacks and `mods` its CIV_UNIT_MODS (answers keep every tech and get no mods). `forms` names the threat's form per age (null: none in that age): feudal and castle names vs the castle form (feudal only when a feudal form exists); castle, imperial and tops names vs the imperial form.
+  const scoresFor = (row, forms, land, missing, mods) => {
+    const scores = { castle: {}, imperial: {} };
+    const threatOf = (n) => (n ? compact(land.get(n), n) : null);
+    const [feudalThreat, castleThreat, impThreat] = [forms.feudal, forms.castle, forms.imperial].map(threatOf);
+    if (forms.feudal) scores.feudal = {};
+    for (const id of Matchup.lineIds(row)) {
+      const [castleNames, impNames, tops = []] = Matchup.LINES[id];
+      const put = (age, names, threat) => {
+        for (const n of names) {
+          const a = answerOf(n);
+          if (a && threat) scores[age][n] = score(a, threat, age, missing, mods);
+        }
+      };
+      if (forms.feudal) put('feudal', Matchup.FEUDAL[id] || [], feudalThreat);
+      put('castle', castleNames, castleThreat);
+      put('imperial', [...castleNames, ...impNames, ...tops], impThreat);
+    }
+    return scores;
+  };
+  // Threat forms of a signature row: the civ's best name in each tier of the LINES line holding the name (Knight -> Paladin).
+  const signatureForms = (name, land, fail) => {
+    const id = Object.keys(Matchup.LINES).find((k) => Matchup.LINES[k].some((t) => t.includes(name)));
+    if (!id) fail(`signature ${name} is in no LINES line`);
+    const bestOf = (names) => [...names].reverse().find((n) => land.has(n)) || null;
+    const [castleNames, impNames] = Matchup.LINES[id];
+    const castle = bestOf(castleNames);
+    return { feudal: Matchup.FEUDAL[id] ? bestOf(Matchup.FEUDAL[id]) : null, castle, imperial: bestOf(impNames) || castle };
+  };
+
+  // Non-base attack-class bonuses of a row: base and elite values, merged by equal values, ordered for display.
+  // shortcut: civ bonuses and unique techs that raise a bonus are not applied (they already show as bonus/tech text); upgrade if values must match in-game numbers.
+  const hiddenFor = (name, u, land, counter, fail) => {
+    const amounts = (x) => new Map((x.Attacks || []).filter((a) => a.Amount).map((a) => [a.Class, a.Amount]));
+    const base = amounts(u);
+    const elite = amounts(land.get(lastForm(name, land)));
+    const other = counter && amounts(counter);
+    const entries = [];
+    const upgraded = lastForm(name, land) !== name;
+    for (const cls of new Set([...base.keys(), ...elite.keys()])) {
+      if (IGNORED_ATTACK_CLASSES.includes(cls)) continue;
+      const k = ARMOR_CLASS[cls];
+      if (!k) fail(`${name}: attack class ${cls} is not in ARMOR_CLASS`);
+      const b = base.get(cls) ?? 0;
+      entries.push({ labels: [k.label], base: b, elite: upgraded ? elite.get(cls) ?? 0 : b, group: k.group, special: b !== 0 && (counter ? !(other.get(cls) >= b) : b >= 5) });
+    }
+    const rank = (e) => ((e.base || e.elite) < 0 ? 2 : e.group === 'unit' ? 0 : 1);
+    entries.sort((a, b) => rank(a) - rank(b) || b.base - a.base || b.elite - a.elite);
+    return entries.reduce((out, e) => {
+      const m = out.find((o) => ['base', 'elite', 'group', 'special'].every((f) => o[f] === e[f]));
+      if (m) m.labels.push(...e.labels); else out.push(e);
+      return out;
+    }, []);
+  };
+
   const civs = {};
   // name -> upstream id, for the icon files fetch-icons.js stores as icons/unit/<id>.png and icons/tech/<id>.png
   const icons = { units: {}, techs: {} };
@@ -77,18 +150,31 @@ function buildProfiles(data, strings, meta) {
     const isUnique = (name, uu) => name === uu || name.startsWith(`${uu} (`);
     const unique = help.uniqueUnits.flatMap((uu) => rows.filter(([n]) => isUnique(n, uu.name)).map(([n, u]) => [n, u, uu.name]));
     const uniqueNames = new Set(unique.map(([n]) => n));
-    const regional = rows.filter(([n]) => !uniqueNames.has(n)).map(([n, u]) => [n, u, n]);
-    const unitRows = [...unique.map((r) => [...r, 'unique']), ...regional.map((r) => [...r, 'regional'])].map(([name, u, shown, group]) => {
+    const signed = SIGNATURE_UNITS[civName] || [];
+    for (const n of signed) {
+      if (!land.has(n)) fail(`signature unit ${n} is not in the tree`);
+      if (!BASELINE_UNITS.includes(n) && !rows.some(([r]) => r === n && !uniqueNames.has(r))) fail(`signature unit ${n} is neither baseline nor a regional row`);
+    }
+    const signature = signed.map((n) => [n, land.get(n), n]);
+    const regional = rows.filter(([n]) => !uniqueNames.has(n) && !signed.includes(n)).map(([n, u]) => [n, u, n]);
+    // Generic Blacksmith/Archery/Stable techs this civ lacks, read from its own Tech list (Husbandry is not modelled, so not listed).
+    const civTechs = new Set(civ.Tech.map((id) => techName(strings, data.data.Tech[id])));
+    const missing = new Set(GENERIC_TECHS.filter((t) => !civTechs.has(t)));
+    const unitRows = [...signature.map((r) => [...r, 'signature']), ...unique.map((r) => [...r, 'unique']), ...regional.map((r) => [...r, 'regional'])].map(([name, u, shown, group]) => {
       const counterName = UU_COUNTERPART[shown];
-      const counter = counterName && (land.get(counterName) || byName(counterName));
+      const counter = group !== 'signature' && counterName && (land.get(counterName) || byName(counterName));
       icons.units[shown] ??= u.ID;
       const h = helpOf(name).mechanic ? helpOf(name) : helpByTitle(shown);
-      return { name: shown, group, mechanic: h.mechanic, weakVs: h.weakVs, delta: counter ? delta(u, counter, counterName) : null };
+      const row = { name: shown, group, mechanic: h.mechanic, weakVs: h.weakVs, delta: counter ? delta(u, counter, counterName) : null, hiddenBonuses: hiddenFor(name, u, land, counter, fail) };
+      const forms = group === 'signature' ? signatureForms(name, land, fail)
+        : { feudal: group !== 'unique' && feudalNames.includes(name) ? name : null, castle: name, imperial: lastForm(name, land) };
+      row.scores = scoresFor(row, forms, land, missing, CIV_UNIT_MODS[civName] || []);
+      return row;
     });
 
     const hasUnit = new Set(land.keys());
     for (const id of civ.Unit) hasUnit.add(fullName(unitName(strings, data.data.Unit[id])));
-    const hasTech = new Set(civ.Tech.map((id) => techName(strings, data.data.Tech[id])));
+    const hasTech = civTechs;
     const lacked = new Set();
     const lacks = [];
     for (const it of LACK_ITEMS) {
@@ -122,10 +208,16 @@ function buildProfiles(data, strings, meta) {
   return { meta: { sha: meta.sha, date: meta.date }, icons, civs };
 }
 
-const render = (profiles) => `// Generated by build-profiles.js from upstream/ and game-knowledge.js. Do not edit.
-var PROFILES = ${JSON.stringify(profiles, null, 1)};
+// Row scores go out on one line each (indented JSON would triple their size): swap for tokens, then splice back.
+const render = (profiles) => {
+  const rows = [];
+  const text = JSON.stringify(profiles, (k, v) => (k === 'scores' ? `@@scores${rows.push(v) - 1}@@` : v), 1);
+  const body = text.replace(/"@@scores(\d+)@@"/g, (_, i) => JSON.stringify(rows[i]));
+  return `// Generated by build-profiles.js from upstream/ and game-knowledge.js. Do not edit.
+var PROFILES = ${body};
 if (typeof module !== 'undefined') module.exports = PROFILES;
 `;
+};
 
 if (require.main === module) {
   const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, 'upstream', f), 'utf8'));

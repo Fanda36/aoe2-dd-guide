@@ -18,8 +18,8 @@ test('Britons vs Huskarl: Knight and Militia lines only', () => {
 test('Aztecs vs Spearman/Camel/Monks unit: Pikeman missing top, Monk, no camel or cavalry', () => {
   const r = M.answers(P.civs.Aztecs, { name: 'X', weakVs: ['Spearman-line', 'Camel Riders', 'Monks'] });
   assert.deepStrictEqual(r.lines, [
-    { castle: 'Pikeman', imperial: null, missingTop: true },
-    { castle: 'Monk', imperial: null, missingTop: false },
+    { feudal: 'Spearman', castle: 'Pikeman', imperial: null, missingTop: true },
+    { feudal: null, castle: 'Monk', imperial: null, missingTop: false },
   ]);
   assert.strictEqual(r.none, false);
 });
@@ -64,25 +64,25 @@ const lineOf = (r, castle) => r.lines.find(l => l.castle === castle || l.imperia
 
 test('tier ages: Cavalier and Onager are Imperial upgrades', () => {
   const knight = lineOf(M.answers(P.civs.Britons, unit('Britons', 'Huskarl')), 'Knight');
-  assert.deepStrictEqual(knight, { castle: 'Knight', imperial: 'Cavalier', missingTop: true });
+  assert.deepStrictEqual(knight, { feudal: null, castle: 'Knight', imperial: 'Cavalier', missingTop: true });
   const ww = M.answers(P.civs.Britons, unit('Britons', 'War Wagon'));
-  assert.deepStrictEqual(lineOf(ww, 'Mangonel'), { castle: 'Mangonel', imperial: 'Onager', missingTop: true });
+  assert.deepStrictEqual(lineOf(ww, 'Mangonel'), { feudal: null, castle: 'Mangonel', imperial: 'Onager', missingTop: true });
 });
 
 test('regional top tiers count as the top', () => {
   const huskarl = unit('Britons', 'Huskarl');
   assert.strictEqual(lineOf(M.answers(P.civs.Persians, huskarl), 'Knight').missingTop, false);
   const rome = M.answers(P.civs.Romans, huskarl);
-  assert.deepStrictEqual(rome.lines.find(l => l.imperial === 'Legionary'), { castle: 'Long Swordsman', imperial: 'Legionary', missingTop: false });
+  assert.deepStrictEqual(rome.lines.find(l => l.imperial === 'Legionary'), { feudal: 'Man-at-Arms', castle: 'Long Swordsman', imperial: 'Legionary', missingTop: false });
   const cav = { name: 'X', weakVs: ['Cavalry'] };
-  for (const [civ, knight] of [['Poles', { castle: 'Knight', imperial: 'Cavalier', missingTop: true }], ['Lithuanians', { castle: 'Knight', imperial: 'Paladin', missingTop: false }]]) {
+  for (const [civ, knight] of [['Poles', { feudal: null, castle: 'Knight', imperial: 'Cavalier', missingTop: true }], ['Lithuanians', { feudal: null, castle: 'Knight', imperial: 'Paladin', missingTop: false }]]) {
     const r = M.answers(P.civs[civ], cav);
     assert.deepStrictEqual(lineOf(r, 'Knight'), knight);
-    assert.deepStrictEqual(lineOf(r, 'Light Cavalry'), { castle: 'Light Cavalry', imperial: 'Winged Hussar', missingTop: false });
+    assert.deepStrictEqual(lineOf(r, 'Light Cavalry'), { feudal: 'Scout Cavalry', castle: 'Light Cavalry', imperial: 'Winged Hussar', missingTop: false });
   }
   const skirm = { name: 'X', weakVs: ['Skirmishers'] };
-  assert.deepStrictEqual(M.answers(P.civs.Vietnamese, skirm).lines, [{ castle: 'Elite Skirmisher', imperial: 'Imperial Skirmisher', missingTop: false }]);
-  assert.deepStrictEqual(M.answers(P.civs.Hindustanis, { name: 'X', weakVs: ['Camel Riders'] }).lines, [{ castle: 'Camel Rider', imperial: 'Imperial Camel Rider', missingTop: false }]);
+  assert.deepStrictEqual(M.answers(P.civs.Vietnamese, skirm).lines, [{ feudal: 'Skirmisher', castle: 'Elite Skirmisher', imperial: 'Imperial Skirmisher', missingTop: false }]);
+  assert.deepStrictEqual(M.answers(P.civs.Hindustanis, { name: 'X', weakVs: ['Camel Riders'] }).lines, [{ feudal: null, castle: 'Camel Rider', imperial: 'Imperial Camel Rider', missingTop: false }]);
 });
 
 test('regional lines answer generic terms', () => {
@@ -118,4 +118,17 @@ test('fix round: Siege Weapons and Infantry cover scorpion, rocket cart, eagle',
   const siege = names(M.answers(P.civs.Khitans, { name: 'X', weakVs: ['Siege Weapons'] }));
   assert.ok(siege.includes('Rocket Cart') && siege.includes('Scorpion'));
   assert.ok(names(M.answers(P.civs.Aztecs, { name: 'X', weakVs: ['Infantry'] })).some(n => /Eagle/.test(n)));
+});
+
+test('lineIds: audited override wins; terms map to deduped lines in first-seen order', () => {
+  assert.deepStrictEqual(M.lineIds({ name: 'War Wagon', weakVs: ['Monks'] }), ['mangonel', 'rocketCart', 'bombard', 'knight', 'heiGuang', 'steppeLancer']);
+  assert.deepStrictEqual(M.lineIds({ name: 'X', weakVs: ['Siege Weapons', 'Mangonel-line'] }), ['mangonel', 'bombard', 'scorpion', 'rocketCart']);
+});
+
+test('feudal answer is the best FEUDAL name in the tree; a line the civ lacks has none', () => {
+  const row = { name: 'Scout Cavalry', weakVs: ['Spearman-line'] };
+  assert.deepStrictEqual(M.FEUDAL.spearman, ['Spearman']);
+  assert.strictEqual(M.answers({ tree: ['Spearman', 'Pikeman'] }, row).lines[0].feudal, 'Spearman');
+  assert.strictEqual(M.answers({ tree: ['Pikeman'] }, row).lines[0].feudal, null);
+  assert.strictEqual(M.answers({ tree: ['Monk'] }, { name: 'X', weakVs: ['Monks'] }).lines[0].feudal, null);
 });

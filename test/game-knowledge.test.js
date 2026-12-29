@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const data = require('../upstream/data.json');
 const strings = require('../upstream/strings.json');
 const { unitName, techName, parseCivHelp } = require('../lib/upstream.js');
-const { BASELINE_UNITS, EXCLUDED_UNITS, LACK_ITEMS, UU_COUNTERPART, CIV_NOTES } = require('../game-knowledge.js');
+const { CIV_UNIT_MODS, BASELINE_UNITS, SIGNATURE_UNITS, EXCLUDED_UNITS, LACK_ITEMS, UU_COUNTERPART, CIV_NOTES, ARMOR_CLASS, IGNORED_ATTACK_CLASSES } = require('../game-knowledge.js');
 
 const unitNames = new Set(Object.values(data.data.Unit).map((o) => unitName(strings, o)));
 const techNames = new Set(Object.values(data.data.Tech).map((o) => techName(strings, o)));
@@ -83,6 +83,51 @@ test('notes only name things the civ has and numbers from its help text', () => 
           assert.ok(c.has.has(n), `${c.name}: mentions ${n} in "${text}"`);
           rest = rest.replace(re, ' ');
         }
+      }
+    }
+  }
+});
+
+test('every attack class used upstream is labelled or ignored', () => {
+  const used = new Set();
+  for (const u of Object.values(data.data.Unit)) for (const a of u.Attacks || []) if (a.Amount) used.add(a.Class);
+  for (const c of used) assert.ok(c in ARMOR_CLASS || IGNORED_ATTACK_CLASSES.includes(c), `attack class ${c} is in neither table`);
+  assert.deepEqual(IGNORED_ATTACK_CLASSES, [3, 4, 39]);
+});
+
+test('SIGNATURE_UNITS covers the upstream civs with 1-2 trainable baseline or regional units each', () => {
+  assert.deepEqual(Object.keys(SIGNATURE_UNITS).sort(), civs.map((c) => c.name).sort());
+  const full = (n) => n.replace(/^E\. /, 'Elite ').replace(/^H\. /, 'Heavy ');
+  for (const [civ, names] of Object.entries(SIGNATURE_UNITS)) {
+    assert.ok(names.length >= 1 && names.length <= 2, civ);
+    const tree = new Set(data.civs[civ].Unit.map((i) => full(unitName(strings, data.data.Unit[i]))));
+    for (const n of names) {
+      assert.ok(tree.has(n), `${civ}: ${n} not in tree`);
+    }
+  }
+});
+
+test('CIV_UNIT_MODS sources are upstream bonus lines and carry only their numbers', () => {
+  const STATS = ['hp', 'cost', 'reload', 'armM', 'armP', 'range', 'atk'];
+  const AGES = ['none', 'feudal', 'castle', 'imperial'];
+  const GROUPS = ['infantry', 'cavalry', 'cavArcher', 'footArcher', 'gunpowder'];
+  assert.ok(Object.keys(CIV_UNIT_MODS).length >= 13);
+  for (const [civ, mods] of Object.entries(CIV_UNIT_MODS)) {
+    const c = civs.find((x) => x.name === civ);
+    assert.ok(c, `unknown civ ${civ}`);
+    for (const m of mods) {
+      assert.ok(c.help.bonuses.includes(m.source), `${civ}: source not a bonus line: ${m.source}`);
+      assert.ok(m.units || m.groups, `${civ}: no target`);
+      for (const n of m.units || []) assert.ok(isUnit(n), `${civ}: unit ${n}`);
+      for (const g of m.groups || []) assert.ok(GROUPS.includes(g), `${civ}: group ${g}`);
+      for (const a of m.ages) assert.ok(AGES.includes(a), `${civ}: age ${a}`);
+      const nums = new Set(m.source.match(/\d+/g));
+      const used = STATS.filter((f) => f in m);
+      assert.ok(used.length, `${civ}: no stat`);
+      for (const f of used) {
+        const vals = [].concat(m[f]);
+        if (Array.isArray(m[f])) assert.equal(vals.length, m.ages.length, `${civ}: ${f} length`);
+        for (const v of vals) assert.ok(nums.has(String(v)), `${civ}: ${f} ${v} not in "${m.source}"`);
       }
     }
   }

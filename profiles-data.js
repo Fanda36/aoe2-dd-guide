@@ -356,6 +356,95 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Champion",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.3,"Crossbowman":0.5,"Arbalester":0.8,"Hand Cannoneer":1.8},"feudal":{"Archer":2.5}}
+    },
+    {
+     "name": "Spearman",
+     "group": "signature",
+     "mechanic": "Anti-cavalry Infantry",
+     "weakVs": [
+      "Ranged Soldiers",
+      "Infantry"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Elephants",
+        "Cavalry"
+       ],
+       "base": 15,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 12,
+       "elite": 12,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":6.2,"Crossbowman":10,"Slinger":10,"Militia":0.8,"Man-at-Arms":1.8,"Long Swordsman":4.9,"Spearman":0.5,"Pikeman":1,"Champi Warrior":3.1,"Eagle Scout":0.8,"Eagle Warrior":2.1},"imperial":{"Archer":2.3,"Crossbowman":4.2,"Arbalester":6.6,"Hand Cannoneer":4.6,"Slinger":4.5,"Militia":0.5,"Man-at-Arms":0.8,"Long Swordsman":2.5,"Two-Handed Swordsman":3.5,"Champion":4.3,"Legionary":6.3,"Spearman":0.4,"Pikeman":0.6,"Halberdier":1,"Champi Warrior":1.8,"Elite Champi Warrior":2.6,"Eagle Scout":0.6,"Eagle Warrior":1.3,"Elite Eagle Warrior":1.9},"feudal":{"Archer":7.4,"Man-at-Arms":3,"Spearman":1,"Eagle Scout":1.7}}
+    },
+    {
      "name": "Composite Bowman",
      "group": "unique",
      "mechanic": "Armenian unique Foot Archer that ignores armor",
@@ -363,7 +452,19 @@ var PROFILES = {
       "Archery Units",
       "Siege Weapons"
      ],
-     "delta": "vs Crossbowman: +1 melee armor, -1 attack, -1 range, cost 35W 45G (Crossbowman 25W 45G)"
+     "delta": "vs Crossbowman: +1 melee armor, -1 attack, -1 range, cost 35W 45G (Crossbowman 25W 45G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Warrior Priest",
@@ -373,7 +474,9 @@ var PROFILES = {
       "Scout Cavalry-line",
       "Archery Units"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{},"imperial":{}}
     }
    ],
    "lacks": [
@@ -447,6 +550,87 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Eagle Scout",
+     "group": "signature",
+     "mechanic": "Fast moving Shock Infantry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Militia-line",
+      "Cavalry"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 8,
+       "elite": 10,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 0,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 0,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 3,
+       "elite": 5,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 0,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Militia":0.4,"Man-at-Arms":1.2,"Long Swordsman":3.7,"Champi Warrior":1.6,"Knight":1.8,"Camel Rider":0.7,"Scout Cavalry":0.3,"Light Cavalry":0.7,"Hei Guang Cavalry":1.8,"Steppe Lancer":0.6},"imperial":{"Militia":0.3,"Man-at-Arms":0.6,"Long Swordsman":2.4,"Two-Handed Swordsman":3.1,"Champion":3.7,"Legionary":4.8,"Champi Warrior":0.8,"Elite Champi Warrior":1.6,"Knight":0.7,"Cavalier":1.6,"Paladin":2.4,"Savar":2.6,"Camel Rider":0.5,"Heavy Camel Rider":0.6,"Imperial Camel Rider":0.9,"Scout Cavalry":0.2,"Light Cavalry":0.5,"Hussar":0.7,"Winged Hussar":1.4,"Hei Guang Cavalry":0.7,"Heavy Hei Guang Cavalry":1.7,"Steppe Lancer":0.5,"Elite Steppe Lancer":0.7},"feudal":{"Man-at-Arms":2.4,"Scout Cavalry":0.5}}
+    },
+    {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":3,"Elite Skirmisher":10,"Mangonel":6.9,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Knight":3.3,"Hei Guang Cavalry":3.7,"Champi Warrior":3.3},"imperial":{"Skirmisher":3,"Elite Skirmisher":10,"Imperial Skirmisher":10,"Mangonel":0.5,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Two-Handed Swordsman":1.2,"Champion":1.6,"Legionary":2,"Knight":3.1,"Cavalier":3.9,"Paladin":7.9,"Savar":10,"Hei Guang Cavalry":3.3,"Heavy Hei Guang Cavalry":4.8,"Champi Warrior":3.1,"Elite Champi Warrior":8.1},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
      "name": "Jaguar Warrior",
      "group": "unique",
      "mechanic": "Aztec unique Infantry that gains additional damage when defeating military units",
@@ -454,17 +638,37 @@ var PROFILES = {
       "Cavalry",
       "Archery Units"
      ],
-     "delta": "vs Long Swordsman: +1 pierce armor, +6 attack, +5 HP, cost 60F 30G (Long Swordsman 50F 20G)"
-    },
-    {
-     "name": "Eagle Scout",
-     "group": "regional",
-     "mechanic": "Fast moving Shock Infantry for scouting and raiding. Resistant to conversion",
-     "weakVs": [
-      "Militia-line",
-      "Cavalry"
+     "delta": "vs Long Swordsman: +1 pierce armor, +6 attack, +5 HP, cost 60F 30G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 5,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
      ],
-     "delta": null
+     "scores": {"castle":{"Knight":0.7,"Camel Rider":0.4,"Scout Cavalry":0.1,"Light Cavalry":0.5,"Hei Guang Cavalry":0.6,"Steppe Lancer":0.4,"Archer":0.2,"Crossbowman":0.4,"Cavalry Archer":2,"Mounted Crossbowman":1.9,"Slinger":0.8},"imperial":{"Knight":0.4,"Cavalier":0.6,"Paladin":1.3,"Savar":1.3,"Camel Rider":0.2,"Heavy Camel Rider":0.3,"Imperial Camel Rider":0.4,"Scout Cavalry":0.1,"Light Cavalry":0.3,"Hussar":0.4,"Winged Hussar":0.5,"Hei Guang Cavalry":0.4,"Heavy Hei Guang Cavalry":0.6,"Steppe Lancer":0.3,"Elite Steppe Lancer":0.4,"Archer":0.1,"Crossbowman":0.2,"Arbalester":0.4,"Cavalry Archer":0.5,"Heavy Cavalry Archer":1.3,"Mounted Crossbowman":0.5,"Heavy Mounted Crossbowman":0.8,"Slinger":0.5}}
     }
    ],
    "lacks": [
@@ -537,6 +741,51 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1.4,"Pikeman":2.5,"Halberdier":3.9,"Camel Rider":2.5,"Heavy Camel Rider":4.8,"Imperial Camel Rider":5.7},"feudal":{"Spearman":6.5}}
+    },
+    {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":3,"Elite Skirmisher":10,"Mangonel":6.9,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Knight":3.3,"Hei Guang Cavalry":3.7,"Champi Warrior":3.3},"imperial":{"Skirmisher":1.8,"Elite Skirmisher":8.8,"Imperial Skirmisher":10,"Mangonel":0.5,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Two-Handed Swordsman":1,"Champion":1.5,"Legionary":1.8,"Knight":2.9,"Cavalier":3.8,"Paladin":7.6,"Savar":10,"Hei Guang Cavalry":3.2,"Heavy Hei Guang Cavalry":4.6,"Champi Warrior":3,"Elite Champi Warrior":7.8},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
      "name": "Ratha",
      "group": "unique",
      "mechanic": "Bengali unique Mounted Archer that can switch between melee and ranged attacks",
@@ -544,7 +793,19 @@ var PROFILES = {
       "Skirmishers",
       "Camel Riders"
      ],
-     "delta": "vs Cavalry Archer: +3 melee armor, +1 pierce armor, +50 HP, cost 60W 60G (Cavalry Archer 40W 60G)"
+     "delta": "vs Cavalry Archer: +3 melee armor, +1 pierce armor, +50 HP, cost 60W 60G (Cavalry Archer 40W 60G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.2,"Elite Skirmisher":10,"Camel Rider":2.8},"imperial":{"Skirmisher":0.6,"Elite Skirmisher":7.7,"Imperial Skirmisher":10,"Camel Rider":2.4,"Heavy Camel Rider":4.2,"Imperial Camel Rider":5}}
     },
     {
      "name": "Elephant Archer",
@@ -555,7 +816,9 @@ var PROFILES = {
       "Skirmishers",
       "Camel Riders"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":2.4,"Pikeman":3.9,"Skirmisher":2.3,"Elite Skirmisher":8.3,"Camel Rider":2.7},"imperial":{"Spearman":1.7,"Pikeman":2.8,"Halberdier":3.5,"Skirmisher":1.1,"Elite Skirmisher":4.8,"Imperial Skirmisher":10,"Camel Rider":2,"Heavy Camel Rider":3.4,"Imperial Camel Rider":4}}
     },
     {
      "name": "Battle Elephant",
@@ -565,7 +828,20 @@ var PROFILES = {
       "Monks",
       "Spearman-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings",
+        "Stone defenses"
+       ],
+       "base": 4,
+       "elite": 7,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Armored Elephant",
@@ -574,7 +850,28 @@ var PROFILES = {
      "weakVs": [
       "Spearman-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 90,
+       "elite": 105,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 25,
+       "elite": 35,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":10,"Pikeman":10},"imperial":{"Spearman":10,"Pikeman":10,"Halberdier":10}}
     }
    ],
    "lacks": [
@@ -648,6 +945,78 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Camel Rider",
+     "group": "signature",
+     "mechanic": "Fast moving anti-cavalry Cavalry",
+     "weakVs": [
+      "Infantry",
+      "Monks",
+      "Foot Archers"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 0,
+       "elite": 7,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":0.4,"Long Swordsman":1.6,"Spearman":1.3,"Pikeman":2.3,"Champi Warrior":0.8,"Eagle Scout":0.3,"Eagle Warrior":1.1,"Archer":0.4,"Crossbowman":0.7},"imperial":{"Militia":0.2,"Man-at-Arms":0.3,"Long Swordsman":0.7,"Two-Handed Swordsman":1.4,"Champion":1.8,"Legionary":1.9,"Spearman":0.6,"Pikeman":1.5,"Halberdier":2.3,"Champi Warrior":0.5,"Elite Champi Warrior":0.7,"Eagle Scout":0.2,"Eagle Warrior":0.5,"Elite Eagle Warrior":0.9,"Archer":0.2,"Crossbowman":0.4,"Arbalester":0.5}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.3,"Pikeman":2.3,"Camel Rider":2.2},"imperial":{"Spearman":0.7,"Pikeman":1.5,"Halberdier":2.4,"Camel Rider":1.5,"Heavy Camel Rider":3,"Imperial Camel Rider":3.5},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Camel Archer",
      "group": "unique",
      "mechanic": "Berber unique Mounted Archer",
@@ -656,7 +1025,19 @@ var PROFILES = {
       "Skirmishers",
       "Camel Riders"
      ],
-     "delta": "vs Cavalry Archer: +1 pierce armor, +1 attack, +5 HP, cost 50W 60G (Cavalry Archer 40W 60G)"
+     "delta": "vs Cavalry Archer: +1 pierce armor, +1 attack, +5 HP, cost 50W 60G (Cavalry Archer 40W 60G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cav archers"
+       ],
+       "base": 4,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":0.2,"Pikeman":0.4,"Skirmisher":0.6,"Elite Skirmisher":4.7,"Camel Rider":1.9},"imperial":{"Spearman":0.2,"Pikeman":0.4,"Halberdier":0.8,"Skirmisher":0.3,"Elite Skirmisher":3.7,"Imperial Skirmisher":9.5,"Camel Rider":1.7,"Heavy Camel Rider":2.6,"Imperial Camel Rider":3.1}}
     },
     {
      "name": "Genitour",
@@ -665,18 +1046,46 @@ var PROFILES = {
      "weakVs": [
       "units at close range"
      ],
-     "delta": "vs Elite Skirmisher: +15 HP, +0.39 speed, -1 range, cost 40F 35W (Elite Skirmisher 25F 35W)"
-    },
-    {
-     "name": "Camel Rider",
-     "group": "regional",
-     "mechanic": "Fast moving anti-cavalry Cavalry",
-     "weakVs": [
-      "Infantry",
-      "Monks",
-      "Foot Archers"
+     "delta": "vs Elite Skirmisher: +15 HP, +0.39 speed, -1 range, cost 40F 35W (Elite Skirmisher 25F 35W)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Archers"
+       ],
+       "base": 4,
+       "elite": 5,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Cav archers"
+       ],
+       "base": 0,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      }
      ],
-     "delta": null
+     "scores": {"castle":{"Militia":0.2,"Man-at-Arms":0.3,"Long Swordsman":1.2,"Knight":10,"Hei Guang Cavalry":7.5,"Champi Warrior":2.1},"imperial":{"Militia":0.2,"Man-at-Arms":0.4,"Long Swordsman":1.3,"Two-Handed Swordsman":1.8,"Champion":2.3,"Legionary":4.2,"Knight":10,"Cavalier":10,"Paladin":10,"Savar":10,"Hei Guang Cavalry":7.4,"Heavy Hei Guang Cavalry":10,"Champi Warrior":2.2,"Elite Champi Warrior":3.1}}
     }
    ],
    "lacks": [
@@ -754,13 +1163,141 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Spearman",
+     "group": "signature",
+     "mechanic": "Anti-cavalry Infantry",
+     "weakVs": [
+      "Ranged Soldiers",
+      "Infantry"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Elephants",
+        "Cavalry"
+       ],
+       "base": 15,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 12,
+       "elite": 12,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":6.2,"Crossbowman":10,"Slinger":10,"Militia":0.8,"Man-at-Arms":1.8,"Long Swordsman":4.9,"Spearman":0.5,"Pikeman":1,"Champi Warrior":3.1,"Eagle Scout":0.8,"Eagle Warrior":2.1},"imperial":{"Archer":2.3,"Crossbowman":4.2,"Arbalester":6.6,"Hand Cannoneer":4.6,"Slinger":4.5,"Militia":0.5,"Man-at-Arms":0.8,"Long Swordsman":2.5,"Two-Handed Swordsman":3.5,"Champion":4.3,"Legionary":6.3,"Spearman":0.4,"Pikeman":0.6,"Halberdier":1,"Champi Warrior":1.8,"Elite Champi Warrior":2.6,"Eagle Scout":0.6,"Eagle Warrior":1.3,"Elite Eagle Warrior":1.9},"feudal":{"Archer":7.4,"Man-at-Arms":3,"Spearman":1,"Eagle Scout":1.7}}
+    },
+    {
+     "name": "Hand Cannoneer",
+     "group": "signature",
+     "mechanic": "Foot Gunner with powerful attack, but inaccurate at long range",
+     "weakVs": [
+      "Ranged Soldiers"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 10,
+       "elite": 10,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Rams"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Condottiero"
+       ],
+       "base": -10,
+       "elite": -10,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{"Archer":0.5,"Crossbowman":1.9,"Arbalester":3.2,"Hand Cannoneer":1,"Slinger":0.6}}
+    },
+    {
      "name": "Hussite Wagon",
      "group": "unique",
      "mechanic": "Bohemian unique Siege Gunpowder Unit. Units behind it receive -50% damage from incoming projectiles",
      "weakVs": [
       "Mangonel-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Rams"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Mangonel":10},"imperial":{"Mangonel":5.7,"Onager":10,"Siege Onager":10}}
     },
     {
      "name": "Houfnice",
@@ -769,7 +1306,39 @@ var PROFILES = {
      "weakVs": [
       "units at close range"
      ],
-     "delta": "vs Bombard Cannon: +10 attack, +1 pierce armor, +10 HP, same cost"
+     "delta": "vs Bombard Cannon: +10 attack, +1 pierce armor, +10 HP, same cost",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 250,
+       "elite": 250,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Ships",
+        "Stone defenses",
+        "Heavy siege"
+       ],
+       "base": 50,
+       "elite": 50,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 20,
+       "elite": 20,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.7,"Knight":1.4,"Hei Guang Cavalry":0.5,"Champi Warrior":0.6},"imperial":{"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":1.1,"Two-Handed Swordsman":1.4,"Champion":1.5,"Legionary":1.6,"Knight":1.6,"Cavalier":2.1,"Paladin":2.8,"Savar":2.6,"Hei Guang Cavalry":0.6,"Heavy Hei Guang Cavalry":1.7,"Champi Warrior":0.9,"Elite Champi Warrior":1.4}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -780,7 +1349,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":4,"Elite Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Knight":3.9,"Hei Guang Cavalry":3.7,"Champi Warrior":0.8},"imperial":{"Skirmisher":4.3,"Elite Skirmisher":10,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.3,"Long Swordsman":1.2,"Two-Handed Swordsman":1.9,"Champion":2.4,"Legionary":2.7,"Knight":5,"Cavalier":6.6,"Paladin":10,"Savar":10,"Hei Guang Cavalry":4.9,"Heavy Hei Guang Cavalry":7.2,"Champi Warrior":1.8,"Elite Champi Warrior":3.9}}
     }
    ],
    "lacks": [
@@ -856,6 +1437,29 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.7,"Elite Skirmisher":10,"Mangonel":4.6,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Knight":3.2,"Hei Guang Cavalry":3.5,"Champi Warrior":3.2},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.1,"Imperial Skirmisher":9.5,"Mangonel":0.1,"Onager":4.7,"Siege Onager":6.8,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Two-Handed Swordsman":1,"Champion":1.5,"Legionary":1.8,"Knight":2.7,"Cavalier":3.4,"Paladin":6.8,"Savar":10,"Hei Guang Cavalry":2.9,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":2.7,"Elite Champi Warrior":7},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
      "name": "Longbowman",
      "group": "unique",
      "mechanic": "British unique Foot Archer with exceptional range",
@@ -863,7 +1467,19 @@ var PROFILES = {
       "Cavalry",
       "Skirmishers"
      ],
-     "delta": "vs Crossbowman: +1 attack, cost 35W 40G (Crossbowman 25W 45G)"
+     "delta": "vs Crossbowman: +1 attack, cost 35W 40G (Crossbowman 25W 45G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Knight":3.2,"Camel Rider":1.6,"Scout Cavalry":0.7,"Light Cavalry":2.8,"Hei Guang Cavalry":3.1,"Steppe Lancer":2,"Skirmisher":2.5,"Elite Skirmisher":7.3},"imperial":{"Knight":2.4,"Cavalier":3,"Paladin":5.4,"Savar":8.1,"Camel Rider":1.1,"Heavy Camel Rider":1.7,"Imperial Camel Rider":2.2,"Scout Cavalry":0.6,"Light Cavalry":2.2,"Hussar":2.7,"Winged Hussar":3.2,"Hei Guang Cavalry":2.3,"Heavy Hei Guang Cavalry":3.3,"Steppe Lancer":1.4,"Elite Steppe Lancer":2.6,"Skirmisher":0.4,"Elite Skirmisher":3.3,"Imperial Skirmisher":9.8}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -874,7 +1490,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":4,"Elite Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Knight":3.9,"Hei Guang Cavalry":3.7,"Champi Warrior":0.8},"imperial":{"Skirmisher":2.4,"Elite Skirmisher":10,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Two-Handed Swordsman":1.2,"Champion":1.6,"Legionary":1.8,"Knight":3.5,"Cavalier":4.7,"Paladin":8.1,"Savar":10,"Hei Guang Cavalry":3.3,"Heavy Hei Guang Cavalry":4.8,"Champi Warrior":0.7,"Elite Champi Warrior":2.1}}
     }
    ],
    "lacks": [
@@ -949,6 +1577,58 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.4,"Crossbowman":0.6,"Arbalester":1.4,"Hand Cannoneer":2.5},"feudal":{"Archer":2.5}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Konnik",
      "group": "unique",
      "mechanic": "Bulgarian unique Heavy Cavalry that fights on as Infantry when felled",
@@ -956,7 +1636,9 @@ var PROFILES = {
       "Spearman-line",
       "Monks"
      ],
-     "delta": "vs Knight: +2 attack, cost 60F 70G (Knight 60F 75G)"
+     "delta": "vs Knight: +2 attack, cost 60F 70G (Knight 60F 75G)",
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1.2,"Pikeman":2.2},"imperial":{"Spearman":0.6,"Pikeman":1.6,"Halberdier":2.6}}
     }
    ],
    "lacks": [
@@ -1029,6 +1711,41 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1.4,"Pikeman":2.5,"Camel Rider":2.4},"imperial":{"Spearman":0.4,"Pikeman":1.1,"Halberdier":1.9,"Camel Rider":0.6,"Heavy Camel Rider":2.2,"Imperial Camel Rider":2.7}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":2.1,"Pikeman":3.7,"Camel Rider":3.6},"imperial":{"Spearman":1.5,"Pikeman":2.5,"Halberdier":4,"Camel Rider":2.6,"Heavy Camel Rider":4.9,"Imperial Camel Rider":5.8},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Coustillier",
      "group": "unique",
      "mechanic": "Burgundian unique Heavy Cavalry with a powerful charged attack",
@@ -1036,7 +1753,9 @@ var PROFILES = {
       "Camel Riders",
       "Monks"
      ],
-     "delta": "vs Knight: -2 attack, +15 HP, cost 55F 55G (Knight 60F 75G)"
+     "delta": "vs Knight: -2 attack, +15 HP, cost 55F 55G (Knight 60F 75G)",
+     "hiddenBonuses": [],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Flemish Militia",
@@ -1045,7 +1764,47 @@ var PROFILES = {
      "weakVs": [
       "Ranged Soldiers"
      ],
-     "delta": "vs Pikeman: +1 melee armor, +1 pierce armor, -15 HP, cost 35F 25G (Pikeman 35F 25W)"
+     "delta": "vs Pikeman: +1 melee armor, +1 pierce armor, -15 HP, cost 35F 25G (Pikeman 35F 25W)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry",
+        "Elephants"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":3.8,"Crossbowman":6.2,"Slinger":9.7},"imperial":{"Archer":1.7,"Crossbowman":3.6,"Arbalester":5.9,"Hand Cannoneer":9.5,"Slinger":6.8}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -1056,7 +1815,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":4,"Elite Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Knight":3.9,"Hei Guang Cavalry":3.7,"Champi Warrior":0.8},"imperial":{"Skirmisher":6.8,"Elite Skirmisher":10,"Imperial Skirmisher":10,"Militia":0.2,"Man-at-Arms":0.4,"Long Swordsman":1.4,"Two-Handed Swordsman":2,"Champion":2.5,"Legionary":2.9,"Knight":5.4,"Cavalier":6.9,"Paladin":10,"Savar":10,"Hei Guang Cavalry":5.2,"Heavy Hei Guang Cavalry":7.5,"Champi Warrior":2,"Elite Champi Warrior":4.3}}
     }
    ],
    "lacks": [
@@ -1133,6 +1904,49 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.3,"Crossbowman":0.5,"Arbalester":0.8,"Hand Cannoneer":1.8},"feudal":{"Archer":2.5}}
+    },
+    {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1,"Pikeman":2.1,"Camel Rider":2},"imperial":{"Spearman":0.5,"Pikeman":1.5,"Halberdier":2.4,"Camel Rider":1.2,"Heavy Camel Rider":2.8,"Imperial Camel Rider":3.3}}
+    },
+    {
      "name": "Arambai",
      "group": "unique",
      "mechanic": "Burmese unique ranged Mounted Unit with a powerful but inaccurate attack",
@@ -1140,7 +1954,19 @@ var PROFILES = {
       "Archery Units",
       "Siege Weapons"
      ],
-     "delta": "vs Cavalry Archer: +1 pierce armor, +6 attack, +1 range, cost 75W 60G (Cavalry Archer 40W 60G)"
+     "delta": "vs Cavalry Archer: +1 pierce armor, +6 attack, +1 range, cost 75W 60G (Cavalry Archer 40W 60G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Rams"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Archer":3.4,"Crossbowman":5.9,"Cavalry Archer":6.6,"Mounted Crossbowman":5,"Slinger":3.9,"Mangonel":5.8},"imperial":{"Archer":1.6,"Crossbowman":3.1,"Arbalester":4.6,"Cavalry Archer":3.6,"Heavy Cavalry Archer":4.9,"Mounted Crossbowman":2.6,"Heavy Mounted Crossbowman":3.7,"Slinger":2,"Mangonel":1.5,"Onager":6.3,"Siege Onager":10,"Bombard Cannon":0.7}}
     },
     {
      "name": "Battle Elephant",
@@ -1150,7 +1976,20 @@ var PROFILES = {
       "Monks",
       "Spearman-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings",
+        "Stone defenses"
+       ],
+       "base": 4,
+       "elite": 7,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     }
    ],
    "lacks": [
@@ -1228,24 +2067,98 @@ var PROFILES = {
    ],
    "units": [
     {
-     "name": "Cataphract",
-     "group": "unique",
-     "mechanic": "Byzantine unique Heavy Cavalry",
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
      "weakVs": [
-      "Archery Units"
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
      ],
-     "delta": "vs Knight: -1 pierce armor, -1 attack, +10 HP, cost 70F 75G (Knight 60F 75G)"
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.5,"Elite Skirmisher":10,"Mangonel":5.7,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":2.8,"Hei Guang Cavalry":3.1,"Champi Warrior":2.8},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.8,"Imperial Skirmisher":10,"Mangonel":0.4,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.6,"Knight":2.6,"Cavalier":3.4,"Paladin":6.8,"Savar":10,"Hei Guang Cavalry":2.9,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":2.7,"Elite Champi Warrior":7},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
     },
     {
      "name": "Camel Rider",
-     "group": "regional",
+     "group": "signature",
      "mechanic": "Fast moving anti-cavalry Cavalry",
      "weakVs": [
       "Infantry",
       "Monks",
       "Foot Archers"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 0,
+       "elite": 7,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":1.6,"Spearman":1.3,"Pikeman":2.4,"Champi Warrior":0.9,"Eagle Scout":0.3,"Eagle Warrior":1.2,"Archer":0.5,"Crossbowman":0.7},"imperial":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":1.5,"Two-Handed Swordsman":2.2,"Champion":2.7,"Legionary":3.1,"Spearman":1.1,"Pikeman":2.1,"Halberdier":3.3,"Champi Warrior":0.8,"Elite Champi Warrior":1.5,"Eagle Scout":0.4,"Eagle Warrior":0.9,"Elite Eagle Warrior":1.7,"Archer":0.3,"Crossbowman":0.5,"Arbalester":0.7}}
+    },
+    {
+     "name": "Cataphract",
+     "group": "unique",
+     "mechanic": "Byzantine unique Heavy Cavalry",
+     "weakVs": [
+      "Archery Units"
+     ],
+     "delta": "vs Knight: -1 pierce armor, -1 attack, +10 HP, cost 70F 75G (Knight 60F 75G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 13,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Varangian Guard",
@@ -1254,7 +2167,9 @@ var PROFILES = {
      "weakVs": [
       "Militia-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Militia":0.1,"Man-at-Arms":0.5,"Long Swordsman":2.2,"Champi Warrior":0.6},"imperial":{"Militia":0.1,"Man-at-Arms":0.4,"Long Swordsman":1.7,"Two-Handed Swordsman":2.3,"Champion":2.7,"Legionary":3.3,"Champi Warrior":0.5,"Elite Champi Warrior":0.7}}
     }
    ],
    "lacks": [
@@ -1335,6 +2250,58 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.3,"Crossbowman":0.5,"Arbalester":0.8,"Hand Cannoneer":1.8},"feudal":{"Archer":2.5}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":2.1,"Pikeman":3.7,"Camel Rider":3.6},"imperial":{"Spearman":1.5,"Pikeman":2.6,"Halberdier":4.1,"Camel Rider":2.7,"Heavy Camel Rider":5.1,"Imperial Camel Rider":6},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Woad Raider",
      "group": "unique",
      "mechanic": "Celtic unique Infantry with fast movement speed",
@@ -1342,7 +2309,28 @@ var PROFILES = {
       "Archery Units",
       "Cavalry"
      ],
-     "delta": "vs Long Swordsman: -1 melee armor, +2 attack, +0.21 speed, cost 70F 25G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: -1 melee armor, +2 attack, +0.21 speed, cost 70F 25G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.4,"Crossbowman":0.6,"Cavalry Archer":3.9,"Mounted Crossbowman":3.9,"Slinger":2.1,"Knight":1.8,"Camel Rider":0.6,"Scout Cavalry":0.2,"Light Cavalry":0.8,"Hei Guang Cavalry":1.8,"Steppe Lancer":0.6},"imperial":{"Archer":0.2,"Crossbowman":0.3,"Arbalester":0.5,"Cavalry Archer":1.2,"Heavy Cavalry Archer":2.5,"Mounted Crossbowman":1.1,"Heavy Mounted Crossbowman":2.1,"Slinger":0.6,"Knight":0.6,"Cavalier":1.2,"Paladin":2.1,"Savar":2.2,"Camel Rider":0.4,"Heavy Camel Rider":0.5,"Imperial Camel Rider":0.7,"Scout Cavalry":0.2,"Light Cavalry":0.5,"Hussar":0.6,"Winged Hussar":1.1,"Hei Guang Cavalry":0.5,"Heavy Hei Guang Cavalry":1.4,"Steppe Lancer":0.4,"Elite Steppe Lancer":0.6}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -1353,7 +2341,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":4,"Elite Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Knight":3.9,"Hei Guang Cavalry":3.7,"Champi Warrior":0.8},"imperial":{"Skirmisher":3.7,"Elite Skirmisher":10,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.6,"Two-Handed Swordsman":1.5,"Champion":1.9,"Legionary":2.2,"Knight":4.6,"Cavalier":6.2,"Paladin":10,"Savar":10,"Hei Guang Cavalry":4.6,"Heavy Hei Guang Cavalry":6.7,"Champi Warrior":1.4,"Elite Champi Warrior":3.2}}
     }
    ],
    "lacks": [
@@ -1431,6 +2431,51 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.5,"Elite Skirmisher":10,"Mangonel":5.7,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":2.8,"Hei Guang Cavalry":3.1,"Champi Warrior":2.8},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.8,"Imperial Skirmisher":10,"Mangonel":0.4,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.6,"Knight":2.6,"Cavalier":3.4,"Paladin":6.8,"Savar":10,"Hei Guang Cavalry":2.9,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":2.7,"Elite Champi Warrior":7},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1.4,"Pikeman":2.5,"Halberdier":3.9,"Camel Rider":2.5,"Heavy Camel Rider":4.8,"Imperial Camel Rider":5.7},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Chu Ko Nu",
      "group": "unique",
      "mechanic": "Chinese unique Foot Archer with rapid-fire attack",
@@ -1438,7 +2483,19 @@ var PROFILES = {
       "Archery Units",
       "Siege Weapons"
      ],
-     "delta": "vs Crossbowman: +3 attack, +10 HP, -1 range, cost 40W 35G (Crossbowman 25W 45G)"
+     "delta": "vs Crossbowman: +3 attack, +10 HP, -1 range, cost 40W 35G (Crossbowman 25W 45G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Fire Lancer",
@@ -1448,7 +2505,47 @@ var PROFILES = {
       "Militia-line",
       "Archery Units"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry",
+        "Elephants"
+       ],
+       "base": 5,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 4,
+       "elite": 12,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 4,
+       "elite": 12,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Rocket Cart",
@@ -1457,7 +2554,55 @@ var PROFILES = {
      "weakVs": [
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 7,
+       "elite": 12,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Castles"
+       ],
+       "base": 7,
+       "elite": 7,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Walls & gates"
+       ],
+       "base": 6,
+       "elite": 7,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Heavy siege"
+       ],
+       "base": 5,
+       "elite": 5,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     }
    ],
    "lacks": [
@@ -1533,13 +2678,70 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
+     "name": "Cavalry Archer",
+     "group": "signature",
+     "mechanic": "Fast moving Mounted Archer for hit and run attacks",
+     "weakVs": [
+      "Skirmishers",
+      "Scorpions",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":1.6,"Elite Skirmisher":7.5,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.3,"Knight":2.5,"Hei Guang Cavalry":2.5,"Champi Warrior":0.4},"imperial":{"Skirmisher":1.8,"Elite Skirmisher":10,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.3,"Two-Handed Swordsman":0.5,"Champion":0.7,"Legionary":1.2,"Knight":3,"Cavalier":4,"Paladin":8.4,"Savar":10,"Hei Guang Cavalry":3.4,"Heavy Hei Guang Cavalry":4.9,"Champi Warrior":0.6,"Elite Champi Warrior":2.8}}
+    },
+    {
      "name": "Kipchak",
      "group": "unique",
      "mechanic": "Cuman unique Mounted Archer that fires multiple arrows",
      "weakVs": [
       "Foot Archers"
      ],
-     "delta": "vs Cavalry Archer: -2 attack, -10 HP, cost 60W 35G (Cavalry Archer 40W 60G)"
+     "delta": "vs Cavalry Archer: -2 attack, -10 HP, cost 60W 35G (Cavalry Archer 40W 60G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Camel Rider",
@@ -1550,7 +2752,37 @@ var PROFILES = {
       "Monks",
       "Foot Archers"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 5,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 5,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":2,"Spearman":1.6,"Pikeman":2.9,"Champi Warrior":1.4,"Eagle Scout":0.4,"Eagle Warrior":1.5,"Archer":0.5,"Crossbowman":1.2},"imperial":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":1.8,"Two-Handed Swordsman":2.6,"Champion":3.2,"Legionary":3.6,"Spearman":1.5,"Pikeman":2.6,"Halberdier":4,"Champi Warrior":1.3,"Elite Champi Warrior":1.9,"Eagle Scout":0.4,"Eagle Warrior":1.4,"Elite Eagle Warrior":2.1,"Archer":0.4,"Crossbowman":0.6,"Arbalester":1.3}}
     },
     {
      "name": "Steppe Lancer",
@@ -1561,7 +2793,9 @@ var PROFILES = {
       "Camel Riders",
       "Archery Units"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Knight":2.6,"Camel Rider":3.2,"Scout Cavalry":0.3,"Light Cavalry":1.4,"Hei Guang Cavalry":2.7,"Steppe Lancer":1,"Archer":0.4,"Crossbowman":0.6,"Cavalry Archer":0.8,"Mounted Crossbowman":0.8,"Slinger":0.4},"imperial":{"Knight":1.4,"Cavalier":2.1,"Paladin":3.1,"Savar":3.3,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6,"Scout Cavalry":0.2,"Light Cavalry":0.6,"Hussar":1,"Winged Hussar":1.7,"Hei Guang Cavalry":1.2,"Heavy Hei Guang Cavalry":2.2,"Steppe Lancer":0.5,"Elite Steppe Lancer":1,"Archer":0.1,"Crossbowman":0.2,"Arbalester":0.4,"Cavalry Archer":0.3,"Heavy Cavalry Archer":0.4,"Mounted Crossbowman":0.3,"Heavy Mounted Crossbowman":0.4,"Slinger":0.1}}
     }
    ],
    "lacks": [
@@ -1641,13 +2875,96 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.3,"Crossbowman":0.5,"Arbalester":0.8,"Hand Cannoneer":1.8},"feudal":{"Archer":2.5}}
+    },
+    {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1,"Pikeman":2.1,"Camel Rider":2},"imperial":{"Spearman":0.9,"Pikeman":2,"Halberdier":3.2,"Camel Rider":1.9,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6}}
+    },
+    {
      "name": "Jomsviking",
      "group": "unique",
      "mechanic": "Danish unique Infantry that throws torches when attacking buildings and ships",
      "weakVs": [
       "Ranged Soldiers"
      ],
-     "delta": "vs Long Swordsman: +1 melee armor, +1 pierce armor, +10 HP, cost 65F 15G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: +1 melee armor, +1 pierce armor, +10 HP, cost 65F 15G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry",
+        "Elephants"
+       ],
+       "base": 10,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 8,
+       "elite": 12,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 6,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -1658,7 +2975,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":1.9,"Elite Skirmisher":7.6,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Knight":2.4,"Hei Guang Cavalry":2.3,"Champi Warrior":0.3},"imperial":{"Skirmisher":0.7,"Elite Skirmisher":5.5,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Two-Handed Swordsman":0.4,"Champion":0.6,"Legionary":0.7,"Knight":2.2,"Cavalier":3.1,"Paladin":5.3,"Savar":7.4,"Hei Guang Cavalry":2.1,"Heavy Hei Guang Cavalry":3.1,"Champi Warrior":0.3,"Elite Champi Warrior":1.2}}
     },
     {
      "name": "Varangian Guard",
@@ -1667,7 +2996,9 @@ var PROFILES = {
      "weakVs": [
       "Militia-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Militia":0.1,"Man-at-Arms":0.5,"Long Swordsman":2.2,"Champi Warrior":0.6},"imperial":{"Militia":0.1,"Man-at-Arms":0.3,"Long Swordsman":1.5,"Two-Handed Swordsman":2,"Champion":2.4,"Legionary":2.9,"Champi Warrior":0.4,"Elite Champi Warrior":0.6}}
     }
    ],
    "lacks": [
@@ -1745,13 +3076,87 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.5,"Elite Skirmisher":10,"Mangonel":5.7,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":2.8,"Hei Guang Cavalry":3.1,"Champi Warrior":2.8},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.8,"Imperial Skirmisher":10,"Mangonel":0.4,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.6,"Knight":2.6,"Cavalier":3.4,"Paladin":6.8,"Savar":10,"Hei Guang Cavalry":2.9,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":2.7,"Elite Champi Warrior":7},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.3,"Crossbowman":0.5,"Arbalester":0.8,"Hand Cannoneer":1.8},"feudal":{"Archer":2.5}}
+    },
+    {
      "name": "Urumi Swordsman",
      "group": "unique",
      "mechanic": "Dravidian unique Infantry with a charged blast attack",
      "weakVs": [
       "Ranged Soldiers at long range"
      ],
-     "delta": "vs Long Swordsman: -1 pierce armor, +0.14 speed, -5 HP, cost 65F 20G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: -1 pierce armor, +0.14 speed, -5 HP, cost 65F 20G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Elephant Archer",
@@ -1762,7 +3167,9 @@ var PROFILES = {
       "Skirmishers",
       "Camel Riders"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1.8,"Pikeman":2.9,"Skirmisher":1.5,"Elite Skirmisher":6.2,"Camel Rider":2},"imperial":{"Spearman":1.5,"Pikeman":2.5,"Halberdier":3.1,"Skirmisher":0.8,"Elite Skirmisher":4.3,"Imperial Skirmisher":10,"Camel Rider":1.7,"Heavy Camel Rider":3,"Imperial Camel Rider":3.6}}
     },
     {
      "name": "Battle Elephant",
@@ -1772,7 +3179,20 @@ var PROFILES = {
       "Monks",
       "Spearman-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings",
+        "Stone defenses"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Armored Elephant",
@@ -1781,7 +3201,28 @@ var PROFILES = {
      "weakVs": [
       "Spearman-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 90,
+       "elite": 105,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 25,
+       "elite": 35,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":10,"Pikeman":10},"imperial":{"Spearman":10,"Pikeman":10,"Halberdier":10}}
     }
    ],
    "lacks": [
@@ -1857,13 +3298,57 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2,"Elite Skirmisher":8.9,"Mangonel":4.8,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.3,"Knight":2.4,"Hei Guang Cavalry":2.6,"Champi Warrior":2.4},"imperial":{"Skirmisher":0.8,"Elite Skirmisher":6.6,"Imperial Skirmisher":9.4,"Mangonel":0.3,"Onager":8.5,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.3,"Two-Handed Swordsman":0.5,"Champion":0.8,"Legionary":1.4,"Knight":2.2,"Cavalier":2.9,"Paladin":5.8,"Savar":10,"Hei Guang Cavalry":2.4,"Heavy Hei Guang Cavalry":3.5,"Champi Warrior":2.3,"Elite Champi Warrior":5.9},"feudal":{"Skirmisher":7.9,"Man-at-Arms":0.3}}
+    },
+    {
      "name": "Shotel Warrior",
      "group": "unique",
      "mechanic": "Ethiopian unique Infantry with high attack and fast training speed. Fast-moving",
      "weakVs": [
       "Archery Units"
      ],
-     "delta": "vs Long Swordsman: -1 melee armor, -1 pierce armor, +7 attack, cost 50F 30G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: -1 melee armor, -1 pierce armor, +7 attack, cost 50F 30G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 0,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.5,"Crossbowman":0.9,"Cavalry Archer":4.1,"Mounted Crossbowman":2.9,"Slinger":3.8},"imperial":{"Archer":0.2,"Crossbowman":0.4,"Arbalester":0.6,"Cavalry Archer":1.7,"Heavy Cavalry Archer":3,"Mounted Crossbowman":0.8,"Heavy Mounted Crossbowman":1.9,"Slinger":0.8}}
     },
     {
      "name": "Camel Rider",
@@ -1874,7 +3359,46 @@ var PROFILES = {
       "Monks",
       "Foot Archers"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 0,
+       "elite": 7,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.4,"Man-at-Arms":0.7,"Long Swordsman":2.4,"Spearman":1.9,"Pikeman":3.5,"Champi Warrior":1.7,"Eagle Scout":0.5,"Eagle Warrior":1.8,"Archer":0.7,"Crossbowman":1.9},"imperial":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":1.7,"Two-Handed Swordsman":2.4,"Champion":3,"Legionary":3.2,"Spearman":1.4,"Pikeman":2.4,"Halberdier":3.6,"Champi Warrior":1.2,"Elite Champi Warrior":1.8,"Eagle Scout":0.4,"Eagle Warrior":1.4,"Elite Eagle Warrior":1.9,"Archer":0.6,"Crossbowman":1.2,"Arbalester":2.3}}
     }
    ],
    "lacks": [
@@ -1952,6 +3476,41 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1,"Pikeman":2.1,"Camel Rider":2},"imperial":{"Spearman":0.3,"Pikeman":0.7,"Halberdier":1.6,"Camel Rider":0.5,"Heavy Camel Rider":1.8,"Imperial Camel Rider":2.2}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.7,"Pikeman":3.1,"Camel Rider":3},"imperial":{"Spearman":1.6,"Pikeman":2.8,"Halberdier":4.4,"Camel Rider":2.8,"Heavy Camel Rider":5.3,"Imperial Camel Rider":6.3},"feudal":{"Spearman":5.4}}
+    },
+    {
      "name": "Throwing Axeman",
      "group": "unique",
      "mechanic": "Frankish unique Infantry with ranged melee attack",
@@ -1959,7 +3518,28 @@ var PROFILES = {
       "Archery Units",
       "Siege Weapons"
      ],
-     "delta": "vs Long Swordsman: -1 melee armor, -1 pierce armor, +5 range, cost 55F 25G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: -1 melee armor, -1 pierce armor, +5 range, cost 55F 25G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.3,"Crossbowman":0.5,"Cavalry Archer":0.5,"Mounted Crossbowman":0.6,"Slinger":1.2,"Mangonel":0.4},"imperial":{"Archer":0.1,"Crossbowman":0.2,"Arbalester":0.4,"Cavalry Archer":0.2,"Heavy Cavalry Archer":0.4,"Mounted Crossbowman":0.3,"Heavy Mounted Crossbowman":0.4,"Slinger":0.4,"Mangonel":0.2,"Onager":0.5,"Siege Onager":2.4,"Bombard Cannon":0.3}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -1970,7 +3550,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":3.3,"Elite Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":3.4,"Hei Guang Cavalry":3.2,"Champi Warrior":0.6},"imperial":{"Skirmisher":4.9,"Elite Skirmisher":10,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.6,"Two-Handed Swordsman":1.4,"Champion":1.7,"Legionary":2,"Knight":4.4,"Cavalier":5.8,"Paladin":10,"Savar":10,"Hei Guang Cavalry":4.3,"Heavy Hei Guang Cavalry":6.3,"Champi Warrior":1.3,"Elite Champi Warrior":3}}
     }
    ],
    "lacks": [
@@ -2047,6 +3639,41 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1,"Pikeman":2.1,"Camel Rider":2},"imperial":{"Spearman":0.5,"Pikeman":1.5,"Halberdier":2.4,"Camel Rider":1.2,"Heavy Camel Rider":2.8,"Imperial Camel Rider":3.3}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Monaspa",
      "group": "unique",
      "mechanic": "Georgian unique Heavy Cavalry that becomes stronger when other Monaspas or Knight-line units are nearby",
@@ -2054,7 +3681,9 @@ var PROFILES = {
       "Spearman-line",
       "Monks"
      ],
-     "delta": "vs Knight: +1 melee armor, -30 HP, +2 attack, cost 60F 45G (Knight 60F 75G)"
+     "delta": "vs Knight: +1 melee armor, -30 HP, +2 attack, cost 60F 45G (Knight 60F 75G)",
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":0.6,"Pikeman":1.6},"imperial":{"Spearman":0.4,"Pikeman":0.8,"Halberdier":1.9}}
     }
    ],
    "lacks": [
@@ -2130,6 +3759,95 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.6,"Crossbowman":1.4},"imperial":{"Archer":0.4,"Crossbowman":0.6,"Arbalester":0.8,"Hand Cannoneer":0.8},"feudal":{"Archer":1.7}}
+    },
+    {
+     "name": "Spearman",
+     "group": "signature",
+     "mechanic": "Anti-cavalry Infantry",
+     "weakVs": [
+      "Ranged Soldiers",
+      "Infantry"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Elephants",
+        "Cavalry"
+       ],
+       "base": 15,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 12,
+       "elite": 12,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":3.6,"Crossbowman":5.8,"Slinger":5.9,"Militia":0.6,"Man-at-Arms":1.3,"Long Swordsman":3.5,"Spearman":0.4,"Pikeman":0.6,"Champi Warrior":2.3,"Eagle Scout":0.6,"Eagle Warrior":1.5},"imperial":{"Archer":1.7,"Crossbowman":3.1,"Arbalester":4.5,"Hand Cannoneer":2.4,"Slinger":3,"Militia":0.4,"Man-at-Arms":0.7,"Long Swordsman":1.8,"Two-Handed Swordsman":2.5,"Champion":3.1,"Legionary":4.5,"Spearman":0.3,"Pikeman":0.5,"Halberdier":0.7,"Champi Warrior":1.3,"Elite Champi Warrior":1.9,"Eagle Scout":0.5,"Eagle Warrior":0.8,"Elite Eagle Warrior":1.4},"feudal":{"Archer":5,"Man-at-Arms":2.3,"Spearman":0.7,"Eagle Scout":1.2}}
+    },
+    {
      "name": "Huskarl",
      "group": "unique",
      "mechanic": "Gothic unique Infantry with exceptional pierce armor",
@@ -2137,7 +3855,37 @@ var PROFILES = {
       "Cavalry",
       "Militia-line"
      ],
-     "delta": "vs Long Swordsman: -1 melee armor, +5 pierce armor, +1 attack, cost 75F 35G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: -1 melee armor, +5 pierce armor, +1 attack, cost 75F 35G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Archers"
+       ],
+       "base": 6,
+       "elite": 10,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Knight":2,"Camel Rider":0.6,"Scout Cavalry":0.3,"Light Cavalry":0.9,"Hei Guang Cavalry":2.1,"Steppe Lancer":0.7,"Militia":0.3,"Man-at-Arms":0.4,"Long Swordsman":1.4,"Champi Warrior":0.8},"imperial":{"Knight":1,"Cavalier":1.9,"Paladin":2.7,"Savar":2.9,"Camel Rider":0.5,"Heavy Camel Rider":0.7,"Imperial Camel Rider":1.2,"Scout Cavalry":0.3,"Light Cavalry":0.6,"Hussar":0.8,"Winged Hussar":1.6,"Hei Guang Cavalry":0.8,"Heavy Hei Guang Cavalry":2,"Steppe Lancer":0.5,"Elite Steppe Lancer":0.8,"Militia":0.2,"Man-at-Arms":0.4,"Long Swordsman":0.7,"Two-Handed Swordsman":1.4,"Champion":1.8,"Legionary":2.3,"Champi Warrior":0.6,"Elite Champi Warrior":0.9}}
     }
    ],
    "lacks": [
@@ -2213,6 +3961,78 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Camel Rider",
+     "group": "signature",
+     "mechanic": "Fast moving anti-cavalry Cavalry",
+     "weakVs": [
+      "Infantry",
+      "Monks",
+      "Foot Archers"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 0,
+       "elite": 7,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":2,"Spearman":1.6,"Pikeman":2.9,"Champi Warrior":1.4,"Eagle Scout":0.4,"Eagle Warrior":1.5,"Archer":0.5,"Crossbowman":1.2},"imperial":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":1.9,"Two-Handed Swordsman":2.7,"Champion":3.3,"Legionary":3.9,"Spearman":1.5,"Pikeman":2.6,"Halberdier":4.1,"Champi Warrior":1.3,"Elite Champi Warrior":1.9,"Eagle Scout":0.4,"Eagle Warrior":1.4,"Elite Eagle Warrior":2.1,"Archer":0.3,"Crossbowman":0.5,"Arbalester":1.1}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1.5,"Pikeman":2.7,"Halberdier":4.2,"Camel Rider":2.7,"Heavy Camel Rider":5.1,"Imperial Camel Rider":6.1},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Chakram Thrower",
      "group": "unique",
      "mechanic": "Gurjara unique Infantry with ranged melee attack that deals pass through damage",
@@ -2220,7 +4040,37 @@ var PROFILES = {
       "Cavalry",
       "Siege Weapons"
      ],
-     "delta": "vs Long Swordsman: -1 pierce armor, +5 range, -6 attack, cost 65F 30G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: -1 pierce armor, +5 range, -6 attack, cost 65F 30G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 0,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Shrivamsha Rider",
@@ -2230,7 +4080,9 @@ var PROFILES = {
       "Spearman-line",
       "Camel Riders"
      ],
-     "delta": "vs Knight: -2 melee armor, -1 pierce armor, -45 HP, cost 70F 30G (Knight 60F 75G)"
+     "delta": "vs Knight: -2 melee armor, -1 pierce armor, -45 HP, cost 70F 30G (Knight 60F 75G)",
+     "hiddenBonuses": [],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Camel Scout",
@@ -2241,18 +4093,9 @@ var PROFILES = {
       "Monks",
       "Foot Archers"
      ],
-     "delta": "vs Light Cavalry: -2 pierce armor, -5 attack, -0.3 speed, cost 55F 60G (Light Cavalry 80F)"
-    },
-    {
-     "name": "Camel Rider",
-     "group": "regional",
-     "mechanic": "Fast moving anti-cavalry Cavalry",
-     "weakVs": [
-      "Infantry",
-      "Monks",
-      "Foot Archers"
-     ],
-     "delta": null
+     "delta": "vs Light Cavalry: -2 pierce armor, -5 attack, -0.3 speed, cost 55F 60G (Light Cavalry 80F)",
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Militia":2,"Man-at-Arms":3.3,"Long Swordsman":10,"Spearman":6.4,"Pikeman":10,"Champi Warrior":5.7,"Eagle Scout":2.5,"Eagle Warrior":6.1,"Archer":5.2,"Crossbowman":9.3},"imperial":{"Militia":4.9,"Man-at-Arms":7.7,"Long Swordsman":10,"Two-Handed Swordsman":10,"Champion":10,"Legionary":10,"Spearman":10,"Pikeman":10,"Halberdier":10,"Champi Warrior":10,"Elite Champi Warrior":10,"Eagle Scout":6.1,"Eagle Warrior":10,"Elite Eagle Warrior":10,"Archer":7.7,"Crossbowman":10,"Arbalester":10}}
     },
     {
      "name": "Elephant Archer",
@@ -2263,7 +4106,9 @@ var PROFILES = {
       "Skirmishers",
       "Camel Riders"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1.7,"Pikeman":2.8,"Skirmisher":1.2,"Elite Skirmisher":5.6,"Camel Rider":1.9},"imperial":{"Spearman":1.5,"Pikeman":2.4,"Halberdier":3,"Skirmisher":0.9,"Elite Skirmisher":5,"Imperial Skirmisher":10,"Camel Rider":1.7,"Heavy Camel Rider":3,"Imperial Camel Rider":3.5}}
     },
     {
      "name": "Armored Elephant",
@@ -2272,7 +4117,28 @@ var PROFILES = {
      "weakVs": [
       "Spearman-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 90,
+       "elite": 105,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 25,
+       "elite": 35,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":10,"Pikeman":10},"imperial":{"Spearman":10,"Pikeman":10,"Halberdier":10}}
     }
    ],
    "lacks": [
@@ -2349,13 +4215,141 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Camel Rider",
+     "group": "signature",
+     "mechanic": "Fast moving anti-cavalry Cavalry",
+     "weakVs": [
+      "Infantry",
+      "Monks",
+      "Foot Archers"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 0,
+       "elite": 7,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":2,"Spearman":1.6,"Pikeman":2.9,"Champi Warrior":1.4,"Eagle Scout":0.4,"Eagle Warrior":1.5,"Archer":0.5,"Crossbowman":1.2},"imperial":{"Militia":0.2,"Man-at-Arms":0.3,"Long Swordsman":0.7,"Two-Handed Swordsman":1.5,"Champion":1.8,"Legionary":1.9,"Spearman":0.6,"Pikeman":1.5,"Halberdier":2.4,"Champi Warrior":0.5,"Elite Champi Warrior":0.8,"Eagle Scout":0.2,"Eagle Warrior":0.5,"Elite Eagle Warrior":1.1,"Archer":0.2,"Crossbowman":0.4,"Arbalester":0.5}}
+    },
+    {
+     "name": "Hand Cannoneer",
+     "group": "signature",
+     "mechanic": "Foot Gunner with powerful attack, but inaccurate at long range",
+     "weakVs": [
+      "Ranged Soldiers"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 10,
+       "elite": 10,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Rams"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Condottiero"
+       ],
+       "base": -10,
+       "elite": -10,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{"Archer":0.5,"Crossbowman":1.9,"Arbalester":3.2,"Hand Cannoneer":1,"Slinger":0.6}}
+    },
+    {
      "name": "Ghulam",
      "group": "unique",
      "mechanic": "Hindustani unique Infantry that thrusts its spear through multiple targets",
      "weakVs": [
       "Cavalry"
      ],
-     "delta": "vs Long Swordsman: -1 melee armor, +2 pierce armor, +0.19 speed, cost 30F 45G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: -1 melee armor, +2 pierce armor, +0.19 speed, cost 30F 45G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Archers"
+       ],
+       "base": 5,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Imperial Camel Rider",
@@ -2366,18 +4360,46 @@ var PROFILES = {
       "Monks",
       "Foot Archers"
      ],
-     "delta": null
-    },
-    {
-     "name": "Camel Rider",
-     "group": "regional",
-     "mechanic": "Fast moving anti-cavalry Cavalry",
-     "weakVs": [
-      "Infantry",
-      "Monks",
-      "Foot Archers"
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 18,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 7,
+       "elite": 7,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
      ],
-     "delta": null
+     "scores": {"castle":{"Militia":0.2,"Man-at-Arms":0.3,"Long Swordsman":0.7,"Spearman":0.6,"Pikeman":1.6,"Champi Warrior":0.5,"Eagle Scout":0.2,"Eagle Warrior":0.5,"Archer":0.3,"Crossbowman":0.5},"imperial":{"Militia":0.2,"Man-at-Arms":0.3,"Long Swordsman":0.7,"Two-Handed Swordsman":1.5,"Champion":1.8,"Legionary":1.9,"Spearman":0.6,"Pikeman":1.5,"Halberdier":2.4,"Champi Warrior":0.5,"Elite Champi Warrior":0.8,"Eagle Scout":0.2,"Eagle Warrior":0.5,"Elite Eagle Warrior":1.1,"Archer":0.2,"Crossbowman":0.4,"Arbalester":0.5}}
     },
     {
      "name": "Armored Elephant",
@@ -2386,7 +4408,28 @@ var PROFILES = {
      "weakVs": [
       "Spearman-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 90,
+       "elite": 105,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 25,
+       "elite": 35,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":10,"Pikeman":10},"imperial":{"Spearman":10,"Pikeman":10,"Halberdier":10}}
     }
    ],
    "lacks": [
@@ -2462,6 +4505,51 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
+     "name": "Cavalry Archer",
+     "group": "signature",
+     "mechanic": "Fast moving Mounted Archer for hit and run attacks",
+     "weakVs": [
+      "Skirmishers",
+      "Scorpions",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":0.8,"Elite Skirmisher":5.9,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Knight":2,"Hei Guang Cavalry":2,"Champi Warrior":0.3},"imperial":{"Skirmisher":0.6,"Elite Skirmisher":4.4,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Two-Handed Swordsman":0.2,"Champion":0.3,"Legionary":0.3,"Knight":1.4,"Cavalier":2.1,"Paladin":3.9,"Savar":6,"Hei Guang Cavalry":1.4,"Heavy Hei Guang Cavalry":2.3,"Champi Warrior":0.2,"Elite Champi Warrior":0.6}}
+    },
+    {
      "name": "Tarkan",
      "group": "unique",
      "mechanic": "Hunnic unique Heavy Cavalry",
@@ -2469,7 +4557,38 @@ var PROFILES = {
       "Spearman-line",
       "Camel Riders"
      ],
-     "delta": "vs Knight: -1 melee armor, +1 pierce armor, -2 attack, cost 60F 60G (Knight 60F 75G)"
+     "delta": "vs Knight: -1 melee armor, +1 pierce armor, -2 attack, cost 60F 60G (Knight 60F 75G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Stone defenses"
+       ],
+       "base": 12,
+       "elite": 12,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Castles"
+       ],
+       "base": 10,
+       "elite": 10,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Buildings",
+        "Walls & gates"
+       ],
+       "base": 8,
+       "elite": 10,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.4,"Pikeman":2.5,"Camel Rider":2.4},"imperial":{"Spearman":0.4,"Pikeman":1.2,"Halberdier":1.9,"Camel Rider":0.7,"Heavy Camel Rider":2.3,"Imperial Camel Rider":2.8}}
     }
    ],
    "lacks": [
@@ -2543,6 +4662,88 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.5,"Elite Skirmisher":10,"Mangonel":5.7,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":2.8,"Hei Guang Cavalry":3.1,"Champi Warrior":2.8},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.8,"Imperial Skirmisher":10,"Mangonel":0.4,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.6,"Knight":2.6,"Cavalier":3.4,"Paladin":6.8,"Savar":10,"Hei Guang Cavalry":2.9,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":2.7,"Elite Champi Warrior":7},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
+     "name": "Spearman",
+     "group": "signature",
+     "mechanic": "Anti-cavalry Infantry",
+     "weakVs": [
+      "Ranged Soldiers",
+      "Infantry"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Elephants",
+        "Cavalry"
+       ],
+       "base": 15,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 12,
+       "elite": 12,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":6.2,"Crossbowman":10,"Slinger":10,"Militia":0.8,"Man-at-Arms":1.8,"Long Swordsman":4.9,"Spearman":0.5,"Pikeman":1,"Champi Warrior":3.1,"Eagle Scout":0.8,"Eagle Warrior":2.1},"imperial":{"Archer":2.3,"Crossbowman":4.2,"Arbalester":6.6,"Hand Cannoneer":4.6,"Slinger":4.5,"Militia":0.5,"Man-at-Arms":0.8,"Long Swordsman":2.5,"Two-Handed Swordsman":3.5,"Champion":4.3,"Legionary":6.3,"Spearman":0.4,"Pikeman":0.6,"Halberdier":1,"Champi Warrior":1.8,"Elite Champi Warrior":2.6,"Eagle Scout":0.6,"Eagle Warrior":1.3,"Elite Eagle Warrior":1.9},"feudal":{"Archer":7.4,"Man-at-Arms":3,"Spearman":1,"Eagle Scout":1.7}}
+    },
+    {
      "name": "Kamayuk",
      "group": "unique",
      "mechanic": "Inca unique Infantry with increased attack range",
@@ -2550,7 +4751,37 @@ var PROFILES = {
       "Archery Units",
       "Gunners"
      ],
-     "delta": "vs Pikeman: +1 melee armor, +1 range, +3 attack, cost 70F 30G (Pikeman 35F 25W)"
+     "delta": "vs Pikeman: +1 melee armor, +1 range, +3 attack, cost 70F 30G (Pikeman 35F 25W)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Elephants"
+       ],
+       "base": 20,
+       "elite": 20,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 8,
+       "elite": 12,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 6,
+       "elite": 10,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.8,"Crossbowman":2.6,"Cavalry Archer":3.7,"Mounted Crossbowman":3.3,"Slinger":6.2},"imperial":{"Archer":0.3,"Crossbowman":0.5,"Arbalester":0.8,"Cavalry Archer":0.8,"Heavy Cavalry Archer":2,"Mounted Crossbowman":0.7,"Heavy Mounted Crossbowman":1.6,"Slinger":1.9,"Hand Cannoneer":3}}
     },
     {
      "name": "Slinger",
@@ -2560,7 +4791,38 @@ var PROFILES = {
       "Ranged Soldiers",
       "Cavalry"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry",
+        "Monks"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.6,"Crossbowman":2.2,"Slinger":1,"Knight":4.7,"Camel Rider":1.8,"Scout Cavalry":1.6,"Light Cavalry":4,"Hei Guang Cavalry":7,"Steppe Lancer":2.4},"imperial":{"Archer":0.7,"Crossbowman":2.4,"Arbalester":3.7,"Hand Cannoneer":1.6,"Slinger":1,"Knight":9.5,"Cavalier":10,"Paladin":10,"Savar":10,"Camel Rider":2.7,"Heavy Camel Rider":3.4,"Imperial Camel Rider":4.2,"Scout Cavalry":3.9,"Light Cavalry":8.5,"Hussar":10,"Winged Hussar":10,"Hei Guang Cavalry":6.9,"Heavy Hei Guang Cavalry":9.9,"Steppe Lancer":3.7,"Elite Steppe Lancer":10}}
     },
     {
      "name": "Champi Warrior",
@@ -2569,7 +4831,37 @@ var PROFILES = {
      "weakVs": [
       "Cavalry"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Knight":2.3,"Camel Rider":0.7,"Scout Cavalry":0.3,"Light Cavalry":1.2,"Hei Guang Cavalry":2.5,"Steppe Lancer":0.8},"imperial":{"Knight":1.2,"Cavalier":2,"Paladin":2.9,"Savar":3.1,"Camel Rider":0.5,"Heavy Camel Rider":0.7,"Imperial Camel Rider":1.3,"Scout Cavalry":0.3,"Light Cavalry":0.6,"Hussar":0.8,"Winged Hussar":1.7,"Hei Guang Cavalry":1.1,"Heavy Hei Guang Cavalry":2.3,"Steppe Lancer":0.5,"Elite Steppe Lancer":0.8}}
     }
    ],
    "lacks": [
@@ -2638,6 +4930,29 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.5,"Elite Skirmisher":10,"Mangonel":5.7,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":2.8,"Hei Guang Cavalry":3.1,"Champi Warrior":2.8},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.8,"Imperial Skirmisher":10,"Mangonel":0.4,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.6,"Knight":2.6,"Cavalier":3.4,"Paladin":6.8,"Savar":10,"Hei Guang Cavalry":2.9,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":2.7,"Elite Champi Warrior":7},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
      "name": "Genoese Crossbowman",
      "group": "unique",
      "mechanic": "Italian unique Foot Archer",
@@ -2645,7 +4960,38 @@ var PROFILES = {
       "Archery Units",
       "Siege Weapons"
      ],
-     "delta": "vs Crossbowman: +1 melee armor, +10 HP, -1 range, cost 45W 40G (Crossbowman 25W 45G)"
+     "delta": "vs Crossbowman: +1 melee armor, +10 HP, -1 range, cost 45W 40G (Crossbowman 25W 45G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry",
+        "Elephants"
+       ],
+       "base": 5,
+       "elite": 7,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 4,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 4,
+       "elite": 5,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Archer":0.4,"Crossbowman":1.4,"Cavalry Archer":0.4,"Mounted Crossbowman":0.3,"Slinger":0.5,"Mangonel":4.1},"imperial":{"Archer":0.3,"Crossbowman":0.7,"Arbalester":2,"Cavalry Archer":0.2,"Heavy Cavalry Archer":0.4,"Mounted Crossbowman":0.2,"Heavy Mounted Crossbowman":0.3,"Slinger":0.4,"Mangonel":1.3,"Onager":10,"Siege Onager":10,"Bombard Cannon":0.6}}
     },
     {
      "name": "Condottiero",
@@ -2655,7 +5001,28 @@ var PROFILES = {
       "Cavalry",
       "Archery Units"
      ],
-     "delta": "vs Long Swordsman: -1 pierce armor, +20 HP, +0.24 speed, cost 50F 35G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: -1 pierce armor, +20 HP, +0.24 speed, cost 50F 35G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Gunpowder"
+       ],
+       "base": 10,
+       "elite": 10,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Knight":0.9,"Camel Rider":0.4,"Scout Cavalry":0.1,"Light Cavalry":0.5,"Hei Guang Cavalry":1,"Steppe Lancer":0.4,"Archer":0.4,"Crossbowman":0.6,"Cavalry Archer":3.7,"Mounted Crossbowman":2.9,"Slinger":1.4},"imperial":{"Knight":0.8,"Cavalier":1.8,"Paladin":2.7,"Savar":3,"Camel Rider":0.4,"Heavy Camel Rider":0.6,"Imperial Camel Rider":0.8,"Scout Cavalry":0.2,"Light Cavalry":0.5,"Hussar":0.7,"Winged Hussar":1.5,"Hei Guang Cavalry":0.8,"Heavy Hei Guang Cavalry":2.2,"Steppe Lancer":0.5,"Elite Steppe Lancer":0.7,"Archer":0.3,"Crossbowman":0.5,"Arbalester":0.7,"Cavalry Archer":2.7,"Heavy Cavalry Archer":4.3,"Mounted Crossbowman":2,"Heavy Mounted Crossbowman":3,"Slinger":0.8}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -2666,7 +5033,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":1.9,"Elite Skirmisher":7.6,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Knight":2.4,"Hei Guang Cavalry":2.3,"Champi Warrior":0.3},"imperial":{"Skirmisher":2.1,"Elite Skirmisher":10,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.5,"Knight":3.1,"Cavalier":4.2,"Paladin":7.8,"Savar":10,"Hei Guang Cavalry":3.1,"Heavy Hei Guang Cavalry":4.6,"Champi Warrior":0.6,"Elite Champi Warrior":2.2}}
     }
    ],
    "lacks": [
@@ -2742,6 +5121,59 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.3,"Crossbowman":0.5,"Arbalester":0.8,"Hand Cannoneer":1.8},"feudal":{"Archer":2.5}}
+    },
+    {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.5,"Elite Skirmisher":10,"Mangonel":5.7,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":2.8,"Hei Guang Cavalry":3.1,"Champi Warrior":2.8},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.8,"Imperial Skirmisher":10,"Mangonel":0.4,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.6,"Knight":2.6,"Cavalier":3.4,"Paladin":6.8,"Savar":10,"Hei Guang Cavalry":2.9,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":2.7,"Elite Champi Warrior":7},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
      "name": "Samurai",
      "group": "unique",
      "mechanic": "Japanese unique Infantry that quickly charges into battle and has fast attack",
@@ -2749,7 +5181,37 @@ var PROFILES = {
       "Archery Units",
       "Gunners"
      ],
-     "delta": "vs Long Swordsman: +10 HP, +1 attack, +0.04 speed, cost 45F 30G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: +10 HP, +1 attack, +0.04 speed, cost 45F 30G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Unique units"
+       ],
+       "base": 10,
+       "elite": 12,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     }
    ],
    "lacks": [
@@ -2824,6 +5286,41 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
+     "name": "Steppe Lancer",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry with increased attack range. Strong in groups",
+     "weakVs": [
+      "Cavalry",
+      "Camel Riders",
+      "Archery Units"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Knight":2.6,"Camel Rider":3.2,"Scout Cavalry":0.3,"Light Cavalry":1.4,"Hei Guang Cavalry":2.7,"Steppe Lancer":1,"Archer":0.4,"Crossbowman":0.6,"Cavalry Archer":0.8,"Mounted Crossbowman":0.8,"Slinger":0.4},"imperial":{"Knight":1.4,"Cavalier":2.1,"Paladin":3.1,"Savar":3.3,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6,"Scout Cavalry":0.2,"Light Cavalry":0.6,"Hussar":1,"Winged Hussar":1.7,"Hei Guang Cavalry":1.2,"Heavy Hei Guang Cavalry":2.2,"Steppe Lancer":0.5,"Elite Steppe Lancer":1,"Archer":0.1,"Crossbowman":0.2,"Arbalester":0.4,"Cavalry Archer":0.3,"Heavy Cavalry Archer":0.4,"Mounted Crossbowman":0.3,"Heavy Mounted Crossbowman":0.4,"Slinger":0.1}}
+    },
+    {
      "name": "Iron Pagoda",
      "group": "unique",
      "mechanic": "Jurchen unique Heavy Cavalry with durable armor that can completely block melee attacks",
@@ -2831,7 +5328,9 @@ var PROFILES = {
       "Spearman-line",
       "Camel Riders"
      ],
-     "delta": "vs Knight: -1 melee armor, +1 pierce armor, +2 attack, cost 80F 55G (Knight 60F 75G)"
+     "delta": "vs Knight: -1 melee armor, +1 pierce armor, +2 attack, cost 80F 55G (Knight 60F 75G)",
+     "hiddenBonuses": [],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Grenadier",
@@ -2841,18 +5340,55 @@ var PROFILES = {
       "Ranged Soldiers",
       "units at close range"
      ],
-     "delta": "vs Hand Cannoneer: +1 pierce armor, -5 attack, -1 range, cost 55F 50G (Hand Cannoneer 45F 50G)"
-    },
-    {
-     "name": "Steppe Lancer",
-     "group": "regional",
-     "mechanic": "Fast moving Cavalry with increased attack range. Strong in groups",
-     "weakVs": [
-      "Cavalry",
-      "Camel Riders",
-      "Archery Units"
+     "delta": "vs Hand Cannoneer: +1 pierce armor, -5 attack, -1 range, cost 55F 50G (Hand Cannoneer 45F 50G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Rams"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Condottiero"
+       ],
+       "base": -9,
+       "elite": -9,
+       "group": "unit",
+       "special": true
+      }
      ],
-     "delta": null
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Fire Lancer",
@@ -2862,7 +5398,47 @@ var PROFILES = {
       "Militia-line",
       "Archery Units"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry",
+        "Elephants"
+       ],
+       "base": 5,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 4,
+       "elite": 12,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 4,
+       "elite": 12,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Rocket Cart",
@@ -2871,7 +5447,55 @@ var PROFILES = {
      "weakVs": [
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 7,
+       "elite": 12,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Castles"
+       ],
+       "base": 7,
+       "elite": 7,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Walls & gates"
+       ],
+       "base": 6,
+       "elite": 7,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Heavy siege"
+       ],
+       "base": 5,
+       "elite": 5,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     }
    ],
    "lacks": [
@@ -2948,13 +5572,79 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":2.1,"Pikeman":3.7,"Camel Rider":3.6},"imperial":{"Spearman":2,"Pikeman":3.4,"Halberdier":5.3,"Camel Rider":3.4,"Heavy Camel Rider":6.5,"Imperial Camel Rider":7.7},"feudal":{"Spearman":6.5}}
+    },
+    {
+     "name": "Cavalry Archer",
+     "group": "signature",
+     "mechanic": "Fast moving Mounted Archer for hit and run attacks",
+     "weakVs": [
+      "Skirmishers",
+      "Scorpions",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.6,"Elite Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":3.2,"Hei Guang Cavalry":3.1,"Champi Warrior":0.7},"imperial":{"Skirmisher":1.4,"Elite Skirmisher":7.8,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.3,"Two-Handed Swordsman":0.5,"Champion":0.8,"Legionary":1.2,"Knight":2.7,"Cavalier":3.5,"Paladin":6.4,"Savar":9.9,"Hei Guang Cavalry":2.6,"Heavy Hei Guang Cavalry":3.8,"Champi Warrior":0.5,"Elite Champi Warrior":1.9}}
+    },
+    {
      "name": "Liao Dao",
      "group": "unique",
      "mechanic": "Khitan unique Infantry with powerful attack that wounds enemies, dealing damage over time",
      "weakVs": [
       "Ranged Soldiers at long range"
      ],
-     "delta": "vs Long Swordsman: +2 melee armor, +15 HP, +0.04 speed, cost 40F 40G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: +2 melee armor, +15 HP, +0.04 speed, cost 40F 40G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.4,"Crossbowman":0.6},"imperial":{"Archer":0.2,"Crossbowman":0.4,"Arbalester":0.5,"Hand Cannoneer":0.9}}
     },
     {
      "name": "Mounted Trebuchet",
@@ -2963,7 +5653,37 @@ var PROFILES = {
      "weakVs": [
       "units at close range"
      ],
-     "delta": "vs Mangonel: +2 melee armor, +25 HP, -2 pierce armor, cost 175F 175G (Mangonel 160W 135G)"
+     "delta": "vs Mangonel: +2 melee armor, +25 HP, -2 pierce armor, cost 175F 175G (Mangonel 160W 135G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 30,
+       "elite": 30,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Heavy siege"
+       ],
+       "base": 30,
+       "elite": 30,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 10,
+       "elite": 10,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Militia":0.4,"Man-at-Arms":1.3,"Long Swordsman":2.2,"Knight":3.1,"Hei Guang Cavalry":2.4,"Champi Warrior":2.2},"imperial":{"Militia":1,"Man-at-Arms":1.6,"Long Swordsman":2.4,"Two-Handed Swordsman":2.8,"Champion":3.1,"Legionary":3.3,"Knight":3.4,"Cavalier":4.2,"Paladin":5.5,"Savar":5.4,"Hei Guang Cavalry":2.7,"Heavy Hei Guang Cavalry":3.7,"Champi Warrior":2.3,"Elite Champi Warrior":2.9}}
     },
     {
      "name": "Camel Rider",
@@ -2974,7 +5694,46 @@ var PROFILES = {
       "Monks",
       "Foot Archers"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 0,
+       "elite": 7,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.4,"Man-at-Arms":0.7,"Long Swordsman":2.4,"Spearman":1.9,"Pikeman":3.5,"Champi Warrior":1.7,"Eagle Scout":0.5,"Eagle Warrior":1.8,"Archer":0.7,"Crossbowman":1.9},"imperial":{"Militia":0.4,"Man-at-Arms":0.6,"Long Swordsman":2.2,"Two-Handed Swordsman":3.1,"Champion":3.9,"Legionary":4.5,"Spearman":1.7,"Pikeman":3,"Halberdier":4.7,"Champi Warrior":1.6,"Elite Champi Warrior":2.2,"Eagle Scout":0.5,"Eagle Warrior":1.7,"Elite Eagle Warrior":2.4,"Archer":0.4,"Crossbowman":0.7,"Arbalester":1.7}}
     },
     {
      "name": "Steppe Lancer",
@@ -2985,7 +5744,9 @@ var PROFILES = {
       "Camel Riders",
       "Archery Units"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Knight":3.4,"Camel Rider":4.2,"Scout Cavalry":0.4,"Light Cavalry":1.9,"Hei Guang Cavalry":3.7,"Steppe Lancer":1.7,"Archer":0.5,"Crossbowman":1.5,"Cavalry Archer":1.8,"Mounted Crossbowman":1.9,"Slinger":0.6},"imperial":{"Knight":2.5,"Cavalier":3.4,"Paladin":4.8,"Savar":5.3,"Camel Rider":3,"Heavy Camel Rider":5.8,"Imperial Camel Rider":6.8,"Scout Cavalry":0.4,"Light Cavalry":1.4,"Hussar":1.8,"Winged Hussar":2.7,"Hei Guang Cavalry":2.5,"Heavy Hei Guang Cavalry":3.7,"Steppe Lancer":1,"Elite Steppe Lancer":2,"Archer":0.1,"Crossbowman":0.3,"Arbalester":0.5,"Cavalry Archer":0.4,"Heavy Cavalry Archer":0.7,"Mounted Crossbowman":0.4,"Heavy Mounted Crossbowman":0.6,"Slinger":0.1}}
     },
     {
      "name": "Fire Lancer",
@@ -2995,7 +5756,47 @@ var PROFILES = {
       "Militia-line",
       "Archery Units"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry",
+        "Elephants"
+       ],
+       "base": 5,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 4,
+       "elite": 12,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 4,
+       "elite": 12,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Rocket Cart",
@@ -3004,7 +5805,55 @@ var PROFILES = {
      "weakVs": [
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 7,
+       "elite": 12,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Castles"
+       ],
+       "base": 7,
+       "elite": 7,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Walls & gates"
+       ],
+       "base": 6,
+       "elite": 7,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Heavy siege"
+       ],
+       "base": 5,
+       "elite": 5,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     }
    ],
    "lacks": [
@@ -3083,6 +5932,51 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
+     "name": "Battle Elephant",
+     "group": "signature",
+     "mechanic": "Slow but durable Cavalry",
+     "weakVs": [
+      "Monks",
+      "Spearman-line"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings",
+        "Stone defenses"
+       ],
+       "base": 4,
+       "elite": 7,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
+    },
+    {
      "name": "Ballista Elephant",
      "group": "unique",
      "mechanic": "Khmer unique Siege Cavalry with ranged pass through attack. Can destroy trees",
@@ -3090,17 +5984,47 @@ var PROFILES = {
       "Cavalry",
       "Siege Weapons"
      ],
-     "delta": "vs Scorpion: +210 HP, -4 pierce armor, -2 range, cost 100F 80G (Scorpion 75W 75G)"
-    },
-    {
-     "name": "Battle Elephant",
-     "group": "regional",
-     "mechanic": "Slow but durable Cavalry",
-     "weakVs": [
-      "Monks",
-      "Spearman-line"
+     "delta": "vs Scorpion: +210 HP, -4 pierce armor, -2 range, cost 100F 80G (Scorpion 75W 75G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Trees"
+       ],
+       "base": 100,
+       "elite": 100,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 8,
+       "elite": 8,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings",
+        "Stone defenses"
+       ],
+       "base": 3,
+       "elite": 4,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 2,
+       "elite": 4,
+       "group": "structure",
+       "special": false
+      }
      ],
-     "delta": null
+     "scores": {"castle":{},"imperial":{}}
     }
    ],
    "lacks": [
@@ -3177,6 +6101,69 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.5,"Elite Skirmisher":10,"Mangonel":5.7,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":2.8,"Hei Guang Cavalry":3.1,"Champi Warrior":2.8},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.8,"Imperial Skirmisher":10,"Mangonel":0.4,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.6,"Knight":2.6,"Cavalier":3.4,"Paladin":6.8,"Savar":10,"Hei Guang Cavalry":2.9,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":2.7,"Elite Champi Warrior":7},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
+     "name": "Skirmisher",
+     "group": "signature",
+     "mechanic": "Anti-archer Skirmisher that cannot attack at close range",
+     "weakVs": [
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen",
+        "Archers"
+       ],
+       "base": 3,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Cav archers"
+       ],
+       "base": 0,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Militia":0.2,"Man-at-Arms":0.6,"Long Swordsman":1.9,"Knight":10,"Hei Guang Cavalry":8.1,"Champi Warrior":7.4},"imperial":{"Militia":1,"Man-at-Arms":2.2,"Long Swordsman":4.3,"Two-Handed Swordsman":6,"Champion":7.5,"Legionary":6.9,"Knight":10,"Cavalier":10,"Paladin":10,"Savar":10,"Hei Guang Cavalry":8.1,"Heavy Hei Guang Cavalry":10,"Champi Warrior":7.5,"Elite Champi Warrior":9.9},"feudal":{"Man-at-Arms":2.2}}
+    },
+    {
      "name": "War Wagon",
      "group": "unique",
      "mechanic": "Korean unique Mounted Archer. Slow but durable",
@@ -3185,7 +6172,19 @@ var PROFILES = {
       "Skirmishers",
       "Camel Riders"
      ],
-     "delta": "vs Cavalry Archer: +2 pierce armor, +100 HP, +3 attack, cost 200W 60G (Cavalry Archer 40W 60G)"
+     "delta": "vs Cavalry Archer: +2 pierce armor, +100 HP, +3 attack, cost 200W 60G (Cavalry Archer 40W 60G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Mangonel":5.1,"Knight":5,"Hei Guang Cavalry":4.3,"Steppe Lancer":3.2},"imperial":{"Mangonel":1.6,"Onager":7.8,"Siege Onager":10,"Bombard Cannon":0.6,"Knight":4.7,"Cavalier":6.1,"Paladin":10,"Savar":10,"Hei Guang Cavalry":4.1,"Heavy Hei Guang Cavalry":6,"Steppe Lancer":3,"Elite Steppe Lancer":5}}
     },
     {
      "name": "Fire Lancer",
@@ -3195,7 +6194,47 @@ var PROFILES = {
       "Militia-line",
       "Archery Units"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry",
+        "Elephants"
+       ],
+       "base": 5,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 4,
+       "elite": 12,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 4,
+       "elite": 12,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Rocket Cart",
@@ -3204,7 +6243,55 @@ var PROFILES = {
      "weakVs": [
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 7,
+       "elite": 12,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Castles"
+       ],
+       "base": 7,
+       "elite": 7,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Walls & gates"
+       ],
+       "base": 6,
+       "elite": 7,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Heavy siege"
+       ],
+       "base": 5,
+       "elite": 5,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     }
    ],
    "lacks": [
@@ -3282,13 +6369,50 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1,"Pikeman":2.1,"Camel Rider":2},"imperial":{"Spearman":0.4,"Pikeman":1.1,"Halberdier":1.9,"Camel Rider":0.7,"Heavy Camel Rider":2.3,"Imperial Camel Rider":2.7}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":0.8,"Pikeman":1.8,"Halberdier":2.9,"Camel Rider":1.8,"Heavy Camel Rider":3.5,"Imperial Camel Rider":4.2},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Leitis",
      "group": "unique",
      "mechanic": "Lithuanian unique Heavy Cavalry that ignores armor",
      "weakVs": [
       "Archery Units"
      ],
-     "delta": "vs Knight: -1 melee armor, -1 pierce armor, +3 attack, cost 70F 50G (Knight 60F 75G)"
+     "delta": "vs Knight: -1 melee armor, -1 pierce armor, +3 attack, cost 70F 50G (Knight 60F 75G)",
+     "hiddenBonuses": [],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Winged Hussar",
@@ -3298,7 +6422,28 @@ var PROFILES = {
       "Spearman-line",
       "Camel Riders"
      ],
-     "delta": "vs Light Cavalry: +1 melee armor, +20 HP, +2 attack, same cost"
+     "delta": "vs Light Cavalry: +1 melee armor, +20 HP, +2 attack, same cost",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 14,
+       "elite": 14,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Gunpowder"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":0.6,"Pikeman":1.6,"Camel Rider":1.4},"imperial":{"Spearman":0.8,"Pikeman":1.8,"Halberdier":2.9,"Camel Rider":1.8,"Heavy Camel Rider":3.5,"Imperial Camel Rider":4.2}}
     }
    ],
    "lacks": [
@@ -3374,6 +6519,51 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
+     "name": "Cavalry Archer",
+     "group": "signature",
+     "mechanic": "Fast moving Mounted Archer for hit and run attacks",
+     "weakVs": [
+      "Skirmishers",
+      "Scorpions",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":1.6,"Elite Skirmisher":7.5,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.3,"Knight":2.5,"Hei Guang Cavalry":2.5,"Champi Warrior":0.4},"imperial":{"Skirmisher":0.6,"Elite Skirmisher":5.6,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Two-Handed Swordsman":0.3,"Champion":0.5,"Legionary":0.6,"Knight":2.1,"Cavalier":2.9,"Paladin":5.3,"Savar":8.3,"Hei Guang Cavalry":2.1,"Heavy Hei Guang Cavalry":3.2,"Champi Warrior":0.3,"Elite Champi Warrior":1.4}}
+    },
+    {
      "name": "Magyar Huszar",
      "group": "unique",
      "mechanic": "Magyar unique Cavalry",
@@ -3381,7 +6571,28 @@ var PROFILES = {
       "Spearman-line",
       "Camel Riders"
      ],
-     "delta": "vs Light Cavalry: +3 attack, +20 HP, cost 35F 45G (Light Cavalry 80F)"
+     "delta": "vs Light Cavalry: +3 attack, +20 HP, cost 35F 45G (Light Cavalry 80F)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 5,
+       "elite": 8,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Rams"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":0.6,"Pikeman":1.4,"Camel Rider":1.1},"imperial":{"Spearman":0.4,"Pikeman":0.8,"Halberdier":1.7,"Camel Rider":0.7,"Heavy Camel Rider":2.1,"Imperial Camel Rider":2.5}}
     }
    ],
    "lacks": [
@@ -3456,6 +6667,59 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.4,"Crossbowman":0.6,"Arbalester":1.4,"Hand Cannoneer":2.5},"feudal":{"Archer":2.5}}
+    },
+    {
+     "name": "Battle Elephant",
+     "group": "signature",
+     "mechanic": "Slow but durable Cavalry",
+     "weakVs": [
+      "Monks",
+      "Spearman-line"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings",
+        "Stone defenses"
+       ],
+       "base": 4,
+       "elite": 7,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
+    },
+    {
      "name": "Karambit Warrior",
      "group": "unique",
      "mechanic": "Malay unique Infantry that only takes half population space. Strong in high numbers",
@@ -3463,17 +6727,28 @@ var PROFILES = {
       "Cavalry",
       "Ranged Soldiers"
      ],
-     "delta": "vs Long Swordsman: -1 melee armor, -30 HP, -2 attack, cost 25F 15G (Long Swordsman 50F 20G)"
-    },
-    {
-     "name": "Battle Elephant",
-     "group": "regional",
-     "mechanic": "Slow but durable Cavalry",
-     "weakVs": [
-      "Monks",
-      "Spearman-line"
+     "delta": "vs Long Swordsman: -1 melee armor, -30 HP, -2 attack, cost 25F 15G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 0,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
      ],
-     "delta": null
+     "scores": {"castle":{"Knight":2.9,"Camel Rider":0.9,"Scout Cavalry":0.4,"Light Cavalry":1.5,"Hei Guang Cavalry":3.7,"Steppe Lancer":1.2,"Archer":0.5,"Crossbowman":0.8,"Slinger":2.5},"imperial":{"Knight":1.3,"Cavalier":2.1,"Paladin":3.1,"Savar":3.5,"Camel Rider":0.5,"Heavy Camel Rider":0.7,"Imperial Camel Rider":1.1,"Scout Cavalry":0.2,"Light Cavalry":0.6,"Hussar":0.8,"Winged Hussar":1.6,"Hei Guang Cavalry":1.5,"Heavy Hei Guang Cavalry":2.7,"Steppe Lancer":0.5,"Elite Steppe Lancer":0.8,"Archer":0.2,"Crossbowman":0.4,"Arbalester":0.6,"Hand Cannoneer":0.9,"Slinger":0.7}}
     }
    ],
    "lacks": [
@@ -3547,13 +6822,77 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.3,"Crossbowman":0.6},"imperial":{"Archer":0.2,"Crossbowman":0.2,"Arbalester":0.2,"Hand Cannoneer":1.8},"feudal":{"Archer":1.2}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1.9,"Pikeman":3.3,"Halberdier":5.3,"Camel Rider":3.4,"Heavy Camel Rider":6.4,"Imperial Camel Rider":7.6},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Gbeto",
      "group": "unique",
      "mechanic": "Malian unique Infantry with ranged melee attack. Fast-moving",
      "weakVs": [
       "Ranged Soldiers"
      ],
-     "delta": "vs Long Swordsman: -1 melee armor, -1 pierce armor, +5 range, cost 50F 40G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: -1 melee armor, -1 pierce armor, +5 range, cost 50F 40G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.4,"Crossbowman":0.8,"Slinger":2.4},"imperial":{"Archer":0.2,"Crossbowman":0.3,"Arbalester":0.5,"Hand Cannoneer":0.6,"Slinger":0.6}}
     },
     {
      "name": "Camel Rider",
@@ -3564,7 +6903,46 @@ var PROFILES = {
       "Monks",
       "Foot Archers"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 0,
+       "elite": 7,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":2,"Spearman":1.6,"Pikeman":2.9,"Champi Warrior":1.4,"Eagle Scout":0.4,"Eagle Warrior":1.5,"Archer":0.5,"Crossbowman":1.2},"imperial":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":1.9,"Two-Handed Swordsman":2.7,"Champion":3.3,"Legionary":3.9,"Spearman":1.5,"Pikeman":2.6,"Halberdier":4.1,"Champi Warrior":1.3,"Elite Champi Warrior":1.9,"Eagle Scout":0.4,"Eagle Warrior":1.4,"Elite Eagle Warrior":2.1,"Archer":0.3,"Crossbowman":0.5,"Arbalester":1.1}}
     }
    ],
    "lacks": [
@@ -3643,6 +7021,105 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Spearman",
+     "group": "signature",
+     "mechanic": "Anti-cavalry Infantry",
+     "weakVs": [
+      "Ranged Soldiers",
+      "Infantry"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Elephants",
+        "Cavalry"
+       ],
+       "base": 15,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 12,
+       "elite": 12,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":6.2,"Crossbowman":10,"Slinger":10,"Militia":0.8,"Man-at-Arms":1.8,"Long Swordsman":4.9,"Spearman":0.5,"Pikeman":1,"Champi Warrior":3.1,"Eagle Scout":0.8,"Eagle Warrior":2.1},"imperial":{"Archer":2.3,"Crossbowman":4.2,"Arbalester":6.6,"Hand Cannoneer":4.6,"Slinger":4.5,"Militia":0.5,"Man-at-Arms":0.8,"Long Swordsman":2.5,"Two-Handed Swordsman":3.5,"Champion":4.3,"Legionary":6.3,"Spearman":0.4,"Pikeman":0.6,"Halberdier":1,"Champi Warrior":1.8,"Elite Champi Warrior":2.6,"Eagle Scout":0.6,"Eagle Warrior":1.3,"Elite Eagle Warrior":1.9},"feudal":{"Archer":7.4,"Man-at-Arms":3,"Spearman":1,"Eagle Scout":1.7}}
+    },
+    {
+     "name": "Skirmisher",
+     "group": "signature",
+     "mechanic": "Anti-archer Skirmisher that cannot attack at close range",
+     "weakVs": [
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen",
+        "Archers"
+       ],
+       "base": 3,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Cav archers"
+       ],
+       "base": 0,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Militia":0.2,"Man-at-Arms":0.6,"Long Swordsman":1.9,"Knight":10,"Hei Guang Cavalry":8.1,"Champi Warrior":7.4},"imperial":{"Militia":1,"Man-at-Arms":2.2,"Long Swordsman":4.3,"Two-Handed Swordsman":6,"Champion":7.5,"Legionary":6.9,"Knight":10,"Cavalier":10,"Paladin":10,"Savar":10,"Hei Guang Cavalry":8.6,"Heavy Hei Guang Cavalry":10,"Champi Warrior":7.9,"Elite Champi Warrior":10},"feudal":{"Man-at-Arms":2.2}}
+    },
+    {
      "name": "Kona",
      "group": "unique",
      "mechanic": "Mapuche unique Cavalry that deals increasing damage to injured units",
@@ -3651,7 +7128,19 @@ var PROFILES = {
       "Camel Riders",
       "Monks"
      ],
-     "delta": "vs Knight: -2 melee armor, +1 pierce armor, +25 HP, cost 65F 40G (Knight 60F 75G)"
+     "delta": "vs Knight: -2 melee armor, +1 pierce armor, +25 HP, cost 65F 40G (Knight 60F 75G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Gunpowder"
+       ],
+       "base": 5,
+       "elite": 5,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.2,"Pikeman":2.1,"Camel Rider":2.2},"imperial":{"Spearman":0.6,"Pikeman":1.4,"Halberdier":2.2,"Camel Rider":1.5,"Heavy Camel Rider":2.8,"Imperial Camel Rider":3.3}}
     },
     {
      "name": "Bolas Rider",
@@ -3662,7 +7151,29 @@ var PROFILES = {
       "Skirmishers",
       "units at close range"
      ],
-     "delta": "vs Cavalry Archer: +1 pierce armor, -1 attack, +5 HP, cost 50W 55G (Cavalry Archer 40W 60G)"
+     "delta": "vs Cavalry Archer: +1 pierce armor, -1 attack, +5 HP, cost 50W 55G (Cavalry Archer 40W 60G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry",
+        "Camels"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Rams"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Slinger",
@@ -3672,7 +7183,38 @@ var PROFILES = {
       "Ranged Soldiers",
       "Cavalry"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry",
+        "Monks"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.8,"Crossbowman":2.5,"Slinger":1.4,"Knight":5.3,"Camel Rider":2.1,"Scout Cavalry":1.8,"Light Cavalry":4.5,"Hei Guang Cavalry":7.7,"Steppe Lancer":2.7},"imperial":{"Archer":2.6,"Crossbowman":5.2,"Arbalester":7.9,"Hand Cannoneer":3.8,"Slinger":3,"Knight":10,"Cavalier":10,"Paladin":10,"Savar":10,"Camel Rider":4.6,"Heavy Camel Rider":5.9,"Imperial Camel Rider":7.4,"Scout Cavalry":4.5,"Light Cavalry":9.9,"Hussar":10,"Winged Hussar":10,"Hei Guang Cavalry":8.1,"Heavy Hei Guang Cavalry":10,"Steppe Lancer":8.7,"Elite Steppe Lancer":10}}
     },
     {
      "name": "Champi Warrior",
@@ -3681,7 +7223,37 @@ var PROFILES = {
      "weakVs": [
       "Cavalry"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Knight":2.3,"Camel Rider":0.7,"Scout Cavalry":0.3,"Light Cavalry":1.2,"Hei Guang Cavalry":2.5,"Steppe Lancer":0.8},"imperial":{"Knight":1.2,"Cavalier":2,"Paladin":2.9,"Savar":3.1,"Camel Rider":0.5,"Heavy Camel Rider":0.7,"Imperial Camel Rider":1.3,"Scout Cavalry":0.3,"Light Cavalry":0.6,"Hussar":0.8,"Winged Hussar":1.7,"Hei Guang Cavalry":1.1,"Heavy Hei Guang Cavalry":2.3,"Steppe Lancer":0.5,"Elite Steppe Lancer":0.8}}
     }
    ],
    "lacks": [
@@ -3748,23 +7320,115 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":1.2,"Elite Skirmisher":6.7,"Mangonel":3.5,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Knight":1.9,"Hei Guang Cavalry":2.2,"Champi Warrior":2},"imperial":{"Skirmisher":0.3,"Elite Skirmisher":3.6,"Imperial Skirmisher":5.3,"Mangonel":0.1,"Onager":4.7,"Siege Onager":9.2,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Two-Handed Swordsman":0.3,"Champion":0.3,"Legionary":0.4,"Knight":1.1,"Cavalier":1.8,"Paladin":3.9,"Savar":8,"Hei Guang Cavalry":1.5,"Heavy Hei Guang Cavalry":2.3,"Champi Warrior":1.5,"Elite Champi Warrior":4},"feudal":{"Skirmisher":7.6,"Man-at-Arms":0.3}}
+    },
+    {
+     "name": "Eagle Scout",
+     "group": "signature",
+     "mechanic": "Fast moving Shock Infantry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Militia-line",
+      "Cavalry"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 8,
+       "elite": 10,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 0,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 0,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 3,
+       "elite": 5,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 0,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Militia":0.4,"Man-at-Arms":1.2,"Long Swordsman":3.7,"Champi Warrior":1.6,"Knight":1.8,"Camel Rider":0.7,"Scout Cavalry":0.3,"Light Cavalry":0.7,"Hei Guang Cavalry":1.8,"Steppe Lancer":0.6},"imperial":{"Militia":0.3,"Man-at-Arms":0.6,"Long Swordsman":2.4,"Two-Handed Swordsman":3.1,"Champion":3.7,"Legionary":4.8,"Champi Warrior":0.8,"Elite Champi Warrior":1.6,"Knight":0.7,"Cavalier":1.6,"Paladin":2.4,"Savar":2.6,"Camel Rider":0.5,"Heavy Camel Rider":0.6,"Imperial Camel Rider":0.9,"Scout Cavalry":0.2,"Light Cavalry":0.5,"Hussar":0.7,"Winged Hussar":1.4,"Hei Guang Cavalry":0.7,"Heavy Hei Guang Cavalry":1.7,"Steppe Lancer":0.5,"Elite Steppe Lancer":0.7},"feudal":{"Man-at-Arms":2.4,"Scout Cavalry":0.5}}
+    },
+    {
      "name": "Plumed Archer",
      "group": "unique",
      "mechanic": "Mayan unique Foot Archer with fast movement speed",
      "weakVs": [
       "Cavalry"
      ],
-     "delta": "vs Crossbowman: +1 pierce armor, +15 HP, -1 range, cost 55W 55G (Crossbowman 25W 45G)"
-    },
-    {
-     "name": "Eagle Scout",
-     "group": "regional",
-     "mechanic": "Fast moving Shock Infantry for scouting and raiding. Resistant to conversion",
-     "weakVs": [
-      "Militia-line",
-      "Cavalry"
+     "delta": "vs Crossbowman: +1 pierce armor, +15 HP, -1 range, cost 55W 55G (Crossbowman 25W 45G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "unit",
+       "special": true
+      }
      ],
-     "delta": null
+     "scores": {"castle":{"Knight":3.2,"Camel Rider":1.3,"Scout Cavalry":0.6,"Light Cavalry":2.6,"Hei Guang Cavalry":3.6,"Steppe Lancer":1.8},"imperial":{"Knight":3.2,"Cavalier":4.2,"Paladin":10,"Savar":10,"Camel Rider":0.7,"Heavy Camel Rider":1.5,"Imperial Camel Rider":2,"Scout Cavalry":0.8,"Light Cavalry":2.7,"Hussar":3.3,"Winged Hussar":4.1,"Hei Guang Cavalry":4.7,"Heavy Hei Guang Cavalry":6.8,"Steppe Lancer":1.5,"Elite Steppe Lancer":3.4}}
     }
    ],
    "lacks": [
@@ -3835,6 +7499,51 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1.2,"Pikeman":2.1,"Halberdier":3.2,"Camel Rider":2.2,"Heavy Camel Rider":4,"Imperial Camel Rider":4.7},"feudal":{"Spearman":6.5}}
+    },
+    {
+     "name": "Cavalry Archer",
+     "group": "signature",
+     "mechanic": "Fast moving Mounted Archer for hit and run attacks",
+     "weakVs": [
+      "Skirmishers",
+      "Scorpions",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":0.8,"Elite Skirmisher":5.9,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Knight":1.9,"Hei Guang Cavalry":1.9,"Champi Warrior":0.3},"imperial":{"Skirmisher":0.9,"Elite Skirmisher":5.7,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Two-Handed Swordsman":0.3,"Champion":0.4,"Legionary":0.5,"Knight":1.8,"Cavalier":2.4,"Paladin":4.5,"Savar":6.9,"Hei Guang Cavalry":1.8,"Heavy Hei Guang Cavalry":2.7,"Champi Warrior":0.3,"Elite Champi Warrior":1.1}}
+    },
+    {
      "name": "Mangudai",
      "group": "unique",
      "mechanic": "Mongol unique Mounted Archer with fast attack",
@@ -3843,7 +7552,28 @@ var PROFILES = {
       "Spearman-line",
       "Camel Riders"
      ],
-     "delta": "vs Cavalry Archer: +10 HP, cost 55W 65G (Cavalry Archer 40W 60G)"
+     "delta": "vs Cavalry Archer: +10 HP, cost 55W 65G (Cavalry Archer 40W 60G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 3,
+       "elite": 5,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":1.7,"Elite Skirmisher":7.9,"Spearman":0.2,"Pikeman":0.5,"Camel Rider":2.5},"imperial":{"Skirmisher":1.4,"Elite Skirmisher":5.8,"Imperial Skirmisher":10,"Spearman":0.2,"Pikeman":0.4,"Halberdier":1,"Camel Rider":2.2,"Heavy Camel Rider":3.3,"Imperial Camel Rider":3.9}}
     },
     {
      "name": "Camel Rider",
@@ -3854,7 +7584,46 @@ var PROFILES = {
       "Monks",
       "Foot Archers"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 0,
+       "elite": 7,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":2,"Spearman":1.6,"Pikeman":2.9,"Champi Warrior":1.4,"Eagle Scout":0.4,"Eagle Warrior":1.5,"Archer":0.5,"Crossbowman":1.2},"imperial":{"Militia":0.3,"Man-at-Arms":0.4,"Long Swordsman":1.5,"Two-Handed Swordsman":2.1,"Champion":2.5,"Legionary":2.8,"Spearman":1.1,"Pikeman":2,"Halberdier":3.1,"Champi Warrior":0.8,"Elite Champi Warrior":1.6,"Eagle Scout":0.4,"Eagle Warrior":1.1,"Elite Eagle Warrior":1.7,"Archer":0.5,"Crossbowman":0.7,"Arbalester":1.6}}
     },
     {
      "name": "Steppe Lancer",
@@ -3865,7 +7634,9 @@ var PROFILES = {
       "Camel Riders",
       "Archery Units"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Knight":2.6,"Camel Rider":3.2,"Scout Cavalry":0.3,"Light Cavalry":1.4,"Hei Guang Cavalry":2.7,"Steppe Lancer":1,"Archer":0.4,"Crossbowman":0.6,"Cavalry Archer":0.8,"Mounted Crossbowman":0.8,"Slinger":0.4},"imperial":{"Knight":1.6,"Cavalier":2.3,"Paladin":3.3,"Savar":3.5,"Camel Rider":2.2,"Heavy Camel Rider":4,"Imperial Camel Rider":4.7,"Scout Cavalry":0.3,"Light Cavalry":0.7,"Hussar":1.3,"Winged Hussar":1.9,"Hei Guang Cavalry":1.5,"Heavy Hei Guang Cavalry":2.4,"Steppe Lancer":0.6,"Elite Steppe Lancer":1.3,"Archer":0.3,"Crossbowman":0.4,"Arbalester":0.6,"Cavalry Archer":0.5,"Heavy Cavalry Archer":0.7,"Mounted Crossbowman":0.4,"Heavy Mounted Crossbowman":0.6,"Slinger":0.3}}
     }
    ],
    "lacks": [
@@ -3945,13 +7716,58 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.5,"Elite Skirmisher":10,"Mangonel":5.7,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":2.8,"Hei Guang Cavalry":3.1,"Champi Warrior":2.8},"imperial":{"Skirmisher":2.6,"Elite Skirmisher":10,"Imperial Skirmisher":10,"Mangonel":0.4,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Two-Handed Swordsman":0.8,"Champion":1.4,"Legionary":1.8,"Knight":2.8,"Cavalier":3.5,"Paladin":7.1,"Savar":10,"Hei Guang Cavalry":3,"Heavy Hei Guang Cavalry":4.3,"Champi Warrior":2.8,"Elite Champi Warrior":7.3},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
      "name": "Guecha Warrior",
      "group": "unique",
      "mechanic": "Muisca unique Skirmisher that regenerates HP when a nearby Guecha Warrior is defeated",
      "weakVs": [
       "units at close range"
      ],
-     "delta": "vs Elite Skirmisher: +3 attack, -2 range, +20 HP, cost 50W 60G (Elite Skirmisher 25F 35W)"
+     "delta": "vs Elite Skirmisher: +3 attack, -2 range, +20 HP, cost 50W 60G (Elite Skirmisher 25F 35W)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Archers"
+       ],
+       "base": 3,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Cav archers",
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Militia":0.2,"Man-at-Arms":0.3,"Long Swordsman":1.3,"Knight":6,"Hei Guang Cavalry":5.9,"Champi Warrior":2.3},"imperial":{"Militia":0.2,"Man-at-Arms":0.4,"Long Swordsman":1.2,"Two-Handed Swordsman":1.7,"Champion":2.1,"Legionary":2.4,"Knight":4.6,"Cavalier":5.9,"Paladin":9.9,"Savar":10,"Hei Guang Cavalry":4.2,"Heavy Hei Guang Cavalry":6,"Champi Warrior":1.9,"Elite Champi Warrior":3.6}}
     },
     {
      "name": "Temple Guard",
@@ -3960,7 +7776,47 @@ var PROFILES = {
      "weakVs": [
       "Militia-line"
      ],
-     "delta": "vs Long Swordsman: +40 HP, +2 attack, -0.01 speed, cost 70F 45G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: +40 HP, +2 attack, -0.01 speed, cost 70F 45G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry",
+        "Elephants"
+       ],
+       "base": 5,
+       "elite": 8,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 4,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 4,
+       "elite": 6,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 0,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Militia":0.2,"Man-at-Arms":0.5,"Long Swordsman":2.1,"Champi Warrior":0.6},"imperial":{"Militia":0.1,"Man-at-Arms":0.3,"Long Swordsman":1.5,"Two-Handed Swordsman":2.1,"Champion":2.5,"Legionary":3.1,"Champi Warrior":0.4,"Elite Champi Warrior":0.6}}
     },
     {
      "name": "Slinger",
@@ -3970,7 +7826,38 @@ var PROFILES = {
       "Ranged Soldiers",
       "Cavalry"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry",
+        "Monks"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.6,"Crossbowman":2.2,"Slinger":1,"Knight":4.7,"Camel Rider":1.8,"Scout Cavalry":1.6,"Light Cavalry":4,"Hei Guang Cavalry":7,"Steppe Lancer":2.4},"imperial":{"Archer":2.1,"Crossbowman":3.9,"Arbalester":5.4,"Hand Cannoneer":2,"Slinger":2.7,"Knight":9.9,"Cavalier":10,"Paladin":10,"Savar":10,"Camel Rider":2.9,"Heavy Camel Rider":3.7,"Imperial Camel Rider":4.5,"Scout Cavalry":4.6,"Light Cavalry":9.2,"Hussar":10,"Winged Hussar":10,"Hei Guang Cavalry":7.2,"Heavy Hei Guang Cavalry":10,"Steppe Lancer":3.9,"Elite Steppe Lancer":10}}
     },
     {
      "name": "Champi Warrior",
@@ -3979,7 +7866,37 @@ var PROFILES = {
      "weakVs": [
       "Cavalry"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Knight":2.3,"Camel Rider":0.7,"Scout Cavalry":0.3,"Light Cavalry":1.2,"Hei Guang Cavalry":2.5,"Steppe Lancer":0.8},"imperial":{"Knight":1.8,"Cavalier":2.6,"Paladin":3.6,"Savar":4,"Camel Rider":0.6,"Heavy Camel Rider":1,"Imperial Camel Rider":1.7,"Scout Cavalry":0.3,"Light Cavalry":0.8,"Hussar":1.4,"Winged Hussar":2,"Hei Guang Cavalry":1.8,"Heavy Hei Guang Cavalry":3,"Steppe Lancer":0.6,"Elite Steppe Lancer":1.4}}
     }
    ],
    "lacks": [
@@ -4048,6 +7965,41 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1,"Pikeman":2.1,"Camel Rider":2},"imperial":{"Spearman":0.3,"Pikeman":0.7,"Halberdier":1.7,"Camel Rider":0.5,"Heavy Camel Rider":2,"Imperial Camel Rider":2.3}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "War Elephant",
      "group": "unique",
      "mechanic": "Persian unique Cavalry that deals trample damage",
@@ -4055,7 +8007,20 @@ var PROFILES = {
       "Spearman-line",
       "Monks"
      ],
-     "delta": "vs Knight: +350 HP, -1 melee armor, -0.55 speed, cost 170F 85G (Knight 60F 75G)"
+     "delta": "vs Knight: +350 HP, -1 melee armor, -0.55 speed, cost 170F 85G (Knight 60F 75G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings",
+        "Stone defenses"
+       ],
+       "base": 30,
+       "elite": 30,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Savar",
@@ -4066,7 +8031,19 @@ var PROFILES = {
       "Camel Riders",
       "Monks"
      ],
-     "delta": "vs Knight: +2 pierce armor, +1 melee armor, +45 HP, same cost"
+     "delta": "vs Knight: +2 pierce armor, +1 melee armor, +45 HP, same cost",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Archers"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":0.3,"Pikeman":0.8,"Camel Rider":0.5},"imperial":{"Spearman":0.3,"Pikeman":0.7,"Halberdier":1.7,"Camel Rider":0.5,"Heavy Camel Rider":2,"Imperial Camel Rider":2.3}}
     },
     {
      "name": "Camel Rider",
@@ -4077,7 +8054,46 @@ var PROFILES = {
       "Monks",
       "Foot Archers"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 0,
+       "elite": 7,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":2,"Spearman":1.6,"Pikeman":2.9,"Champi Warrior":1.4,"Eagle Scout":0.4,"Eagle Warrior":1.5,"Archer":0.5,"Crossbowman":1.2},"imperial":{"Militia":0.2,"Man-at-Arms":0.4,"Long Swordsman":1.3,"Two-Handed Swordsman":1.9,"Champion":2.4,"Legionary":2.6,"Spearman":0.8,"Pikeman":1.9,"Halberdier":3,"Champi Warrior":0.7,"Elite Champi Warrior":1.4,"Eagle Scout":0.3,"Eagle Warrior":0.8,"Elite Eagle Warrior":1.5,"Archer":0.3,"Crossbowman":0.4,"Arbalester":0.6}}
     }
    ],
    "lacks": [
@@ -4156,6 +8172,41 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1,"Pikeman":2.1,"Camel Rider":2},"imperial":{"Spearman":0.5,"Pikeman":1.5,"Halberdier":2.4,"Camel Rider":1.4,"Heavy Camel Rider":2.9,"Imperial Camel Rider":3.5}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":0.6,"Pikeman":1.5,"Halberdier":2.4,"Camel Rider":1.4,"Heavy Camel Rider":2.9,"Imperial Camel Rider":3.5},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Obuch",
      "group": "unique",
      "mechanic": "Polish unique Infantry that tears the armor of units it is fighting",
@@ -4163,7 +8214,28 @@ var PROFILES = {
       "Archery Units",
       "Gunners"
      ],
-     "delta": "vs Long Swordsman: +1 melee armor, +1 pierce armor, +20 HP, cost 55F 20G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: +1 melee armor, +1 pierce armor, +20 HP, cost 55F 20G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 4,
+       "elite": 6,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Winged Hussar",
@@ -4173,7 +8245,28 @@ var PROFILES = {
       "Spearman-line",
       "Camel Riders"
      ],
-     "delta": "vs Light Cavalry: +1 melee armor, +20 HP, +2 attack, same cost"
+     "delta": "vs Light Cavalry: +1 melee armor, +20 HP, +2 attack, same cost",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 14,
+       "elite": 14,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Gunpowder"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":0.6,"Pikeman":1.6,"Camel Rider":1.4},"imperial":{"Spearman":0.6,"Pikeman":1.5,"Halberdier":2.4,"Camel Rider":1.4,"Heavy Camel Rider":2.9,"Imperial Camel Rider":3.5}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -4184,7 +8277,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":1.9,"Elite Skirmisher":7.6,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Knight":2.4,"Hei Guang Cavalry":2.3,"Champi Warrior":0.3},"imperial":{"Skirmisher":2,"Elite Skirmisher":7.3,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.3,"Two-Handed Swordsman":0.4,"Champion":0.6,"Legionary":0.8,"Knight":2.4,"Cavalier":3.2,"Paladin":5.6,"Savar":7.7,"Hei Guang Cavalry":2.3,"Heavy Hei Guang Cavalry":3.3,"Champi Warrior":0.4,"Elite Champi Warrior":1.4}}
     }
    ],
    "lacks": [
@@ -4260,6 +8365,42 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.5,"Elite Skirmisher":10,"Mangonel":5.7,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":2.8,"Hei Guang Cavalry":3.1,"Champi Warrior":2.8},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.8,"Imperial Skirmisher":10,"Mangonel":0.4,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.6,"Knight":2.6,"Cavalier":3.4,"Paladin":6.8,"Savar":10,"Hei Guang Cavalry":2.9,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":2.7,"Elite Champi Warrior":7},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1,"Pikeman":2.1,"Camel Rider":2},"imperial":{"Spearman":0.5,"Pikeman":1.5,"Halberdier":2.4,"Camel Rider":1.2,"Heavy Camel Rider":2.8,"Imperial Camel Rider":3.3}}
+    },
+    {
      "name": "Organ Gun",
      "group": "unique",
      "mechanic": "Portuguese unique Siege Gunpowder Unit. Fires a volley of bullets",
@@ -4267,7 +8408,47 @@ var PROFILES = {
       "Cavalry",
       "Mangonel-line"
      ],
-     "delta": "vs Scorpion: +2 melee armor, -5 attack, -3 pierce armor, cost 80W 70G (Scorpion 75W 75G)"
+     "delta": "vs Scorpion: +2 melee armor, -5 attack, -3 pierce armor, cost 80W 70G (Scorpion 75W 75G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry",
+        "Skirmishers"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Rams"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 0,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Condottiero"
+       ],
+       "base": -2,
+       "elite": -2,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -4278,7 +8459,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":1.9,"Elite Skirmisher":7.6,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Knight":2.4,"Hei Guang Cavalry":2.3,"Champi Warrior":0.3},"imperial":{"Skirmisher":2.1,"Elite Skirmisher":10,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.5,"Knight":3.1,"Cavalier":4.2,"Paladin":7.8,"Savar":10,"Hei Guang Cavalry":3.1,"Heavy Hei Guang Cavalry":4.6,"Champi Warrior":0.6,"Elite Champi Warrior":2.2}}
     }
    ],
    "lacks": [
@@ -4352,6 +8545,85 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.5,"Crossbowman":0.7,"Arbalester":1.7,"Hand Cannoneer":2.2},"feudal":{"Archer":2.5}}
+    },
+    {
+     "name": "Scorpion",
+     "group": "signature",
+     "mechanic": "Siege Weapon with ranged pass through attack, but cannot attack at close range",
+     "weakVs": [
+      "Siege Weapons",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Elephants"
+       ],
+       "base": 7,
+       "elite": 10,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 3,
+       "elite": 6,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Rams"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
+    },
+    {
      "name": "Centurion",
      "group": "unique",
      "mechanic": "Roman unique Heavy Cavalry that increases movement and attack speed of nearby Militia-line units",
@@ -4359,7 +8631,9 @@ var PROFILES = {
       "Spearman-line",
       "Camel Riders"
      ],
-     "delta": "vs Knight: +1 pierce armor, +3 attack, +10 HP, cost 75F 85G (Knight 60F 75G)"
+     "delta": "vs Knight: +1 pierce armor, +3 attack, +10 HP, cost 75F 85G (Knight 60F 75G)",
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":0.9,"Pikeman":2.1,"Camel Rider":1.9},"imperial":{"Spearman":0.4,"Pikeman":1.2,"Halberdier":2,"Camel Rider":0.7,"Heavy Camel Rider":2.4,"Imperial Camel Rider":2.8}}
     },
     {
      "name": "Legionary",
@@ -4368,7 +8642,37 @@ var PROFILES = {
      "weakVs": [
       "Ranged Soldiers at long range"
      ],
-     "delta": "vs Long Swordsman: +1 melee armor, +1 pierce armor, +3 attack, same cost"
+     "delta": "vs Long Swordsman: +1 melee armor, +1 pierce armor, +3 attack, same cost",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Archer":0.3,"Crossbowman":0.6},"imperial":{"Archer":0.5,"Crossbowman":0.7,"Arbalester":1.7,"Hand Cannoneer":2.2}}
     }
    ],
    "lacks": [
@@ -4442,6 +8746,79 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Camel Rider",
+     "group": "signature",
+     "mechanic": "Fast moving anti-cavalry Cavalry",
+     "weakVs": [
+      "Infantry",
+      "Monks",
+      "Foot Archers"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 0,
+       "elite": 7,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":2,"Spearman":1.6,"Pikeman":2.9,"Champi Warrior":1.4,"Eagle Scout":0.4,"Eagle Warrior":1.5,"Archer":0.5,"Crossbowman":1.2},"imperial":{"Militia":0.2,"Man-at-Arms":0.4,"Long Swordsman":1.3,"Two-Handed Swordsman":1.9,"Champion":2.4,"Legionary":2.6,"Spearman":0.8,"Pikeman":1.9,"Halberdier":3,"Champi Warrior":0.7,"Elite Champi Warrior":1.4,"Eagle Scout":0.3,"Eagle Warrior":0.8,"Elite Eagle Warrior":1.5,"Archer":0.3,"Crossbowman":0.4,"Arbalester":0.6}}
+    },
+    {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.5,"Elite Skirmisher":10,"Mangonel":5.7,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":2.8,"Hei Guang Cavalry":3.1,"Champi Warrior":2.8},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.8,"Imperial Skirmisher":10,"Mangonel":0.4,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.6,"Knight":2.6,"Cavalier":3.4,"Paladin":6.8,"Savar":10,"Hei Guang Cavalry":2.9,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":2.7,"Elite Champi Warrior":7},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
      "name": "Mameluke",
      "group": "unique",
      "mechanic": "Saracen unique Cavalry with ranged melee attack",
@@ -4449,18 +8826,19 @@ var PROFILES = {
       "Archery Units",
       "Spearman-line"
      ],
-     "delta": "vs Knight: -2 melee armor, -2 pierce armor, +3 range, cost 55F 85G (Knight 60F 75G)"
-    },
-    {
-     "name": "Camel Rider",
-     "group": "regional",
-     "mechanic": "Fast moving anti-cavalry Cavalry",
-     "weakVs": [
-      "Infantry",
-      "Monks",
-      "Foot Archers"
+     "delta": "vs Knight: -2 melee armor, -2 pierce armor, +3 range, cost 55F 85G (Knight 60F 75G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 12,
+       "group": "unit",
+       "special": true
+      }
      ],
-     "delta": null
+     "scores": {"castle":{"Archer":0.5,"Crossbowman":1.5,"Cavalry Archer":0.4,"Mounted Crossbowman":0.4,"Slinger":0.6,"Spearman":0.2,"Pikeman":0.7},"imperial":{"Archer":0.3,"Crossbowman":0.5,"Arbalester":1.2,"Cavalry Archer":0.3,"Heavy Cavalry Archer":0.4,"Mounted Crossbowman":0.3,"Heavy Mounted Crossbowman":0.3,"Slinger":0.3,"Spearman":0.2,"Pikeman":0.4,"Halberdier":0.8}}
     }
    ],
    "lacks": [
@@ -4536,13 +8914,123 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.3,"Crossbowman":0.6,"Arbalester":1.2,"Hand Cannoneer":2.2},"feudal":{"Archer":2.5}}
+    },
+    {
+     "name": "Spearman",
+     "group": "signature",
+     "mechanic": "Anti-cavalry Infantry",
+     "weakVs": [
+      "Ranged Soldiers",
+      "Infantry"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Elephants",
+        "Cavalry"
+       ],
+       "base": 15,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 12,
+       "elite": 12,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":6.2,"Crossbowman":10,"Slinger":10,"Militia":0.8,"Man-at-Arms":1.8,"Long Swordsman":4.9,"Spearman":0.5,"Pikeman":1,"Champi Warrior":3.1,"Eagle Scout":0.8,"Eagle Warrior":2.1},"imperial":{"Archer":3.4,"Crossbowman":6.2,"Arbalester":9.5,"Hand Cannoneer":7.2,"Slinger":6.6,"Militia":0.7,"Man-at-Arms":1.6,"Long Swordsman":3.7,"Two-Handed Swordsman":5.2,"Champion":6.5,"Legionary":10,"Spearman":0.5,"Pikeman":0.8,"Halberdier":1.6,"Champi Warrior":2.5,"Elite Champi Warrior":3.6,"Eagle Scout":0.8,"Eagle Warrior":1.8,"Elite Eagle Warrior":2.5},"feudal":{"Archer":7.4,"Man-at-Arms":3,"Spearman":1,"Eagle Scout":1.7}}
+    },
+    {
      "name": "Hearth Troop",
      "group": "unique",
      "mechanic": "Saxon unique Infantry that throws a javelin before engaging in melee combat",
      "weakVs": [
       "Cavalry"
      ],
-     "delta": "vs Long Swordsman: +3 pierce armor, +15 HP, -0.06 speed, cost 80W 35G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: +3 pierce armor, +15 HP, -0.06 speed, cost 80W 35G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -4553,7 +9041,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":1.9,"Elite Skirmisher":7.6,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Knight":2.4,"Hei Guang Cavalry":2.3,"Champi Warrior":0.3},"imperial":{"Skirmisher":0.7,"Elite Skirmisher":5.5,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Two-Handed Swordsman":0.4,"Champion":0.6,"Legionary":0.7,"Knight":2.2,"Cavalier":3.1,"Paladin":5.3,"Savar":7.4,"Hei Guang Cavalry":2.1,"Heavy Hei Guang Cavalry":3.1,"Champi Warrior":0.3,"Elite Champi Warrior":1.2}}
     },
     {
      "name": "Varangian Guard",
@@ -4562,7 +9062,9 @@ var PROFILES = {
      "weakVs": [
       "Militia-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Militia":0.1,"Man-at-Arms":0.5,"Long Swordsman":2.2,"Champi Warrior":0.6},"imperial":{"Militia":0.1,"Man-at-Arms":0.4,"Long Swordsman":1.7,"Two-Handed Swordsman":2.3,"Champion":2.7,"Legionary":3.3,"Champi Warrior":0.5,"Elite Champi Warrior":0.7}}
     }
    ],
    "lacks": [
@@ -4637,13 +9139,76 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.5,"Elite Skirmisher":10,"Mangonel":5.7,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":2.8,"Hei Guang Cavalry":3.1,"Champi Warrior":2.8},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.8,"Imperial Skirmisher":10,"Mangonel":0.4,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.6,"Knight":2.6,"Cavalier":3.4,"Paladin":6.8,"Savar":10,"Hei Guang Cavalry":2.9,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":2.7,"Elite Champi Warrior":7},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
      "name": "White Feather Guard",
      "group": "unique",
      "mechanic": "Shu unique Infantry that temporarily slows down the unit it attacks",
      "weakVs": [
       "Ranged Soldiers"
      ],
-     "delta": "vs Long Swordsman: -1 melee armor, +1 pierce armor, +35 HP, cost 60F 15G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: -1 melee armor, +1 pierce armor, +35 HP, cost 60F 15G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry",
+        "Elephants"
+       ],
+       "base": 8,
+       "elite": 8,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 6,
+       "elite": 7,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.6,"Crossbowman":1.6,"Slinger":3.4},"imperial":{"Archer":0.3,"Crossbowman":0.3,"Arbalester":0.7,"Hand Cannoneer":4.2,"Slinger":1.9}}
     },
     {
      "name": "War Chariot",
@@ -4653,7 +9218,19 @@ var PROFILES = {
       "Cavalry",
       "Siege Weapons"
      ],
-     "delta": "vs Scorpion: +25 HP, -2 pierce armor, +0.25 speed, cost 75F 90G (Scorpion 75W 75G)"
+     "delta": "vs Scorpion: +25 HP, -2 pierce armor, +0.25 speed, cost 75F 90G (Scorpion 75W 75G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Hei Guang Cavalry",
@@ -4664,7 +9241,19 @@ var PROFILES = {
       "Camel Riders",
       "Monks"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 0,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Spearman":2.1,"Pikeman":3.7,"Camel Rider":3.1},"imperial":{"Spearman":1.2,"Pikeman":2.3,"Halberdier":3.9,"Camel Rider":2.3,"Heavy Camel Rider":4.9,"Imperial Camel Rider":5.9}}
     }
    ],
    "lacks": [
@@ -4739,6 +9328,49 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1,"Pikeman":2.1,"Camel Rider":2},"imperial":{"Spearman":0.5,"Pikeman":1.5,"Halberdier":2.4,"Camel Rider":1.2,"Heavy Camel Rider":2.8,"Imperial Camel Rider":3.3}}
+    },
+    {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.3,"Crossbowman":0.5,"Arbalester":0.8,"Hand Cannoneer":1.8},"feudal":{"Archer":2.5}}
+    },
+    {
      "name": "Serjeant",
      "group": "unique",
      "mechanic": "Sicilian unique Infantry that can construct Donjons",
@@ -4746,7 +9378,28 @@ var PROFILES = {
       "Mounted Archers",
       "Gunners"
      ],
-     "delta": "vs Long Swordsman: +1 melee armor, -4 attack, -10 HP, cost 55F 25G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: +1 melee armor, -4 attack, -10 HP, cost 55F 25G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Cavalry Archer":10,"Mounted Crossbowman":10,"Elephant Archer":5},"imperial":{"Cavalry Archer":0.5,"Heavy Cavalry Archer":1.3,"Mounted Crossbowman":0.6,"Heavy Mounted Crossbowman":1.3,"Elephant Archer":0.2,"Elite Elephant Archer":0.4,"Hand Cannoneer":2.1}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -4757,7 +9410,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.6,"Elite Skirmisher":9.6,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.3,"Knight":3,"Hei Guang Cavalry":2.8,"Champi Warrior":0.4},"imperial":{"Skirmisher":2.7,"Elite Skirmisher":9.2,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.6,"Champion":1.2,"Legionary":1.4,"Knight":3.1,"Cavalier":4.1,"Paladin":7,"Savar":9.6,"Hei Guang Cavalry":2.8,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":0.5,"Elite Champi Warrior":1.7}}
     }
    ],
    "lacks": [
@@ -4834,6 +9499,41 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1,"Pikeman":2.1,"Camel Rider":2},"imperial":{"Spearman":0.5,"Pikeman":1.5,"Halberdier":2.4,"Camel Rider":1.2,"Heavy Camel Rider":2.8,"Imperial Camel Rider":3.3}}
+    },
+    {
      "name": "Boyar",
      "group": "unique",
      "mechanic": "Slavic unique Cavalry with exceptional melee armor",
@@ -4841,7 +9541,9 @@ var PROFILES = {
       "Spearman-line",
       "Monks"
      ],
-     "delta": "vs Knight: +2 melee armor, +2 attack, -0.05 speed, cost 60F 70G (Knight 60F 75G)"
+     "delta": "vs Knight: +2 melee armor, +2 attack, -0.05 speed, cost 60F 70G (Knight 60F 75G)",
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":0.6,"Pikeman":1.6},"imperial":{"Spearman":0.4,"Pikeman":0.7,"Halberdier":1.6}}
     }
    ],
    "lacks": [
@@ -4917,6 +9619,41 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1,"Pikeman":2.1,"Camel Rider":2},"imperial":{"Spearman":0.4,"Pikeman":0.7,"Halberdier":1.7,"Camel Rider":0.5,"Heavy Camel Rider":2,"Imperial Camel Rider":2.4}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Conquistador",
      "group": "unique",
      "mechanic": "Spanish unique Mounted Gunner with powerful attack and mobility",
@@ -4925,7 +9662,28 @@ var PROFILES = {
       "Skirmishers",
       "Monks"
      ],
-     "delta": "vs Hand Cannoneer: +1 pierce armor, +1 melee armor, +15 HP, cost 75F 60G (Hand Cannoneer 45F 50G)"
+     "delta": "vs Hand Cannoneer: +1 pierce armor, +1 melee armor, +15 HP, cost 75F 60G (Hand Cannoneer 45F 50G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Rams"
+       ],
+       "base": 4,
+       "elite": 6,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 0,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Spearman":0.6,"Pikeman":1.8,"Skirmisher":1.9,"Elite Skirmisher":7.1},"imperial":{"Spearman":0.4,"Pikeman":1.3,"Halberdier":2.1,"Skirmisher":0.5,"Elite Skirmisher":3.4,"Imperial Skirmisher":7.2}}
     },
     {
      "name": "Missionary",
@@ -4936,7 +9694,9 @@ var PROFILES = {
       "Eagle Warriors",
       "Ranged Soldiers"
      ],
-     "delta": "vs Monk: +0.4 speed, -2 range, cost 30F 100G (Monk 100G)"
+     "delta": "vs Monk: +0.4 speed, -2 range, cost 30F 100G (Monk 100G)",
+     "hiddenBonuses": [],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -4947,7 +9707,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":1.9,"Elite Skirmisher":7.6,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Knight":2.4,"Hei Guang Cavalry":2.3,"Champi Warrior":0.3},"imperial":{"Skirmisher":0.7,"Elite Skirmisher":5.5,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Two-Handed Swordsman":0.4,"Champion":0.6,"Legionary":0.7,"Knight":2.2,"Cavalier":3.1,"Paladin":5.3,"Savar":7.4,"Hei Guang Cavalry":2.1,"Heavy Hei Guang Cavalry":3.1,"Champi Warrior":0.3,"Elite Champi Warrior":1.2}}
     }
    ],
    "lacks": [
@@ -5023,6 +9795,51 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Cavalry Archer",
+     "group": "signature",
+     "mechanic": "Fast moving Mounted Archer for hit and run attacks",
+     "weakVs": [
+      "Skirmishers",
+      "Scorpions",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":1.6,"Elite Skirmisher":7.5,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.3,"Knight":2.5,"Hei Guang Cavalry":2.5,"Champi Warrior":0.4},"imperial":{"Skirmisher":0.6,"Elite Skirmisher":5.6,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.2,"Two-Handed Swordsman":0.3,"Champion":0.5,"Legionary":0.6,"Knight":2.1,"Cavalier":2.9,"Paladin":5.3,"Savar":8.3,"Hei Guang Cavalry":2.1,"Heavy Hei Guang Cavalry":3.2,"Champi Warrior":0.3,"Elite Champi Warrior":1.4}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Keshik",
      "group": "unique",
      "mechanic": "Tatar unique Heavy Cavalry that generates gold when fighting other units",
@@ -5031,7 +9848,9 @@ var PROFILES = {
       "Camel Riders",
       "Monks"
      ],
-     "delta": "vs Knight: -1 melee armor, +20 HP, -1 attack, cost 60F 40G (Knight 60F 75G)"
+     "delta": "vs Knight: -1 melee armor, +20 HP, -1 attack, cost 60F 40G (Knight 60F 75G)",
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":0.6,"Pikeman":1.5,"Camel Rider":1.2},"imperial":{"Spearman":0.4,"Pikeman":0.7,"Halberdier":1.6,"Camel Rider":0.6,"Heavy Camel Rider":1.9,"Imperial Camel Rider":2.2}}
     },
     {
      "name": "Flaming Camel",
@@ -5041,7 +9860,47 @@ var PROFILES = {
       "Foot Archers",
       "Infantry"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Elephants"
+       ],
+       "base": 130,
+       "elite": 130,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Cavalry",
+        "Camels"
+       ],
+       "base": 50,
+       "elite": 50,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Buildings"
+       ],
+       "base": 200,
+       "elite": 200,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 25,
+       "elite": 25,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Camel Rider",
@@ -5052,7 +9911,46 @@ var PROFILES = {
       "Monks",
       "Foot Archers"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 0,
+       "elite": 7,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":2,"Spearman":1.6,"Pikeman":2.9,"Champi Warrior":1.4,"Eagle Scout":0.4,"Eagle Warrior":1.5,"Archer":0.5,"Crossbowman":1.2},"imperial":{"Militia":0.2,"Man-at-Arms":0.4,"Long Swordsman":1.3,"Two-Handed Swordsman":1.9,"Champion":2.4,"Legionary":2.6,"Spearman":0.8,"Pikeman":1.9,"Halberdier":3,"Champi Warrior":0.7,"Elite Champi Warrior":1.4,"Eagle Scout":0.3,"Eagle Warrior":0.8,"Elite Eagle Warrior":1.5,"Archer":0.3,"Crossbowman":0.4,"Arbalester":0.6}}
     },
     {
      "name": "Steppe Lancer",
@@ -5063,7 +9961,9 @@ var PROFILES = {
       "Camel Riders",
       "Archery Units"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Knight":2.6,"Camel Rider":3.2,"Scout Cavalry":0.3,"Light Cavalry":1.4,"Hei Guang Cavalry":2.7,"Steppe Lancer":1,"Archer":0.4,"Crossbowman":0.6,"Cavalry Archer":0.8,"Mounted Crossbowman":0.8,"Slinger":0.4},"imperial":{"Knight":1.4,"Cavalier":2.1,"Paladin":3.1,"Savar":3.3,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6,"Scout Cavalry":0.2,"Light Cavalry":0.6,"Hussar":1,"Winged Hussar":1.7,"Hei Guang Cavalry":1.2,"Heavy Hei Guang Cavalry":2.2,"Steppe Lancer":0.5,"Elite Steppe Lancer":1,"Archer":0.1,"Crossbowman":0.2,"Arbalester":0.4,"Cavalry Archer":0.3,"Heavy Cavalry Archer":0.4,"Mounted Crossbowman":0.3,"Heavy Mounted Crossbowman":0.4,"Slinger":0.1}}
     }
    ],
    "lacks": [
@@ -5145,6 +10045,49 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":0.8,"Pikeman":2,"Camel Rider":1.8},"imperial":{"Spearman":0.3,"Pikeman":0.6,"Halberdier":1.6,"Camel Rider":0.4,"Heavy Camel Rider":1.8,"Imperial Camel Rider":2.2}}
+    },
+    {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.3,"Crossbowman":0.5,"Arbalester":0.8,"Hand Cannoneer":1.8},"feudal":{"Archer":2.5}}
+    },
+    {
      "name": "Teutonic Knight",
      "group": "unique",
      "mechanic": "Teutonic unique Infantry with exceptional melee armor. Slow but resistant to conversion",
@@ -5152,7 +10095,28 @@ var PROFILES = {
       "Archery Units",
       "Gunners"
      ],
-     "delta": "vs Long Swordsman: +6 melee armor, +1 pierce armor, +5 attack, cost 85F 30G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: +6 melee armor, +1 pierce armor, +5 attack, cost 85F 30G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Archer":0.5,"Crossbowman":1.4,"Cavalry Archer":2.2,"Mounted Crossbowman":2.1,"Slinger":3.2},"imperial":{"Archer":0.1,"Crossbowman":0.3,"Arbalester":0.6,"Cavalry Archer":0.5,"Heavy Cavalry Archer":1.4,"Mounted Crossbowman":0.5,"Heavy Mounted Crossbowman":1.1,"Slinger":1.1,"Hand Cannoneer":2.1}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -5163,7 +10127,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.6,"Elite Skirmisher":9.6,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.3,"Knight":2.7,"Hei Guang Cavalry":2.6,"Champi Warrior":0.4},"imperial":{"Skirmisher":2.5,"Elite Skirmisher":10,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.3,"Two-Handed Swordsman":0.5,"Champion":1.1,"Legionary":1.3,"Knight":3,"Cavalier":4.3,"Paladin":8.2,"Savar":10,"Hei Guang Cavalry":3.1,"Heavy Hei Guang Cavalry":4.7,"Champi Warrior":0.4,"Elite Champi Warrior":1.9}}
     }
    ],
    "lacks": [
@@ -5240,13 +10216,48 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":3,"Elite Skirmisher":10,"Mangonel":6.9,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Knight":3.3,"Hei Guang Cavalry":3.7,"Champi Warrior":3.3},"imperial":{"Skirmisher":1.8,"Elite Skirmisher":8.8,"Imperial Skirmisher":10,"Mangonel":0.5,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Two-Handed Swordsman":1,"Champion":1.5,"Legionary":1.8,"Knight":2.9,"Cavalier":3.8,"Paladin":7.6,"Savar":10,"Hei Guang Cavalry":3.2,"Heavy Hei Guang Cavalry":4.6,"Champi Warrior":3,"Elite Champi Warrior":7.8},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
      "name": "Blackwood Archer",
      "group": "unique",
      "mechanic": "Tupi unique Foot Archer that is trained in pairs and takes only half population space. Strong in high numbers",
      "weakVs": [
       "units at close range"
      ],
-     "delta": "vs Crossbowman: -15 HP, -1 attack, +0.14 speed, cost 40W 45G (Crossbowman 25W 45G)"
+     "delta": "vs Crossbowman: -15 HP, -1 attack, +0.14 speed, cost 40W 45G (Crossbowman 25W 45G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":0.7,"Long Swordsman":2.1,"Knight":7.2,"Hei Guang Cavalry":10,"Champi Warrior":6.4},"imperial":{"Militia":0.5,"Man-at-Arms":1.3,"Long Swordsman":2.5,"Two-Handed Swordsman":3.5,"Champion":4.3,"Legionary":8,"Knight":10,"Cavalier":10,"Paladin":10,"Savar":10,"Hei Guang Cavalry":8.1,"Heavy Hei Guang Cavalry":10,"Champi Warrior":5.1,"Elite Champi Warrior":7.2}}
     },
     {
      "name": "Ibirapema Warrior",
@@ -5255,7 +10266,28 @@ var PROFILES = {
      "weakVs": [
       "Foot Archers at long range"
      ],
-     "delta": "vs Long Swordsman: +1 melee armor, +20 HP, -1 attack, cost 30F 60G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: +1 melee armor, +20 HP, -1 attack, cost 30F 60G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Slinger",
@@ -5265,7 +10297,38 @@ var PROFILES = {
       "Ranged Soldiers",
       "Cavalry"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry",
+        "Monks"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.8,"Crossbowman":2.5,"Slinger":1.4,"Knight":5.3,"Camel Rider":2.1,"Scout Cavalry":1.8,"Light Cavalry":4.5,"Hei Guang Cavalry":7.7,"Steppe Lancer":2.7},"imperial":{"Archer":0.9,"Crossbowman":2.7,"Arbalester":4.2,"Hand Cannoneer":1.9,"Slinger":1.4,"Knight":10,"Cavalier":10,"Paladin":10,"Savar":10,"Camel Rider":3,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.7,"Scout Cavalry":4.4,"Light Cavalry":9.5,"Hussar":10,"Winged Hussar":10,"Hei Guang Cavalry":7.7,"Heavy Hei Guang Cavalry":10,"Steppe Lancer":4.1,"Elite Steppe Lancer":10}}
     },
     {
      "name": "Champi Warrior",
@@ -5274,7 +10337,37 @@ var PROFILES = {
      "weakVs": [
       "Cavalry"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Knight":2.3,"Camel Rider":0.7,"Scout Cavalry":0.3,"Light Cavalry":1.2,"Hei Guang Cavalry":2.5,"Steppe Lancer":0.8},"imperial":{"Knight":1.8,"Cavalier":2.6,"Paladin":3.6,"Savar":4,"Camel Rider":0.6,"Heavy Camel Rider":1,"Imperial Camel Rider":1.7,"Scout Cavalry":0.3,"Light Cavalry":0.8,"Hussar":1.4,"Winged Hussar":2,"Hei Guang Cavalry":1.8,"Heavy Hei Guang Cavalry":3,"Steppe Lancer":0.6,"Elite Steppe Lancer":1.4}}
     }
    ],
    "lacks": [
@@ -5344,6 +10437,76 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
+     "name": "Hand Cannoneer",
+     "group": "signature",
+     "mechanic": "Foot Gunner with powerful attack, but inaccurate at long range",
+     "weakVs": [
+      "Ranged Soldiers"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 10,
+       "elite": 10,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Rams"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Condottiero"
+       ],
+       "base": -10,
+       "elite": -10,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{"Archer":0.4,"Crossbowman":1.1,"Arbalester":2.3,"Hand Cannoneer":0.6,"Slinger":0.4}}
+    },
+    {
      "name": "Janissary",
      "group": "unique",
      "mechanic": "Turkish unique Foot Gunner with powerful attack",
@@ -5351,7 +10514,19 @@ var PROFILES = {
       "Archery Units",
       "Skirmishers"
      ],
-     "delta": "vs Hand Cannoneer: -5 HP, cost 60F 55G (Hand Cannoneer 45F 50G)"
+     "delta": "vs Hand Cannoneer: -5 HP, cost 60F 55G (Hand Cannoneer 45F 50G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Rams"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Knight":4,"Hei Guang Cavalry":3.2,"Steppe Lancer":2.8,"Mangonel":3.5,"Scout Cavalry":0.6,"Light Cavalry":3.3},"imperial":{"Knight":2.2,"Cavalier":2.9,"Paladin":4.2,"Savar":4.5,"Hei Guang Cavalry":1.6,"Heavy Hei Guang Cavalry":2.5,"Steppe Lancer":1.5,"Elite Steppe Lancer":2.4,"Mangonel":0.3,"Onager":3.5,"Siege Onager":6.9,"Scout Cavalry":0.2,"Light Cavalry":1.8,"Hussar":2.2,"Winged Hussar":3.7}}
     },
     {
      "name": "Camel Rider",
@@ -5362,7 +10537,46 @@ var PROFILES = {
       "Monks",
       "Foot Archers"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry"
+       ],
+       "base": 9,
+       "elite": 18,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 0,
+       "elite": 7,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 5,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":0.5,"Long Swordsman":2,"Spearman":1.6,"Pikeman":2.9,"Champi Warrior":1.4,"Eagle Scout":0.4,"Eagle Warrior":1.5,"Archer":0.5,"Crossbowman":1.2},"imperial":{"Militia":0.2,"Man-at-Arms":0.4,"Long Swordsman":1.3,"Two-Handed Swordsman":1.9,"Champion":2.4,"Legionary":2.6,"Spearman":0.8,"Pikeman":1.9,"Halberdier":3,"Champi Warrior":0.7,"Elite Champi Warrior":1.4,"Eagle Scout":0.3,"Eagle Warrior":0.8,"Elite Eagle Warrior":1.5,"Archer":0.3,"Crossbowman":0.4,"Arbalester":0.6}}
     }
    ],
    "lacks": [
@@ -5437,6 +10651,41 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Knight",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Spearman":1,"Pikeman":2.1,"Camel Rider":2},"imperial":{"Spearman":0.5,"Pikeman":1.5,"Halberdier":2.4,"Camel Rider":1.2,"Heavy Camel Rider":2.8,"Imperial Camel Rider":3.3}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1,"Pikeman":2,"Halberdier":3.2,"Camel Rider":2,"Heavy Camel Rider":3.8,"Imperial Camel Rider":4.6},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Jarl",
      "group": "unique",
      "mechanic": "Varangian unique Cavalry with ranged melee attack",
@@ -5444,7 +10693,19 @@ var PROFILES = {
       "Camel Riders",
       "Monks"
      ],
-     "delta": "vs Knight: +4 range, -1 pierce armor, -35 HP, cost 75F 55G (Knight 60F 75G)"
+     "delta": "vs Knight: +4 range, -1 pierce armor, -35 HP, cost 75F 55G (Knight 60F 75G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 3,
+       "elite": 4,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Camel Rider":2.2},"imperial":{"Camel Rider":1.6,"Heavy Camel Rider":2.8,"Imperial Camel Rider":3.3}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -5455,7 +10716,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.6,"Elite Skirmisher":9.6,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.3,"Knight":3,"Hei Guang Cavalry":2.8,"Champi Warrior":0.4},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.1,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.1,"Long Swordsman":0.3,"Two-Handed Swordsman":0.5,"Champion":1,"Legionary":1.2,"Knight":2.8,"Cavalier":3.8,"Paladin":6.6,"Savar":9.2,"Hei Guang Cavalry":2.6,"Heavy Hei Guang Cavalry":3.9,"Champi Warrior":0.4,"Elite Champi Warrior":1.6}}
     },
     {
      "name": "Varangian Guard",
@@ -5464,7 +10737,9 @@ var PROFILES = {
      "weakVs": [
       "Militia-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Militia":0.1,"Man-at-Arms":0.5,"Long Swordsman":2.2,"Champi Warrior":0.6},"imperial":{"Militia":0.1,"Man-at-Arms":0.3,"Long Swordsman":1.5,"Two-Handed Swordsman":2,"Champion":2.4,"Legionary":2.9,"Champi Warrior":0.4,"Elite Champi Warrior":0.6}}
     }
    ],
    "lacks": [
@@ -5541,6 +10816,69 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":2.5,"Elite Skirmisher":10,"Mangonel":5.7,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Knight":2.8,"Hei Guang Cavalry":3.1,"Champi Warrior":2.8},"imperial":{"Skirmisher":1.5,"Elite Skirmisher":7.8,"Imperial Skirmisher":10,"Mangonel":0.4,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.4,"Two-Handed Swordsman":0.7,"Champion":1.3,"Legionary":1.6,"Knight":2.6,"Cavalier":3.4,"Paladin":6.8,"Savar":10,"Hei Guang Cavalry":2.9,"Heavy Hei Guang Cavalry":4.1,"Champi Warrior":2.7,"Elite Champi Warrior":7},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
+     "name": "Skirmisher",
+     "group": "signature",
+     "mechanic": "Anti-archer Skirmisher that cannot attack at close range",
+     "weakVs": [
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen",
+        "Archers"
+       ],
+       "base": 3,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Mamelukes"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Cav archers"
+       ],
+       "base": 0,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Militia":0.2,"Man-at-Arms":0.6,"Long Swordsman":1.9,"Knight":10,"Hei Guang Cavalry":8.1,"Champi Warrior":7.4},"imperial":{"Militia":0.3,"Man-at-Arms":0.7,"Long Swordsman":2,"Two-Handed Swordsman":2.9,"Champion":3.5,"Legionary":6.6,"Knight":10,"Cavalier":10,"Paladin":10,"Savar":10,"Hei Guang Cavalry":7.7,"Heavy Hei Guang Cavalry":10,"Champi Warrior":7.1,"Elite Champi Warrior":9.4},"feudal":{"Man-at-Arms":2.2}}
+    },
+    {
      "name": "Rattan Archer",
      "group": "unique",
      "mechanic": "Vietnamese unique Foot Archer with exceptional pierce armor",
@@ -5549,7 +10887,19 @@ var PROFILES = {
       "Skirmishers",
       "Siege Weapons"
      ],
-     "delta": "vs Crossbowman: +4 pierce armor, -1 range, +1 attack, cost 50W 45G (Crossbowman 25W 45G)"
+     "delta": "vs Crossbowman: +4 pierce armor, -1 range, +1 attack, cost 50W 45G (Crossbowman 25W 45G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Knight":3.6,"Camel Rider":1.9,"Scout Cavalry":1.1,"Light Cavalry":3.1,"Hei Guang Cavalry":3.5,"Steppe Lancer":2.2,"Skirmisher":1.8,"Elite Skirmisher":5.9,"Mangonel":7.9},"imperial":{"Knight":3.1,"Cavalier":4,"Paladin":7.1,"Savar":10,"Camel Rider":1.7,"Heavy Camel Rider":2.3,"Imperial Camel Rider":2.8,"Scout Cavalry":1.3,"Light Cavalry":2.8,"Hussar":3.5,"Winged Hussar":4.2,"Hei Guang Cavalry":3,"Heavy Hei Guang Cavalry":4.3,"Steppe Lancer":2,"Elite Steppe Lancer":3.4,"Skirmisher":1.2,"Elite Skirmisher":4.5,"Imperial Skirmisher":10,"Mangonel":0.6,"Onager":9.1,"Siege Onager":10,"Bombard Cannon":0.7}}
     },
     {
      "name": "Imperial Skirmisher",
@@ -5558,7 +10908,38 @@ var PROFILES = {
      "weakVs": [
       "units at close range"
      ],
-     "delta": "vs Elite Skirmisher: +1 attack, +1 pierce armor, same cost"
+     "delta": "vs Elite Skirmisher: +1 attack, +1 pierce armor, same cost",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Archers"
+       ],
+       "base": 5,
+       "elite": 5,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Cav archers",
+        "Mamelukes"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Militia":0.1,"Man-at-Arms":0.3,"Long Swordsman":1.1,"Knight":5.2,"Hei Guang Cavalry":7.7,"Champi Warrior":7},"imperial":{"Militia":0.3,"Man-at-Arms":0.7,"Long Swordsman":2,"Two-Handed Swordsman":2.9,"Champion":3.5,"Legionary":6.6,"Knight":10,"Cavalier":10,"Paladin":10,"Savar":10,"Hei Guang Cavalry":7.7,"Heavy Hei Guang Cavalry":10,"Champi Warrior":7.1,"Elite Champi Warrior":9.4}}
     },
     {
      "name": "Battle Elephant",
@@ -5568,7 +10949,20 @@ var PROFILES = {
       "Monks",
       "Spearman-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Buildings",
+        "Stone defenses"
+       ],
+       "base": 4,
+       "elite": 7,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Fire Lancer",
@@ -5578,7 +10972,47 @@ var PROFILES = {
       "Militia-line",
       "Archery Units"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Cavalry",
+        "Elephants"
+       ],
+       "base": 5,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 4,
+       "elite": 12,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 4,
+       "elite": 12,
+       "group": "structure",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     }
    ],
    "lacks": [
@@ -5657,6 +11091,59 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.7,"Crossbowman":1.8},"imperial":{"Archer":0.2,"Crossbowman":0.4,"Arbalester":0.6,"Hand Cannoneer":1.2},"feudal":{"Archer":1.9}}
+    },
+    {
+     "name": "Archer",
+     "group": "signature",
+     "mechanic": "All-purpose Foot Archer",
+     "weakVs": [
+      "Skirmishers",
+      "Mangonel-line",
+      "units at close range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":3,"Elite Skirmisher":10,"Mangonel":6.9,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Knight":3.3,"Hei Guang Cavalry":3.7,"Champi Warrior":3.3},"imperial":{"Skirmisher":1.8,"Elite Skirmisher":8.8,"Imperial Skirmisher":10,"Mangonel":0.5,"Onager":10,"Siege Onager":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Two-Handed Swordsman":1,"Champion":1.5,"Legionary":1.8,"Knight":2.9,"Cavalier":3.8,"Paladin":7.6,"Savar":10,"Hei Guang Cavalry":3.2,"Heavy Hei Guang Cavalry":4.6,"Champi Warrior":3,"Elite Champi Warrior":7.8},"feudal":{"Skirmisher":9.4,"Man-at-Arms":0.4}}
+    },
+    {
      "name": "Berserk",
      "group": "unique",
      "mechanic": "Viking unique Infantry that regenerates HP",
@@ -5664,7 +11151,28 @@ var PROFILES = {
       "Archery Units",
       "Gunners"
      ],
-     "delta": "vs Long Swordsman: +3 attack, -6 HP, +0.09 speed, cost 65F 20G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: +3 attack, -6 HP, +0.09 speed, cost 65F 20G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 3,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.4,"Crossbowman":0.6,"Cavalry Archer":3.3,"Mounted Crossbowman":3.2,"Slinger":1.8},"imperial":{"Archer":0.2,"Crossbowman":0.4,"Arbalester":0.5,"Cavalry Archer":1.4,"Heavy Cavalry Archer":2.7,"Mounted Crossbowman":1.3,"Heavy Mounted Crossbowman":2.3,"Slinger":0.7,"Hand Cannoneer":0.8}}
     },
     {
      "name": "Mounted Crossbowman",
@@ -5675,7 +11183,19 @@ var PROFILES = {
       "Scorpions",
       "units at close range"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Skirmisher":4,"Elite Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.2,"Long Swordsman":0.5,"Knight":3.9,"Hei Guang Cavalry":3.7,"Champi Warrior":0.8},"imperial":{"Skirmisher":4.3,"Elite Skirmisher":10,"Imperial Skirmisher":10,"Militia":0.1,"Man-at-Arms":0.3,"Long Swordsman":1.2,"Two-Handed Swordsman":1.9,"Champion":2.4,"Legionary":2.7,"Knight":5,"Cavalier":6.6,"Paladin":10,"Savar":10,"Hei Guang Cavalry":4.9,"Heavy Hei Guang Cavalry":7.2,"Champi Warrior":1.8,"Elite Champi Warrior":3.9}}
     },
     {
      "name": "Varangian Guard",
@@ -5684,7 +11204,9 @@ var PROFILES = {
      "weakVs": [
       "Militia-line"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [],
+     "scores": {"castle":{"Militia":0.1,"Man-at-Arms":0.4,"Long Swordsman":1.9,"Champi Warrior":0.5},"imperial":{"Militia":0.1,"Man-at-Arms":0.3,"Long Swordsman":1.1,"Two-Handed Swordsman":1.7,"Champion":2,"Legionary":2.4,"Champi Warrior":0.4,"Elite Champi Warrior":0.5}}
     }
    ],
    "lacks": [
@@ -5759,13 +11281,70 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Hei Guang Cavalry",
+     "group": "signature",
+     "mechanic": "Powerful all-purpose Heavy Cavalry",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders",
+      "Monks"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 0,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.4,"Pikeman":2.5,"Camel Rider":2.2},"imperial":{"Spearman":0.5,"Pikeman":1.6,"Halberdier":2.6,"Camel Rider":1.5,"Heavy Camel Rider":3.2,"Imperial Camel Rider":3.8}}
+    },
+    {
+     "name": "Scout Cavalry",
+     "group": "signature",
+     "mechanic": "Fast moving Cavalry for scouting and raiding. Resistant to conversion",
+     "weakVs": [
+      "Spearman-line",
+      "Camel Riders"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Monks"
+       ],
+       "base": 6,
+       "elite": 6,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.6,"Pikeman":2.8,"Camel Rider":2.7},"imperial":{"Spearman":1.2,"Pikeman":2.1,"Halberdier":3.2,"Camel Rider":2.2,"Heavy Camel Rider":4,"Imperial Camel Rider":4.7},"feudal":{"Spearman":6.5}}
+    },
+    {
      "name": "Tiger Cavalry",
      "group": "unique",
      "mechanic": "Wei unique Cavalry that gains HP and attack when defeating enemy military",
      "weakVs": [
       "Spearman-line"
      ],
-     "delta": "vs Knight: -2 melee armor, +2 pierce armor, +10 HP, cost 60F 80G (Knight 60F 75G)"
+     "delta": "vs Knight: -2 melee armor, +2 pierce armor, +10 HP, cost 60F 80G (Knight 60F 75G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Archers"
+       ],
+       "base": 6,
+       "elite": 7,
+       "group": "unit",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.2,"Pikeman":2.1},"imperial":{"Spearman":0.6,"Pikeman":1.6,"Halberdier":2.5}}
     },
     {
      "name": "Xianbei Raider",
@@ -5775,18 +11354,28 @@ var PROFILES = {
       "Skirmishers",
       "Camel Riders"
      ],
-     "delta": "vs Cavalry Archer: -20 HP, -1 attack, cost 65W 35G (Cavalry Archer 40W 60G)"
-    },
-    {
-     "name": "Hei Guang Cavalry",
-     "group": "regional",
-     "mechanic": "Powerful all-purpose Heavy Cavalry",
-     "weakVs": [
-      "Spearman-line",
-      "Camel Riders",
-      "Monks"
+     "delta": "vs Cavalry Archer: -20 HP, -1 attack, cost 65W 35G (Cavalry Archer 40W 60G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": true
+      }
      ],
-     "delta": null
+     "scores": {"castle":{},"imperial":{}}
     }
    ],
    "lacks": [
@@ -5859,6 +11448,95 @@ var PROFILES = {
    ],
    "units": [
     {
+     "name": "Man-at-Arms",
+     "group": "signature",
+     "mechanic": "All-purpose Infantry",
+     "weakVs": [
+      "Ranged Soldiers at long range"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 3,
+       "elite": 3,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":0.9,"Crossbowman":2.4},"imperial":{"Archer":0.3,"Crossbowman":0.5,"Arbalester":0.8,"Hand Cannoneer":1.8},"feudal":{"Archer":2.5}}
+    },
+    {
+     "name": "Spearman",
+     "group": "signature",
+     "mechanic": "Anti-cavalry Infantry",
+     "weakVs": [
+      "Ranged Soldiers",
+      "Infantry"
+     ],
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Elephants",
+        "Cavalry"
+       ],
+       "base": 15,
+       "elite": 15,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Camels"
+       ],
+       "base": 12,
+       "elite": 12,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Eagles"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 9,
+       "elite": 9,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Archer":6.2,"Crossbowman":10,"Slinger":10,"Militia":0.8,"Man-at-Arms":1.8,"Long Swordsman":4.9,"Spearman":0.5,"Pikeman":1,"Champi Warrior":3.1,"Eagle Scout":0.8,"Eagle Warrior":2.1},"imperial":{"Archer":2.3,"Crossbowman":4.2,"Arbalester":6.6,"Hand Cannoneer":4.6,"Slinger":4.5,"Militia":0.5,"Man-at-Arms":0.8,"Long Swordsman":2.5,"Two-Handed Swordsman":3.5,"Champion":4.3,"Legionary":6.3,"Spearman":0.4,"Pikeman":0.6,"Halberdier":1,"Champi Warrior":1.8,"Elite Champi Warrior":2.6,"Eagle Scout":0.6,"Eagle Warrior":1.3,"Elite Eagle Warrior":1.9},"feudal":{"Archer":7.4,"Man-at-Arms":3,"Spearman":1,"Eagle Scout":1.7}}
+    },
+    {
      "name": "Fire Archer",
      "group": "unique",
      "mechanic": "Wu unique Foot Archer that fires multiple arrows at units and uses a long range attack against buildings",
@@ -5866,7 +11544,46 @@ var PROFILES = {
       "Cavalry",
       "Skirmishers"
      ],
-     "delta": "vs Crossbowman: cost 45W 45G (Crossbowman 25W 45G)"
+     "delta": "vs Crossbowman: cost 45W 45G (Crossbowman 25W 45G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Spearmen"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "unit",
+       "special": false
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Ships"
+       ],
+       "base": 3,
+       "elite": 4,
+       "group": "structure",
+       "special": true
+      },
+      {
+       "labels": [
+        "Siege"
+       ],
+       "base": 1,
+       "elite": 1,
+       "group": "structure",
+       "special": true
+      }
+     ],
+     "scores": {"castle":{},"imperial":{}}
     },
     {
      "name": "Jian Swordsman",
@@ -5875,7 +11592,28 @@ var PROFILES = {
      "weakVs": [
       "Militia-line"
      ],
-     "delta": "vs Long Swordsman: -1 melee armor, +4 pierce armor, +10 HP, cost 45F 50G (Long Swordsman 50F 20G)"
+     "delta": "vs Long Swordsman: -1 melee armor, +4 pierce armor, +10 HP, cost 45F 50G (Long Swordsman 50F 20G)",
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Archers"
+       ],
+       "base": 4,
+       "elite": 4,
+       "group": "unit",
+       "special": true
+      },
+      {
+       "labels": [
+        "Std. buildings"
+       ],
+       "base": 2,
+       "elite": 2,
+       "group": "structure",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Militia":0.3,"Man-at-Arms":1.2,"Long Swordsman":3.6,"Champi Warrior":1.6},"imperial":{"Militia":0.4,"Man-at-Arms":1.1,"Long Swordsman":3.3,"Two-Handed Swordsman":4.4,"Champion":5.2,"Legionary":6.8,"Champi Warrior":1.5,"Elite Champi Warrior":2.2}}
     },
     {
      "name": "Hei Guang Cavalry",
@@ -5886,7 +11624,19 @@ var PROFILES = {
       "Camel Riders",
       "Monks"
      ],
-     "delta": null
+     "delta": null,
+     "hiddenBonuses": [
+      {
+       "labels": [
+        "Infantry"
+       ],
+       "base": 0,
+       "elite": 1,
+       "group": "unit",
+       "special": false
+      }
+     ],
+     "scores": {"castle":{"Spearman":1.4,"Pikeman":2.5,"Camel Rider":2.2},"imperial":{"Spearman":0.5,"Pikeman":1.5,"Halberdier":2.5,"Camel Rider":1.3,"Heavy Camel Rider":3.1,"Imperial Camel Rider":3.7}}
     }
    ],
    "lacks": [

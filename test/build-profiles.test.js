@@ -7,7 +7,7 @@ const data = require('../upstream/data.json');
 const strings = require('../upstream/strings.json');
 const meta = require('../upstream/meta.json');
 const { parseCivHelp } = require('../lib/upstream.js');
-const { BASELINE_UNITS, EXCLUDED_UNITS, LACK_ITEMS, UU_COUNTERPART } = require('../game-knowledge.js');
+const { BASELINE_UNITS, SIGNATURE_UNITS, EXCLUDED_UNITS, LACK_ITEMS, UU_COUNTERPART, ARMOR_CLASS } = require('../game-knowledge.js');
 const { buildProfiles, render } = require('../build-profiles.js');
 
 const P = buildProfiles(data, strings, meta);
@@ -28,10 +28,12 @@ test('every civ matches the shared shape', () => {
     assert.ok(c.lacks.length <= 6);
     assert.ok(c.tree.length > 0);
     for (const u of c.units) {
-      assert.ok(u.name && (u.group === 'unique' || u.group === 'regional'), name);
+      assert.ok(u.name && ['signature', 'unique', 'regional'].includes(u.group), name);
       assert.equal(typeof u.mechanic, 'string');
       assert.ok(Array.isArray(u.weakVs));
       assert.ok(u.delta === null || typeof u.delta === 'string');
+      assert.ok(Array.isArray(u.hiddenBonuses), `${name} ${u.name}`);
+      for (const h of u.hiddenBonuses) for (const l of h.labels) assert.ok(Object.values(ARMOR_CLASS).some((a) => a.label === l), `${name} ${u.name} ${l}`);
     }
   }
 });
@@ -43,19 +45,22 @@ test('unit rows: expected units, uniques first, no ships, heroes, baseline or up
   has('Poles', ['Obuch', 'Winged Hussar']);
   has('Persians', ['War Elephant', 'Savar']);
   has('Koreans', ['War Wagon', 'Rocket Cart']);
-  assert.deepEqual(unitNames('Gurjaras').slice(0, 3), ['Chakram Thrower', 'Shrivamsha Rider', 'Camel Scout']);
+  assert.deepEqual(unitNames('Gurjaras').slice(2, 5), ['Chakram Thrower', 'Shrivamsha Rider', 'Camel Scout']);
   for (const c of Object.values(P.civs)) {
     const names = new Set(c.units.map((u) => u.name));
-    let seenRegional = false;
+    let seen = 0; // 0 signature, 1 unique, 2 regional
     for (const u of c.units) {
-      assert.ok(!BASELINE_UNITS.includes(u.name) && !EXCLUDED_UNITS.includes(u.name), `${c.name} ${u.name}`);
+      assert.ok((u.group === 'signature' || !BASELINE_UNITS.includes(u.name)) && !EXCLUDED_UNITS.includes(u.name), `${c.name} ${u.name}`);
       assert.ok(!/ship|galley|galleon|hulk|carrack|dromon|longboat|caravel|cog|demolition|fire ship/i.test(u.name), `${c.name} ${u.name}`);
       assert.ok(!/^(Elite|Heavy) /.test(u.name) || !names.has(u.name.replace(/^(Elite|Heavy) /, '')), `${c.name} ${u.name}`);
-      if (u.group === 'regional') seenRegional = true;
-      else assert.ok(!seenRegional, `${c.name} unique after regional`);
+      const rank = ['signature', 'unique', 'regional'].indexOf(u.group);
+      assert.ok(rank >= seen, `${c.name} ${u.name} out of order`);
+      seen = rank;
     }
+    assert.deepEqual(c.units.filter((u) => u.group === 'signature').map((u) => u.name), SIGNATURE_UNITS[c.name], c.name);
+    assert.equal(new Set(c.units.map((u) => u.name)).size, c.units.length, c.name);
   }
-  assert.ok(!JSON.stringify(civ('Incas')).includes('Eagle'));
+  assert.ok(![...unitNames('Incas'), ...civ('Incas').tree].some((n) => n.includes('Eagle')));
 });
 
 test('lacks follow LACK_ITEMS order with requires applied', () => {
@@ -92,6 +97,12 @@ test('delta exists exactly for units with a counterpart and names it', () => {
     }
   }
   assert.match(civ('Goths').units.find((u) => u.name === 'Huskarl').delta, /pierce armor/);
+});
+
+test('buildProfiles fails for a signature name that is neither baseline nor a regional row', () => {
+  const saved = SIGNATURE_UNITS.Britons;
+  SIGNATURE_UNITS.Britons = ['Longbowman'];
+  try { assert.throws(() => buildProfiles(data, strings, meta), /Britons.*neither baseline nor a regional row/); } finally { SIGNATURE_UNITS.Britons = saved; }
 });
 
 test('buildProfiles throws naming the civ for a broken civ', () => {
@@ -173,4 +184,109 @@ test('a stale hidden-bonuses entry throws naming the civ and the entry', () => {
   } finally {
     if (orig) real.Britons = orig; else delete real.Britons;
   }
+});
+
+test('threat rows carry scores keyed by LINES answer names', () => {
+  const { LINES } = require('../matchup.js');
+  const names = new Set(Object.values(LINES).flatMap((l) => l.flat()));
+  let any = false;
+  for (const [cn, c] of Object.entries(P.civs)) {
+    for (const u of c.units) {
+      assert.deepEqual(Object.keys(u.scores).filter((a) => a !== 'feudal'), ['castle', 'imperial'], `${cn} ${u.name}`);
+      for (const age of Object.keys(u.scores)) {
+        for (const [k, v] of Object.entries(u.scores[age])) {
+          assert.ok(names.has(k), `${cn} ${u.name}: ${k}`);
+          assert.equal(typeof v, 'number');
+          any = true;
+        }
+      }
+    }
+  }
+  assert.ok(any);
+  assert.ok(civ('Britons').units.some((u) => Object.keys(u.scores.castle).length || Object.keys(u.scores.imperial).length));
+  assert.ok(Object.values(P.civs).some((c) => c.units.some((u) => 'Elite Skirmisher' in u.scores.imperial)));
+  for (const n of ['Ratha', 'War Chariot']) assert.ok(Object.values(P.civs).some((c) => c.units.some((u) => u.name === n && u.scores)));
+});
+
+test('feudal scores exist only for rows whose threat exists in Feudal Age', () => {
+  const eagle = civ('Aztecs').units.find((u) => u.name === 'Eagle Scout');
+  assert.ok(Object.keys(eagle.scores.feudal).length);
+  for (const k of Object.keys(eagle.scores.feudal)) assert.ok(Object.values(require('../matchup.js').FEUDAL).flat().includes(k));
+  assert.ok(civ('Aztecs').units.filter((u) => u.group === 'unique').every((u) => !('feudal' in u.scores)));
+});
+
+test('castle scores use the base threat, imperial its last upgrade form', () => {
+  const { compact, score } = require('../lib/combat.js');
+  const { unitName } = require('../lib/upstream.js');
+  const full = (u) => unitName(strings, u).replace(/^E\. /, 'Elite ').replace(/^H\. /, 'Heavy ');
+  const find = (n) => Object.values(data.data.Unit).find((u) => full(u) === n);
+  const own = (c, n) => data.civs[c].Unit.map((id) => data.data.Unit[id]).find((u) => full(u) === n);
+  const check = (c, base, last, castleAns, impAns, castleForm = base) => {
+    const row = civ(c).units.find((u) => u.name === base);
+    const threat = (n) => compact(own(c, n), n);
+    assert.equal(row.scores.castle[castleAns], score(compact(find(castleAns), castleAns), threat(castleForm), 'castle'));
+    assert.equal(row.scores.imperial[castleAns], score(compact(find(castleAns), castleAns), threat(last), 'imperial'));
+    assert.equal(row.scores.imperial[impAns], score(compact(find(impAns), impAns), threat(last), 'imperial'));
+  };
+  // Aztecs' Eagle Scout is a signature row: its castle threat is the Eagle Warrior form
+  check('Aztecs', 'Eagle Scout', 'Elite Eagle Warrior', 'Man-at-Arms', 'Champion', 'Eagle Warrior');
+  check('Aztecs', 'Eagle Scout', 'Elite Eagle Warrior', 'Light Cavalry', 'Winged Hussar', 'Eagle Warrior');
+  check('Bengalis', 'Armored Elephant', 'Siege Elephant', 'Pikeman', 'Halberdier');
+});
+
+test('unit rows carry hidden attack bonuses, merged and flagged', () => {
+  const row = (c, n) => civ(c).units.find((u) => u.name === n);
+  const gc = row('Italians', 'Genoese Crossbowman').hiddenBonuses;
+  assert.deepEqual(gc[0], { labels: ['Cavalry', 'Elephants'], base: 5, elite: 7, group: 'unit', special: true });
+  assert.ok(gc.some((h) => h.labels.includes('Camels') && h.base === 4 && h.elite === 6));
+  const mam = row('Saracens', 'Mameluke').hiddenBonuses.find((h) => h.labels.includes('Cavalry'));
+  assert.equal(mam.base, 9);
+  const has = (c, n, label, base, elite) => assert.ok(row(c, n).hiddenBonuses.some((h) => h.labels.includes(label) && h.base === base && h.elite === elite), `${c} ${n}`);
+  has('Spanish', 'Conquistador', 'Buildings', 0, 2);
+  has('Berbers', 'Genitour', 'Cav archers', 0, 2);
+});
+
+test('signature rows come first and are scored against the civ best form per tier', () => {
+  const { compact, score, GENERIC_TECHS } = require('../lib/combat.js');
+  const { CIV_UNIT_MODS } = require('../game-knowledge.js');
+  const { unitName, techName } = require('../lib/upstream.js');
+  const full = (u) => unitName(strings, u).replace(/^E\. /, 'Elite ').replace(/^H\. /, 'Heavy ');
+  const own = (c, n) => data.civs[c].Unit.map((id) => data.data.Unit[id]).find((u) => full(u) === n);
+  const has = new Set(data.civs.Franks.Tech.map((id) => techName(strings, data.data.Tech[id])));
+  const frankMissing = new Set(GENERIC_TECHS.filter((t) => !has.has(t)));
+  assert.ok(frankMissing.has('Bloodlines'));
+  const find = (n) => Object.values(data.data.Unit).find((u) => full(u) === n);
+  const knight = civ('Franks').units[0];
+  assert.equal(knight.name, 'Knight');
+  assert.equal(knight.group, 'signature');
+  assert.equal(knight.delta, null);
+  const halb = compact(find('Halberdier'), 'Halberdier');
+  assert.equal(knight.scores.imperial.Halberdier, score(halb, compact(own('Franks', 'Paladin'), 'Paladin'), 'imperial', frankMissing, CIV_UNIT_MODS.Franks));
+  const pike = compact(find('Pikeman'), 'Pikeman');
+  const frankKnight = compact(own('Franks', 'Knight'), 'Knight');
+  assert.equal(knight.scores.castle.Pikeman, score(pike, frankKnight, 'castle', frankMissing, CIV_UNIT_MODS.Franks));
+  assert.ok(knight.scores.imperial.Halberdier > 1 && knight.scores.castle.Pikeman > 1);
+  // Franks lack Bloodlines, so the Knight is a weaker threat than the generic one
+  assert.ok(score(pike, frankKnight, 'castle', frankMissing) > score(pike, frankKnight, 'castle'));
+  // the Frankish +20% mounted HP lowers the score further, same missing set
+  assert.ok(knight.scores.castle.Pikeman < score(pike, frankKnight, 'castle', frankMissing));
+  assert.ok(!('feudal' in knight.scores));
+  // Knight line is not a Feudal name; Scout Cavalry is
+  assert.ok('feudal' in civ('Franks').units[1].scores);
+  // no imperial-tier name for the civ: imperial scores use the castle form
+  const scout = civ('Franks').units[1];
+  assert.equal(scout.name, 'Scout Cavalry');
+  assert.ok(scout.scores.imperial.Halberdier > 0);
+  // promoted regional row: no duplicate, still first
+  assert.deepEqual(unitNames('Berbers').slice(0, 2), ['Camel Rider', 'Scout Cavalry']);
+  // the Malian Barracks-units armour bonus reaches the Militia line but not the Castle-trained Gbeto
+  const xbow = compact(find('Crossbowman'), 'Crossbowman');
+  const gbeto = compact(own('Malians', 'Gbeto'), 'Gbeto');
+  const maa = compact(own('Malians', 'Man-at-Arms'), 'Man-at-Arms');
+  assert.equal(score(xbow, gbeto, 'castle', new Set(), CIV_UNIT_MODS.Malians), score(xbow, gbeto, 'castle'));
+  assert.ok(score(xbow, maa, 'castle', new Set(), CIV_UNIT_MODS.Malians) < score(xbow, maa, 'castle'));
+  // unmodelled signature rows have answers but no scores
+  const scorp = civ('Romans').units.find((u) => u.name === 'Scorpion');
+  assert.equal(scorp.group, 'signature');
+  assert.deepEqual(Object.values(scorp.scores).map((a) => Object.keys(a).length), [0, 0]);
 });

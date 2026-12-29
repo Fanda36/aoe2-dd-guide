@@ -124,6 +124,7 @@
     .card li.tech { display: flex; align-items: flex-start; padding: 0.25rem 0; }
     .tech .icon { margin-top: 0.05rem; }
     .tag { font-size: 0.8rem; font-weight: normal; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 0.4rem; margin-left: 0.25rem; }
+    .signature .tag { color: var(--muted); border-color: var(--muted); }
     .answer { color: var(--good); }
     .answer + .answer::before { content: ", "; color: var(--muted); }
     .answer.none { color: var(--warn); }
@@ -131,11 +132,17 @@
     .unit.show-all .answer.extra { display: inline; }
     .unit.show-all .more-answers { display: none; }
     .more-answers { padding: 0 0.4rem; margin-left: 0.35rem; font-size: 0.85rem; color: var(--muted); background: transparent; }
+    .score { color: var(--muted); font-size: 0.85rem; cursor: help; }
     .missing-top { color: var(--warn); font-weight: 700; }
     .u-info { display: block; padding-left: 1rem; }
     .regional .u-info { display: none; }
     .mechanic { display: block; color: var(--muted); }
     .delta { display: block; color: var(--warn); font-size: 0.9rem; }
+    .hidden-bonus { display: block; color: var(--muted); font-size: 0.85rem; }
+    .chip { display: inline-block; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 0 0.4rem; margin: 0.1rem 0.15rem 0.1rem 0; }
+    .chip.special { color: var(--accent); border-color: var(--accent); font-weight: 700; }
+    .chip.structure { color: var(--muted); }
+    .chip.neg { color: var(--warn); border-color: var(--warn); }
     .legend { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem; }
     details { margin-top: 0.6rem; }
     summary { cursor: pointer; color: var(--muted); }
